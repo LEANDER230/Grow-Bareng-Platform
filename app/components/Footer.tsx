@@ -4,19 +4,39 @@ import React from "react";
 
 export default function Footer() {
   return (
-    <footer className="bg-gradient-to-r from-[#005166] via-[#00657F] to-[#3D7258] text-white border-t border-white/15">
-      <div className="max-w-6xl mx-auto px-5 sm:px-8 py-10 flex flex-col sm:flex-row items-center justify-between gap-5">
-        <p className="text-sm text-white/85 text-center sm:text-left">
-          Powered by <strong className="text-white">Grow Bareng</strong>
-        </p>
-
+    <footer className="bg-[#004A5D] text-white py-6 px-4 sm:px-6 border-t border-white/10">
+      <div className="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-6 text-xs">
         <a
-          href="https://wa.me/6285694057352?text=Halo%20Grow%20Bareng%2C%20saya%20ingin%20bertanya%20tentang%20programnya."
+          href="https://instagram.com/grow.bareng"
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center px-6 py-3 rounded-full bg-white text-[#00657F] hover:bg-[#EAF4EF] text-sm font-bold transition-all shadow-md"
+          className="text-white/80 hover:text-white font-semibold transition"
         >
-          Ada pertanyaan? Klik di sini
+          Instagram: @grow.bareng
+        </a>
+        <a
+          href="https://instagram.com/bacabareng.club"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="text-white/80 hover:text-white font-semibold transition"
+        >
+          @bacabareng.club
+        </a>
+        <a
+          href="https://instagram.com/hoursnmiles"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="text-white/80 hover:text-white font-semibold transition"
+        >
+          @hoursnmiles
+        </a>
+        <a
+          href="https://instagram.com/beranimulaifest"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="text-white/80 hover:text-white font-semibold transition"
+        >
+          @beranimulaifest
         </a>
       </div>
     </footer>
