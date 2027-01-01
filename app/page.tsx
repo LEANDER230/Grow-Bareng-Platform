@@ -22,6 +22,13 @@ type EventItem = {
   external?: boolean;
 };
 
+const METRICS = [
+  { value: "15K+", label: "Followers IG" },
+  { value: "6K+", label: "Anggota Telegram" },
+  { value: "4.8/5", label: "Rating Kepuasan" },
+  { value: "100+", label: "Alumni Tim" },
+];
+
 const AGENDA_EVENTS: EventItem[] = [
   {
     id: "talk-1",
@@ -67,9 +74,9 @@ const AGENDA_EVENTS: EventItem[] = [
     date: "Setiap Pagi",
     time: "05:00 WIB · Zoom",
     title: "30 Day Reading Challenge",
-    subtitle: "Bangun kebiasaan baca & journaling bareng",
+    subtitle: "Bangun kebiasaan baca & journaling",
     details: [
-      "Group Access bareng mentor & teman yang suportif.",
+      "Biar niat baca nggak cuma jadi wacana, mulai bareng mentor & teman yang suportif.",
       "Bonus Belajar Bareng Talks 1 & 2, Reading Kit, dan 4x Book Review.",
     ],
     href: "https://bit.ly/DaftarBacaBarengClubGB",
@@ -82,9 +89,9 @@ const AGENDA_EVENTS: EventItem[] = [
     date: "2x / Bulan",
     time: "Di Taman",
     title: "Digital Detox: Silent Reading",
-    subtitle: "Lepas HP sejenak, baca santai & main games",
+    subtitle: "Lepas HP sejenak & baca santai",
     details: [
-      "Ruang santai buat mengurangi screen time dan kenalan sama teman baru.",
+      "Ruang offline buat mengurangi screen time, main games, dan kenalan sama teman baru.",
       "Cek jadwal dan lokasi terbaru di halaman Baca Bareng Club.",
     ],
     href: "/baca-bareng",
@@ -93,13 +100,13 @@ const AGENDA_EVENTS: EventItem[] = [
   {
     id: "hm-run",
     category: "Hours & Miles",
-    date: "Mingguan & Bulanan",
-    time: "Lari & Alam",
+    date: "Rutin",
+    time: "Mingguan & Bulanan",
     title: "Running & Back to Nature",
-    subtitle: "10% sport, 10% networking, 80% have fun",
+    subtitle: "10% sport, 10% networking, 80% fun",
     details: [
-      "Lari santai sepulang kerja tanpa tekanan pace.",
-      "One day trip bulanan ke alam terbuka bareng komunitas.",
+      "Lari santai sepulang kerja tanpa tekanan pace sekaligus eksplor alam bareng circle baru.",
+      "Cocok buat kamu yang pengin aktif bergerak sambil nambah relasi.",
     ],
     href: "/hours-and-miles",
     cta: "Ikut Hours & Miles",
@@ -109,16 +116,16 @@ const AGENDA_EVENTS: EventItem[] = [
 const PROGRAMS = [
   {
     id: "baca-bareng",
-    logo: <BacaBarengLogo />,
+    logo: <BacaBarengLogo size="lg" />,
     title: "Baca Bareng Club",
     tagline: "Literasi & Kenal Diri",
-    desc: "Biar membaca nggak cuma jadi wacana. Mulai bareng dari 30 Day Challenge atau santai bareng di Digital Detox.",
+    desc: "Ruang buat kamu yang pengin konsisten membaca lewat 30 Day Challenge atau rehat dari layar di Digital Detox.",
     href: "/baca-bareng",
     cta: "Buka Baca Bareng",
   },
   {
     id: "hours-and-miles",
-    logo: <HoursAndMilesLogo />,
+    logo: <HoursAndMilesLogo size="lg" />,
     title: "Hours & Miles",
     tagline: "Fun, Sport & Networking",
     desc: "Lari santai tanpa mikirin kecepatan sekaligus kenalan sama circle baru lewat Running & Back to Nature.",
@@ -127,7 +134,7 @@ const PROGRAMS = [
   },
   {
     id: "berani-mulai-festival",
-    logo: <BeraniMulaiLogo />,
+    logo: <BeraniMulaiLogo size="lg" />,
     title: "Berani Mulai Festival",
     tagline: "Festival Tahunan",
     desc: "Perayaan tahunan buat kamu yang pengin berhenti overthinking dan akhirnya berani ngambil langkah pertama.",
@@ -166,9 +173,9 @@ export default function HomePage() {
       </div>
 
       <div className="relative z-10 max-w-5xl mx-auto px-5 sm:px-8">
-        {/* 1. HERO */}
-        <section className="pt-8 pb-8 sm:pt-14 sm:pb-10 animate-pop-in">
-          <div className="max-w-2xl">
+        {/* 1. HERO (pt-28 sm:pt-32 biar bebas dari header) */}
+        <section className="pt-28 pb-10 sm:pt-32 sm:pb-12 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center animate-pop-in">
+          <div className="lg:col-span-7 text-left">
             <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight leading-[1.12]">
               Berani mulai,{" "}
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#34D399] via-[#A7F3D0] to-[#34D399] animate-shimmer-text">
@@ -176,7 +183,7 @@ export default function HomePage() {
               </span>
               , bangun masa depan.
             </h1>
-            <p className="mt-4 text-sm sm:text-base text-white/75 leading-relaxed">
+            <p className="mt-4 text-sm sm:text-base text-white/75 leading-relaxed max-w-lg">
               Pilih agenda yang mau kamu ikuti, daftar langsung tanpa ribet,
               atau gabung jadi bagian dari tim volunteer Grow Bareng.
             </p>
@@ -195,35 +202,47 @@ export default function HomePage() {
               </Link>
             </div>
           </div>
+
+          <div className="lg:col-span-5 grid grid-cols-2 gap-3">
+            {METRICS.map((stat) => (
+              <div
+                key={stat.label}
+                className="card-glow border border-white/[0.08] hover:border-[#34D399]/40 bg-white/[0.06] backdrop-blur-md rounded-2xl p-4 sm:p-5 text-left"
+              >
+                <p className="text-2xl sm:text-3xl font-extrabold text-white">
+                  {stat.value}
+                </p>
+                <p className="text-xs text-white/65 mt-1">{stat.label}</p>
+              </div>
+            ))}
+          </div>
         </section>
 
-        {/* 2. AGENDA & PENDAFTARAN — SWIPE CAROUSEL */}
-        <section id="agenda" className="py-8 scroll-mt-16">
-          <div className="flex items-end justify-between gap-3 mb-4">
-            <div>
-              <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight">
-                Agenda &amp; Pendaftaran
-              </h2>
-              <p className="text-xs sm:text-sm text-white/65 mt-1">
-                Geser ke samping untuk lihat semua acara, lalu tap untuk daftar.
-              </p>
-            </div>
+        {/* 2. AGENDA & PENDAFTARAN — SWIPE CAROUSEL PRESISI */}
+        <section id="agenda" className="py-8 scroll-mt-20">
+          <div className="mb-4">
+            <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight">
+              Agenda &amp; Pendaftaran
+            </h2>
+            <p className="text-xs sm:text-sm text-white/65 mt-1">
+              Geser ke samping untuk lihat semua program, lalu tap kartu untuk detail &amp; pendaftaran.
+            </p>
           </div>
 
-          <div className="flex gap-4 overflow-x-auto snap-x snap-mandatory pb-4 -mx-5 px-5 sm:mx-0 sm:px-0">
+          <div className="flex gap-4 overflow-x-auto snap-x snap-mandatory pb-4 -mx-5 px-5 sm:mx-0 sm:px-0 items-stretch">
             {AGENDA_EVENTS.map((ev) => (
               <button
                 key={ev.id}
                 type="button"
                 onClick={() => setSelectedEvent(ev)}
-                className="snap-start shrink-0 w-[82vw] sm:w-[300px] text-left card-glow border border-white/[0.08] hover:border-[#34D399]/50 bg-white/[0.07] hover:bg-white/[0.13] backdrop-blur-xl rounded-3xl p-5 flex flex-col justify-between active:scale-[0.98]"
+                className="snap-start shrink-0 w-[80vw] sm:w-[295px] min-h-[215px] text-left card-glow border border-white/[0.08] hover:border-[#34D399]/50 bg-white/[0.07] hover:bg-white/[0.13] backdrop-blur-xl rounded-3xl p-5 flex flex-col justify-between active:scale-[0.98]"
               >
                 <div>
                   <div className="flex items-center justify-between gap-2 mb-3">
-                    <span className="px-2.5 py-1 rounded-full bg-[#00B37E]/25 text-[#6EE7B7] text-[10px] font-bold uppercase tracking-wider">
+                    <span className="shrink-0 px-2.5 py-1 rounded-full bg-[#00B37E]/25 text-[#6EE7B7] text-[10px] font-bold uppercase tracking-wider">
                       {ev.category}
                     </span>
-                    <span className="text-[11px] font-medium text-white/60">
+                    <span className="text-[11px] font-medium text-white/60 truncate">
                       {ev.date}
                     </span>
                   </div>
@@ -233,33 +252,33 @@ export default function HomePage() {
                   <h3 className="text-lg font-extrabold text-white mt-0.5 leading-snug">
                     {ev.title}
                   </h3>
-                  <p className="text-xs text-white/70 mt-2 leading-relaxed">
+                  <p className="text-xs text-white/70 mt-2 leading-relaxed line-clamp-2">
                     {ev.details[0]}
                   </p>
                 </div>
 
-                <div className="mt-5 pt-3 border-t border-white/[0.08] flex items-center justify-between text-xs font-bold">
-                  <span className="text-white/65">{ev.time}</span>
-                  <span className="text-[#34D399]">Detail &amp; Daftar</span>
+                <div className="mt-4 pt-3 border-t border-white/[0.08] flex items-center justify-between gap-2 text-xs font-bold">
+                  <span className="text-white/65 truncate">{ev.time}</span>
+                  <span className="shrink-0 text-[#34D399]">Detail &amp; Daftar</span>
                 </div>
               </button>
             ))}
           </div>
         </section>
 
-        {/* 3. TIGA RUANG TUMBUH — KETIGA LOGO SEJAJAR RAPI */}
-        <section id="program" className="py-8 scroll-mt-16">
+        {/* 3. TIGA RUANG TUMBUH — SERASI & RATA KIRI */}
+        <section id="program" className="py-8 scroll-mt-20">
           <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight mb-5">
             Tiga Ruang Tumbuh
           </h2>
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 items-stretch">
             {PROGRAMS.map((item) => (
               <div
                 key={item.id}
                 className="card-glow border border-white/[0.08] hover:border-[#34D399]/50 group bg-white/[0.07] hover:bg-white/[0.12] backdrop-blur-xl rounded-3xl p-6 flex flex-col justify-between"
               >
                 <div>
-                  <div className="h-14 w-full flex items-center justify-start mb-4">
+                  <div className="h-12 w-full flex items-center justify-start mb-4">
                     {item.logo}
                   </div>
                   <p className="text-[11px] font-bold uppercase tracking-wider text-[#6EE7B7] mb-1">
@@ -284,8 +303,8 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* 4. KOLABORASI — RAPI TANPA PERLU UPLOAD SATU-SATU */}
-        <section className="pt-6 pb-12">
+        {/* 4. KOLABORASI */}
+        <section className="pt-6 pb-8">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-5">
             <div>
               <h2 className="text-xl sm:text-2xl font-extrabold tracking-tight">
