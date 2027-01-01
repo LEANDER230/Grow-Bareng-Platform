@@ -9,10 +9,57 @@ import {
 } from "./components/Navbar";
 
 const METRICS = [
-  { value: "15K+", label: "Followers Instagram" },
-  { value: "6K+", label: "Anggota Telegram" },
-  { value: "4.8/5", label: "Tingkat Kepuasan" },
-  { value: "100+", label: "Alumni Tim & Volunteer" },
+  { value: "15K+", label: "Followers IG" },
+  { value: "6K+", label: "Telegram" },
+  { value: "4.8/5", label: "Kepuasan" },
+  { value: "100+", label: "Alumni Tim" },
+];
+
+const OPEN_NOW = [
+  {
+    id: "poster-baca-bareng",
+    status: "Sedang Dibuka",
+    isOpen: true,
+    category: "Baca Bareng Club",
+    title: "30 Day Reading Challenge",
+    desc: "Bangun kebiasaan membaca & journaling setiap jam 5 pagi bersama mentor.",
+    image: "/posters/baca-bareng.jpg",
+    href: "/baca-bareng",
+    cta: "Daftar Sekarang",
+  },
+  {
+    id: "poster-digital-detox",
+    status: "Sedang Dibuka",
+    isOpen: true,
+    category: "Baca Bareng Club",
+    title: "Digital Detox: Silent Reading",
+    desc: "Lepas HP sejenak, baca buku santai di taman, dan kenalan dengan teman baru.",
+    image: "/posters/digital-detox.jpg",
+    href: "/digital-detox",
+    cta: "Daftar Sekarang",
+  },
+  {
+    id: "poster-hours-and-miles",
+    status: "Sedang Dibuka",
+    isOpen: true,
+    category: "Hours & Miles",
+    title: "Running & Back to Nature",
+    desc: "Lari santai tanpa tekanan pace dan trip seru bareng komunitas.",
+    image: "/posters/hours-and-miles.jpg",
+    href: "/hours-and-miles",
+    cta: "Ikut Kegiatannya",
+  },
+  {
+    id: "poster-berani-mulai",
+    status: "Segera Hadir",
+    isOpen: false,
+    category: "Berani Mulai Festival",
+    title: "Oprec & Pendaftaran Festival",
+    desc: "Saat ini belum dibuka. Pantau terus informasi terbaru di halaman festival.",
+    image: "",
+    href: "/berani-mulai-festival",
+    cta: "Lihat Preview",
+  },
 ];
 
 const JOURNEY_STEPS = [
@@ -57,10 +104,10 @@ const PROGRAMS = [
     desc: "Membaca bukan sekadar menyelesaikan buku, melainkan memahami dan merefleksikan apa yang berubah setelahnya.",
     points: [
       "30 Day Challenge setiap jam 5 pagi via Zoom",
-      "Digital Detox: silent reading & games interaktif di taman",
+      "Digital Detox: silent reading & games di taman",
     ],
     href: "/baca-bareng",
-    cta: "Buka Baca Bareng Club",
+    cta: "Daftar Baca Bareng",
   },
   {
     id: "hours-and-miles",
@@ -73,7 +120,7 @@ const PROGRAMS = [
       "Back to Nature: trip bulanan ke alam terbuka",
     ],
     href: "/hours-and-miles",
-    cta: "Buka Hours & Miles",
+    cta: "Daftar Hours & Miles",
   },
   {
     id: "berani-mulai-festival",
@@ -83,69 +130,41 @@ const PROGRAMS = [
     desc: "Closing the gap between intention and action untuk membantu anak muda berhenti menunda dan mulai bergerak.",
     points: [
       "Tembok Keberanian & booth experience interaktif",
-      "Ruang bertemu peluang karier, beasiswa, dan kolaborasi",
+      "Ruang bertemu peluang karier dan kolaborasi",
     ],
     href: "/berani-mulai-festival",
-    cta: "Buka Berani Mulai Fest",
+    cta: "Lihat Info Festival",
   },
 ];
 
 const GUIDE_OPTIONS = [
   {
-    label: "Ingin rutin membaca & kurangi screen time",
+    label: "Rutin membaca & kurangi screen time",
     recommendation: "Baca Bareng Club",
     desc: "Bangun kebiasaan membaca secara konsisten lewat tantangan pagi atau sesi santai di taman.",
     href: "/baca-bareng",
-    cta: "Mulai di Baca Bareng",
+    cta: "Daftar Sekarang",
   },
   {
-    label: "Ingin olahraga santai & cari circle baru",
+    label: "Olahraga santai & cari circle baru",
     recommendation: "Hours & Miles",
     desc: "Nikmati lari santai bareng tanpa mikirin pace sekaligus eksplor alam bareng teman baru.",
     href: "/hours-and-miles",
-    cta: "Mulai di Hours & Miles",
+    cta: "Daftar Sekarang",
   },
   {
-    label: "Ingin ikut event besar & tantangan baru",
+    label: "Ikut event besar & tantangan baru",
     recommendation: "Berani Mulai Festival",
-    desc: "Rasakan energi festival tahunan Grow Bareng yang mendorong keberanian untuk mengambil langkah pertama.",
+    desc: "Saat ini belum buka oprec. Lihat gambaran kegiatannya terlebih dahulu.",
     href: "/berani-mulai-festival",
     cta: "Lihat Festival",
   },
   {
-    label: "Ingin berkontribusi di balik layar sebagai tim",
+    label: "Gabung di balik layar sebagai tim",
     recommendation: "Volunteer Grow Bareng",
-    desc: "Bergabung bersama 100+ alumni tim untuk ikut merancang program, kampanye, dan dampak nyata.",
+    desc: "Bergabung bersama 100+ alumni tim untuk ikut merancang program dan dampak nyata.",
     href: "/volunteer",
     cta: "Daftar Volunteer",
-  },
-];
-
-const MILESTONES = [
-  {
-    date: "Des 2021",
-    title: "TikTok Personal Account",
-    desc: "Awal mula berbagi keresahan dan refleksi pengembangan diri anak muda.",
-  },
-  {
-    date: "Jan 2022",
-    title: "Telegram Communities",
-    desc: "Ruang diskusi hangat yang kini tumbuh menjadi 6.000+ anggota.",
-  },
-  {
-    date: "Mar 2022",
-    title: "Build Grow Bareng",
-    desc: "Resmi membentuk identitas Grow Bareng sebagai ekosistem bertumbuh bersama.",
-  },
-  {
-    date: "Feb 2024",
-    title: "10K Followers Instagram",
-    desc: "Menjangkau lebih banyak anak muda lewat konten reflektif dan program rutin.",
-  },
-  {
-    date: "Des 2025+",
-    title: "Kolaborasi & Aktivitas Offline",
-    desc: "15K+ followers IG, kolaborasi lintas brand, dan hadirnya tiga IP utama.",
   },
 ];
 
@@ -167,139 +186,191 @@ const COLLABORATORS = [
 export default function HomePage() {
   const [activeStep, setActiveStep] = useState(0);
   const [selectedGuide, setSelectedGuide] = useState(0);
+  const [selectedPoster, setSelectedPoster] = useState<{
+    title: string;
+    image: string;
+    href: string;
+    cta: string;
+  } | null>(null);
 
   return (
     <div className="relative min-h-screen bg-gradient-to-b from-[#06291E] via-[#0B4A38] to-[#052118] text-white overflow-x-hidden">
-      {/* Animasi cahaya gradasi lembut di latar belakang */}
+      {/* Ambient Animated Orbs — Lebih Hidup & Mengalir */}
       <div className="pointer-events-none fixed inset-0 overflow-hidden">
-        <div
-          className="absolute -top-36 -left-24 w-[34rem] h-[34rem] rounded-full bg-[#00B37E]/20 blur-[140px] animate-pulse"
-          style={{ animationDuration: "6s" }}
-        />
-        <div
-          className="absolute top-[30%] -right-36 w-[36rem] h-[36rem] rounded-full bg-[#00657F]/25 blur-[150px] animate-pulse"
-          style={{ animationDuration: "9s" }}
-        />
-        <div
-          className="absolute bottom-[5%] left-[18%] w-[30rem] h-[30rem] rounded-full bg-[#34D399]/15 blur-[140px] animate-pulse"
-          style={{ animationDuration: "8s" }}
-        />
+        <div className="absolute -top-32 -left-24 w-[34rem] h-[34rem] rounded-full bg-[#00B37E]/20 blur-[130px] animate-float-slow" />
+        <div className="absolute top-[30%] -right-32 w-[36rem] h-[36rem] rounded-full bg-[#00657F]/25 blur-[140px] animate-float-reverse" />
+        <div className="absolute bottom-[5%] left-[20%] w-[28rem] h-[28rem] rounded-full bg-[#34D399]/15 blur-[130px] animate-float-slow" />
       </div>
 
       <div className="relative z-10 max-w-6xl mx-auto px-5 sm:px-8">
-        {/* 1. HERO — Rata Kiri Rapi + Metrik di Kanan */}
-        <section className="pt-14 pb-16 sm:pt-24 sm:pb-20 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        {/* 1. HERO */}
+        <section className="pt-8 pb-10 sm:pt-14 sm:pb-12 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center animate-fade-up">
           <div className="lg:col-span-7 text-left">
-            <p className="text-xs font-bold uppercase tracking-[0.24em] text-[#6EE7B7] mb-4">
+            <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-[#6EE7B7] mb-3">
               Grow Bareng Ecosystem
             </p>
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.08]">
+            <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight leading-[1.1]">
               Berani mulai,{" "}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#34D399] to-[#A7F3D0]">
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#34D399] via-[#A7F3D0] to-[#34D399] animate-shimmer-text">
                 bertumbuh bareng
               </span>
               , membangun masa depan.
             </h1>
-            <p className="mt-5 text-base sm:text-lg text-white/75 leading-relaxed max-w-xl">
-              Satu ruang suportif bagi anak muda Indonesia untuk menemukan arah
-              pengembangan diri, membangun kebiasaan baik, dan melangkah bersama.
+            <p className="mt-4 text-sm sm:text-base text-white/75 leading-relaxed max-w-lg">
+              Pilih program sesuai tujuanmu, ikuti kegiatannya, atau bergabung
+              langsung bersama tim volunteer Grow Bareng.
             </p>
 
-            <div className="mt-8 flex flex-wrap items-center gap-3.5">
+            <div className="mt-6 flex flex-wrap items-center gap-3">
+              <a
+                href="#sedang-dibuka"
+                className="px-6 py-3 rounded-full bg-[#00B37E] hover:bg-[#00CA8E] text-white text-xs sm:text-sm font-bold transition-all duration-300 shadow-lg shadow-[#00B37E]/30 hover:-translate-y-0.5 active:scale-95"
+              >
+                Lihat Yang Sedang Dibuka
+              </a>
               <a
                 href="#panduan"
-                className="px-7 py-3.5 rounded-full bg-[#00B37E] hover:bg-[#00CA8E] text-white text-sm font-bold transition-all duration-300 shadow-lg shadow-[#00B37E]/25 hover:-translate-y-0.5 active:scale-95"
+                className="px-6 py-3 rounded-full bg-white/10 hover:bg-white/20 text-white text-xs sm:text-sm font-semibold transition-all duration-300 hover:-translate-y-0.5 active:scale-95"
               >
-                Bingung Mulai dari Mana?
+                Bingung Mulai?
               </a>
-              <Link
-                href="/volunteer"
-                className="px-7 py-3.5 rounded-full bg-white/10 hover:bg-white/20 backdrop-blur-md text-white text-sm font-semibold transition-all duration-300 hover:-translate-y-0.5 active:scale-95"
-              >
-                Gabung Volunteer
-              </Link>
             </div>
           </div>
 
-          <div className="lg:col-span-5 grid grid-cols-2 gap-3.5">
+          <div className="lg:col-span-5 grid grid-cols-2 gap-3">
             {METRICS.map((stat) => (
               <div
                 key={stat.label}
-                className="bg-white/[0.07] hover:bg-white/[0.12] backdrop-blur-xl rounded-3xl p-6 text-left transition-all duration-300 hover:-translate-y-1 shadow-xl shadow-black/15"
+                className="bg-white/[0.06] hover:bg-white/[0.11] backdrop-blur-md rounded-2xl p-5 text-left transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-black/20"
               >
-                <p className="text-3xl sm:text-4xl font-extrabold tracking-tight text-white">
+                <p className="text-2xl sm:text-3xl font-extrabold text-white">
                   {stat.value}
                 </p>
-                <p className="text-xs text-white/70 mt-1.5">{stat.label}</p>
+                <p className="text-xs text-white/65 mt-1">{stat.label}</p>
               </div>
             ))}
           </div>
         </section>
 
-        {/* 2. TENTANG KAMI */}
-        <section className="py-14 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          <div className="lg:col-span-5">
-            <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#6EE7B7] mb-2">
-              Tentang Kami
+        {/* 2. POSTER & OPREC TERBARU (INTERAKTIF) */}
+        <section id="sedang-dibuka" className="py-8 sm:py-10 scroll-mt-14">
+          <div className="mb-5">
+            <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#6EE7B7] mb-1">
+              Info Pendaftaran &amp; Oprec
             </p>
-            <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight leading-snug">
-              Self-development bukan tentang menjadi sempurna.
+            <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight">
+              Sedang Dibuka Saat Ini
             </h2>
           </div>
-          <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div className="bg-white/[0.06] hover:bg-white/[0.1] backdrop-blur-md rounded-3xl p-6 transition-all duration-300">
-              <p className="text-xs font-bold uppercase tracking-wider text-[#6EE7B7] mb-2">
-                Visi
-              </p>
-              <p className="text-sm text-white/80 leading-relaxed">
-                Membantu anak muda Indonesia menemukan potensi, passion, dan
-                arah pengembangan diri yang nyata.
-              </p>
-            </div>
-            <div className="bg-white/[0.06] hover:bg-white/[0.1] backdrop-blur-md rounded-3xl p-6 transition-all duration-300">
-              <p className="text-xs font-bold uppercase tracking-wider text-[#6EE7B7] mb-2">
-                Misi
-              </p>
-              <p className="text-sm text-white/80 leading-relaxed">
-                Menyebarkan growth mindset dan memfasilitasi ruang berkembang
-                yang suportif sejak 2021.
-              </p>
-            </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            {OPEN_NOW.map((item) => (
+              <div
+                key={item.id}
+                className="group bg-white/[0.07] hover:bg-white/[0.12] backdrop-blur-xl rounded-3xl p-4 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1.5 hover:shadow-2xl hover:shadow-black/25"
+              >
+                <div>
+                  {item.image ? (
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setSelectedPoster({
+                          title: item.title,
+                          image: item.image,
+                          href: item.href,
+                          cta: item.cta,
+                        })
+                      }
+                      className="w-full aspect-[4/5] rounded-2xl overflow-hidden bg-white/5 mb-4 block cursor-pointer"
+                    >
+                      <img
+                        src={item.image}
+                        alt={item.title}
+                        className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                      />
+                    </button>
+                  ) : (
+                    <div className="w-full aspect-[4/5] rounded-2xl bg-[#041B14]/60 mb-4 flex flex-col items-center justify-center p-5 text-center">
+                      <BeraniMulaiLogo size="md" />
+                      <p className="text-xs text-white/60 mt-4 leading-relaxed">
+                        Belum buka oprec &amp; pendaftaran. Nantikan pengumuman resminya.
+                      </p>
+                    </div>
+                  )}
+
+                  <div className="flex items-center gap-2 mb-2">
+                    <span
+                      className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider ${
+                        item.isOpen
+                          ? "bg-[#00B37E]/25 text-[#6EE7B7]"
+                          : "bg-white/10 text-white/65"
+                      }`}
+                    >
+                      {item.isOpen && (
+                        <span className="w-1.5 h-1.5 rounded-full bg-[#34D399] animate-pulse" />
+                      )}
+                      {item.status}
+                    </span>
+                  </div>
+
+                  <p className="text-[11px] font-semibold text-white/60">
+                    {item.category}
+                  </p>
+                  <h3 className="text-base font-extrabold text-white mt-0.5 leading-snug">
+                    {item.title}
+                  </h3>
+                  <p className="text-xs text-white/70 mt-1.5 leading-relaxed">
+                    {item.desc}
+                  </p>
+                </div>
+
+                <Link
+                  href={item.href}
+                  className={`mt-4 block w-full py-2.5 rounded-full text-xs font-bold text-center transition-all duration-300 active:scale-95 ${
+                    item.isOpen
+                      ? "bg-[#00B37E] hover:bg-[#00CA8E] text-white shadow-md shadow-[#00B37E]/25"
+                      : "bg-white/10 hover:bg-white/20 text-white/85"
+                  }`}
+                >
+                  {item.cta}
+                </Link>
+              </div>
+            ))}
           </div>
         </section>
 
-        {/* 3. TIGA RUANG TUMBUH — Logo Besar & Tanpa Tanda Panah */}
-        <section id="program" className="py-14 scroll-mt-20">
-          <div className="mb-8">
-            <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#6EE7B7] mb-2">
-              Program Utama
+        {/* 3. TIGA RUANG TUMBUH — Logo Rata Kiri Presisi */}
+        <section id="program" className="py-8 sm:py-10 scroll-mt-14">
+          <div className="mb-5">
+            <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#6EE7B7] mb-1">
+              Pendaftaran &amp; Program
             </p>
             <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight">
               Tiga Ruang Tumbuh
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
             {PROGRAMS.map((item) => (
               <div
                 key={item.id}
-                className="group bg-white/[0.07] hover:bg-white/[0.12] backdrop-blur-xl rounded-3xl p-7 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1.5 shadow-xl shadow-black/15"
+                className="group bg-white/[0.07] hover:bg-white/[0.11] backdrop-blur-xl rounded-3xl p-6 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1.5 hover:shadow-2xl hover:shadow-black/20"
               >
                 <div>
-                  <div className="h-20 flex items-center mb-5 transition-transform duration-300 group-hover:scale-105 origin-left">
+                  <div className="h-16 w-full flex items-center justify-start mb-4 transition-transform duration-300 group-hover:scale-105 origin-left">
                     {item.logo}
                   </div>
                   <p className="text-[11px] font-bold uppercase tracking-wider text-[#6EE7B7] mb-1">
                     {item.tagline}
                   </p>
-                  <h3 className="text-xl font-extrabold text-white">
+                  <h3 className="text-lg font-extrabold text-white">
                     {item.title}
                   </h3>
-                  <p className="text-sm text-white/75 leading-relaxed mt-2">
+                  <p className="text-xs sm:text-sm text-white/75 leading-relaxed mt-1.5">
                     {item.desc}
                   </p>
 
-                  <ul className="mt-4 space-y-2">
+                  <ul className="mt-3.5 space-y-1.5">
                     {item.points.map((pt) => (
                       <li
                         key={pt}
@@ -314,7 +385,7 @@ export default function HomePage() {
 
                 <Link
                   href={item.href}
-                  className="mt-7 block w-full py-3 rounded-full bg-white/10 group-hover:bg-[#00B37E] text-white text-sm font-bold text-center transition-all duration-300 active:scale-95"
+                  className="mt-6 block w-full py-2.5 rounded-full bg-white/10 group-hover:bg-[#00B37E] text-white text-xs sm:text-sm font-bold text-center transition-all duration-300 active:scale-95"
                 >
                   {item.cta}
                 </Link>
@@ -323,70 +394,19 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* 4. PETA PERTUMBUHAN (Compact Interactive) */}
-        <section className="py-14">
-          <div className="bg-white/[0.06] backdrop-blur-xl rounded-3xl p-6 sm:p-8 shadow-xl shadow-black/15">
-            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
-              <div>
-                <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#6EE7B7] mb-1.5">
-                  Peta Pertumbuhan
-                </p>
-                <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight">
-                  5 Tahap Bertumbuh Bersama
-                </h2>
-              </div>
-              <span className="text-xs font-bold text-[#6EE7B7]">
-                {JOURNEY_STEPS[activeStep].tag}
-              </span>
-            </div>
-
-            <div className="grid grid-cols-5 gap-2 mb-5">
-              {JOURNEY_STEPS.map((item, idx) => {
-                const isActive = activeStep === idx;
-                return (
-                  <button
-                    key={item.step}
-                    type="button"
-                    onClick={() => setActiveStep(idx)}
-                    className={`rounded-2xl py-3 px-2 sm:px-4 text-left transition-all duration-300 ${
-                      isActive
-                        ? "bg-[#00B37E] text-white shadow-lg shadow-[#00B37E]/30 -translate-y-0.5"
-                        : "bg-white/[0.06] text-white/65 hover:bg-white/[0.12]"
-                    }`}
-                  >
-                    <p className="text-xs font-extrabold">{item.step}</p>
-                    <p className="hidden sm:block text-[11px] font-semibold mt-1 truncate">
-                      {item.title}
-                    </p>
-                  </button>
-                );
-              })}
-            </div>
-
-            <div className="bg-[#041B14]/65 rounded-2xl p-5 sm:p-6 transition-all duration-300">
-              <h3 className="text-xl font-extrabold text-white">
-                {JOURNEY_STEPS[activeStep].title}
-              </h3>
-              <p className="text-sm text-white/80 mt-1.5 leading-relaxed max-w-2xl">
-                {JOURNEY_STEPS[activeStep].desc}
-              </p>
-            </div>
-          </div>
-        </section>
-
-        {/* 5. PANDUAN INTERAKTIF UNTUK GROWMATES */}
-        <section id="panduan" className="py-14 scroll-mt-20">
-          <div className="bg-gradient-to-br from-white/[0.1] to-white/[0.04] backdrop-blur-xl rounded-3xl p-6 sm:p-10 shadow-2xl shadow-black/20">
-            <div className="mb-6">
-              <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#6EE7B7] mb-1.5">
+        {/* 4. PANDUAN INTERAKTIF */}
+        <section id="panduan" className="py-8 sm:py-10 scroll-mt-14">
+          <div className="bg-white/[0.07] backdrop-blur-xl rounded-3xl p-6 sm:p-8">
+            <div className="mb-5">
+              <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#6EE7B7] mb-1">
                 Panduan Cepat
               </p>
-              <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight">
+              <h2 className="text-xl sm:text-2xl font-extrabold tracking-tight">
                 Bingung mau mulai dari mana?
               </h2>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mb-6">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 mb-5">
               {GUIDE_OPTIONS.map((opt, idx) => {
                 const isSelected = selectedGuide === idx;
                 return (
@@ -394,7 +414,7 @@ export default function HomePage() {
                     key={opt.label}
                     type="button"
                     onClick={() => setSelectedGuide(idx)}
-                    className={`text-left px-5 py-4 rounded-2xl text-xs sm:text-sm font-semibold transition-all duration-300 ${
+                    className={`text-left px-4 py-3.5 rounded-2xl text-xs font-semibold transition-all duration-300 ${
                       isSelected
                         ? "bg-[#00B37E] text-white shadow-lg shadow-[#00B37E]/30 -translate-y-0.5"
                         : "bg-white/[0.08] text-white/80 hover:bg-white/[0.14]"
@@ -406,21 +426,21 @@ export default function HomePage() {
               })}
             </div>
 
-            <div className="bg-[#041B14]/70 rounded-2xl p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-5">
+            <div className="bg-[#041B14]/70 rounded-2xl p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 transition-all duration-300">
               <div>
-                <p className="text-[11px] font-bold uppercase tracking-wider text-[#6EE7B7]">
+                <p className="text-[10px] font-bold uppercase tracking-wider text-[#6EE7B7]">
                   Rekomendasi Untukmu
                 </p>
-                <h3 className="text-xl font-extrabold text-white mt-0.5">
+                <h3 className="text-lg font-extrabold text-white mt-0.5">
                   {GUIDE_OPTIONS[selectedGuide].recommendation}
                 </h3>
-                <p className="text-sm text-white/75 mt-1 max-w-xl">
+                <p className="text-xs sm:text-sm text-white/75 mt-1 max-w-xl">
                   {GUIDE_OPTIONS[selectedGuide].desc}
                 </p>
               </div>
               <Link
                 href={GUIDE_OPTIONS[selectedGuide].href}
-                className="shrink-0 px-7 py-3 rounded-full bg-white text-[#06291E] hover:bg-[#D1FAE5] text-sm font-extrabold transition-all duration-300 hover:scale-[1.03] active:scale-95"
+                className="shrink-0 px-6 py-2.5 rounded-full bg-white text-[#06291E] hover:bg-[#D1FAE5] text-xs sm:text-sm font-extrabold transition-all duration-200 hover:scale-[1.03] active:scale-95"
               >
                 {GUIDE_OPTIONS[selectedGuide].cta}
               </Link>
@@ -428,74 +448,115 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* 6. JEJAK LANGKAH (COMPACT TIMELINE) */}
-        <section className="py-14">
-          <div className="mb-6">
-            <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#6EE7B7] mb-1.5">
-              Jejak Langkah
-            </p>
-            <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight">
-              Bertumbuh Sejak 2021
-            </h2>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
-            {MILESTONES.map((item) => (
-              <div
-                key={item.date}
-                className="bg-white/[0.06] hover:bg-white/[0.1] backdrop-blur-md rounded-2xl p-5 transition-all duration-300 hover:-translate-y-1"
-              >
-                <p className="text-[11px] font-bold uppercase tracking-wider text-[#6EE7B7]">
-                  {item.date}
+        {/* 5. PETA PERTUMBUHAN — Angka 01-05 Presisi di Tengah */}
+        <section className="py-8 sm:py-10">
+          <div className="bg-white/[0.06] backdrop-blur-xl rounded-3xl p-6 sm:p-8">
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-5">
+              <div>
+                <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#6EE7B7] mb-1">
+                  Peta Pertumbuhan
                 </p>
-                <h3 className="text-sm font-extrabold text-white mt-1.5">
-                  {item.title}
-                </h3>
-                <p className="text-xs text-white/70 mt-1.5 leading-relaxed">
-                  {item.desc}
-                </p>
+                <h2 className="text-xl sm:text-2xl font-extrabold tracking-tight">
+                  5 Tahap Bertumbuh Bersama
+                </h2>
               </div>
-            ))}
+              <span className="text-xs font-bold text-[#6EE7B7]">
+                {JOURNEY_STEPS[activeStep].tag}
+              </span>
+            </div>
+
+            <div className="grid grid-cols-5 gap-2 mb-4">
+              {JOURNEY_STEPS.map((item, idx) => {
+                const isActive = activeStep === idx;
+                return (
+                  <button
+                    key={item.step}
+                    type="button"
+                    onClick={() => setActiveStep(idx)}
+                    className={`rounded-2xl py-3 px-1.5 sm:px-3 flex flex-col items-center justify-center text-center transition-all duration-300 ${
+                      isActive
+                        ? "bg-[#00B37E] text-white shadow-lg shadow-[#00B37E]/30 -translate-y-0.5"
+                        : "bg-white/[0.06] text-white/65 hover:bg-white/[0.12]"
+                    }`}
+                  >
+                    <span className="text-sm font-extrabold leading-none">
+                      {item.step}
+                    </span>
+                    <span className="hidden sm:block text-[11px] font-semibold mt-1.5 leading-tight">
+                      {item.title}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+
+            <div className="bg-[#041B14]/65 rounded-2xl p-5 transition-all duration-300">
+              <h3 className="text-lg font-extrabold text-white">
+                {JOURNEY_STEPS[activeStep].title}
+              </h3>
+              <p className="text-xs sm:text-sm text-white/80 mt-1 leading-relaxed max-w-2xl">
+                {JOURNEY_STEPS[activeStep].desc}
+              </p>
+            </div>
           </div>
         </section>
 
-        {/* 7. KOLABORASI & CTA PENUTUP */}
-        <section className="pt-8 pb-20">
-          <p className="text-xs font-bold uppercase tracking-[0.2em] text-white/50 mb-4">
+        {/* 6. KOLABORASI RINGKAS */}
+        <section className="pt-4 pb-10">
+          <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-white/50 mb-3">
             Pernah Berkolaborasi Bersama
           </p>
-          <div className="flex flex-wrap gap-2.5 mb-12">
+          <div className="flex flex-wrap gap-2">
             {COLLABORATORS.map((brand) => (
               <span
                 key={brand}
-                className="px-4 py-2 rounded-full bg-white/[0.06] hover:bg-white/[0.12] text-white/75 hover:text-white text-xs font-semibold transition-all duration-300"
+                className="px-3.5 py-1.5 rounded-full bg-white/[0.06] hover:bg-white/[0.12] text-white/75 hover:text-white text-xs font-medium transition-all duration-300"
               >
                 {brand}
               </span>
             ))}
           </div>
-
-          <div className="bg-gradient-to-r from-[#00B37E]/25 via-[#00657F]/30 to-[#00B37E]/25 backdrop-blur-xl rounded-3xl p-8 sm:p-12 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
-            <div>
-              <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight">
-                Kenapa tidak mulai sekarang?
-              </h2>
-              <p className="text-sm text-white/80 mt-1.5 max-w-lg">
-                Ingin berkolaborasi atau bergabung menjadi bagian dari Grow
-                Bareng? Mari ngobrol langsung dengan tim kami.
-              </p>
-            </div>
-            <a
-              href="https://wa.me/6285694057352?text=Halo%20Grow%20Bareng%2C%20saya%20ingin%20bertanya%20atau%20berkolaborasi."
-              target="_blank"
-              rel="noopener noreferrer"
-              className="shrink-0 px-8 py-3.5 rounded-full bg-[#00B37E] hover:bg-[#00CA8E] text-white text-sm font-bold transition-all duration-300 shadow-lg shadow-[#00B37E]/25 hover:-translate-y-0.5 active:scale-95"
-            >
-              Hubungi Tim
-            </a>
-          </div>
         </section>
       </div>
+
+      {/* Modal Preview Poster Saat Diklik */}
+      {selectedPoster && (
+        <div
+          className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4"
+          onClick={() => setSelectedPoster(null)}
+        >
+          <div
+            className="bg-[#06291E] rounded-3xl p-4 sm:p-5 max-w-sm w-full shadow-2xl animate-fade-up"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="aspect-[4/5] rounded-2xl overflow-hidden bg-black/20 mb-4">
+              <img
+                src={selectedPoster.image}
+                alt={selectedPoster.title}
+                className="w-full h-full object-cover"
+              />
+            </div>
+            <h3 className="text-lg font-extrabold text-white mb-3">
+              {selectedPoster.title}
+            </h3>
+            <div className="flex items-center gap-2.5">
+              <Link
+                href={selectedPoster.href}
+                className="flex-1 py-2.5 rounded-full bg-[#00B37E] hover:bg-[#00CA8E] text-white text-xs font-bold text-center transition"
+              >
+                {selectedPoster.cta}
+              </Link>
+              <button
+                type="button"
+                onClick={() => setSelectedPoster(null)}
+                className="px-5 py-2.5 rounded-full bg-white/10 hover:bg-white/20 text-white text-xs font-semibold transition"
+              >
+                Tutup
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
