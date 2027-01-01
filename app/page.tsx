@@ -8,7 +8,7 @@ import {
   BeraniMulaiLogo,
 } from "./components/Navbar";
 
-type EventTheme = "health" | "ramadan" | "reading" | "detox" | "running";
+type EventTheme = "health" | "ramadan" | "reading" | "detox" | "running" | "volunteer";
 
 type EventItem = {
   id: string;
@@ -126,6 +126,23 @@ const AGENDA_EVENTS: EventItem[] = [
     ],
     href: "/hours-and-miles",
     cta: "Ikut Hours & Miles",
+  },
+  {
+    id: "oprec-volunteer",
+    category: "Oprec Volunteer",
+    date: "Batch Terbaru",
+    time: "Online / Hybrid",
+    title: "Open Recruitment Volunteer",
+    subtitle: "Jadi bagian dari tim Grow Bareng",
+    posterPrefix: "/poster/oprec-volunteer",
+    theme: "volunteer",
+    details: [
+      "Terbuka untuk kamu yang ingin belajar merancang program, event, konten, dan kolaborasi.",
+      "Bergabung bareng 100+ alumni tim untuk membangun ruang tumbuh yang suportif.",
+      "Cek divisi yang sedang dibuka dan alur pendaftaran di halaman Volunteer.",
+    ],
+    href: "/volunteer",
+    cta: "Daftar Volunteer",
   },
 ];
 
@@ -277,6 +294,34 @@ function ThematicPosterVisual({
           <path d="M18 32h24v12a10 10 0 0 1-10 10H28a10 10 0 0 1-10-10V32z" />
           <path d="M42 35h4a5 5 0 0 1 0 10h-4" />
           <path d="M24 24c0-4 3-4 3-8M32 24c0-4 3-4 3-8" className="animate-pulse" />
+        </svg>
+        <span className="text-[10px] font-bold uppercase tracking-widest text-[#6EE7B7]">
+          {labelText}
+        </span>
+        {!compact && (
+          <span className="text-[10px] text-white/45 mt-0.5">Segera hadir</span>
+        )}
+      </div>
+    );
+  }
+  if (theme === "volunteer") {
+    return (
+      <div className="w-full h-full flex flex-col items-center justify-center p-3 text-center relative overflow-hidden">
+        <div className="absolute w-28 h-28 rounded-full bg-[#34D399]/20 blur-2xl animate-pulse" />
+        <svg
+          viewBox="0 0 64 64"
+          className={`${iconSize} text-[#6EE7B7] relative z-10 animate-orb`}
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2.2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        >
+          <path d="M22 30a6 6 0 1 0 0-12 6 6 0 0 0 0 12z" />
+          <path d="M42 30a6 6 0 1 0 0-12 6 6 0 0 0 0 12z" />
+          <path d="M10 48c0-6.6 5.4-12 12-12 2.8 0 5.4 1 7.4 2.6" />
+          <path d="M54 48c0-6.6-5.4-12-12-12-2.8 0-5.4 1-7.4 2.6" />
+          <path d="M24 52c0-5.5 3.6-10 8-10s8 4.5 8 10" />
         </svg>
         <span className="text-[10px] font-bold uppercase tracking-widest text-[#6EE7B7]">
           {labelText}
@@ -514,7 +559,7 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* 3. TIGA RUANG TUMBUH */}
+        {/* 3. TIGA RUANG TUMBUH — LOGO DIPERBESAR & PROPORSIONAL */}
         <section id="program" className="py-8 scroll-mt-20">
           <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight mb-5">
             Tiga Ruang Tumbuh
@@ -526,8 +571,10 @@ export default function HomePage() {
                 className="card-glow border border-white/[0.08] hover:border-[#34D399]/50 group bg-white/[0.07] hover:bg-white/[0.12] backdrop-blur-xl rounded-3xl p-6 flex flex-col justify-between"
               >
                 <div>
-                  <div className="h-14 w-full flex items-center justify-start mb-4">
-                    {item.logo}
+                  <div className="h-20 w-full flex items-center justify-start mb-4 overflow-visible">
+                    <div className="scale-[1.4] origin-left">
+                      {item.logo}
+                    </div>
                   </div>
                   <p className="text-[11px] font-bold uppercase tracking-wider text-[#6EE7B7] mb-1">
                     {item.tagline}
