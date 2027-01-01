@@ -24,43 +24,96 @@ export default function RootLayout({
         <style>{`
           body {
             font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #06291E;
+            color: #ffffff;
           }
 
-          @keyframes floatSlow {
-            0%, 100% { transform: translateY(0px) scale(1); }
-            50% { transform: translateY(-18px) scale(1.04); }
+          @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+          }
+          .bg-animated-gradient {
+            background: linear-gradient(135deg, #06291E, #0B4A38, #073326, #041B14, #094030);
+            background-size: 300% 300%;
+            animation: gradientShift 14s ease infinite;
           }
 
-          @keyframes floatReverse {
-            0%, 100% { transform: translateY(0px) translateX(0px); }
-            50% { transform: translateY(16px) translateX(12px); }
+          @keyframes marquee {
+            0% { transform: translateX(0%); }
+            100% { transform: translateX(-50%); }
+          }
+          .animate-marquee {
+            display: flex;
+            width: max-content;
+            animation: marquee 22s linear infinite;
+          }
+          .animate-marquee:hover {
+            animation-play-state: paused;
           }
 
-          @keyframes shimmer {
+          @keyframes shineSweep {
+            0% { left: -75%; }
+            100% { left: 125%; }
+          }
+          .btn-shine {
+            position: relative;
+            overflow: hidden;
+          }
+          .btn-shine::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -75%;
+            width: 50%;
+            height: 100%;
+            background: linear-gradient(120deg, transparent, rgba(255,255,255,0.4), transparent);
+            transform: skewX(-20deg);
+            animation: shineSweep 3.2s ease-in-out infinite;
+          }
+
+          @keyframes popIn {
+            0% { opacity: 0; transform: translateY(18px) scale(0.96); }
+            100% { opacity: 1; transform: translateY(0) scale(1); }
+          }
+          .animate-pop-in {
+            animation: popIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+          }
+
+          @keyframes floatOrb {
+            0%, 100% { transform: translate(0px, 0px) scale(1); }
+            50% { transform: translate(24px, -28px) scale(1.1); }
+          }
+          .animate-orb {
+            animation: floatOrb 8s ease-in-out infinite;
+          }
+
+          @keyframes shimmerText {
             0% { background-position: -200% center; }
             100% { background-position: 200% center; }
           }
-
-          @keyframes fadeInUp {
-            0% { opacity: 0; transform: translateY(20px); }
-            100% { opacity: 1; transform: translateY(0); }
-          }
-
-          .animate-float-slow {
-            animation: floatSlow 7s ease-in-out infinite;
-          }
-
-          .animate-float-reverse {
-            animation: floatReverse 9s ease-in-out infinite;
-          }
-
           .animate-shimmer-text {
             background-size: 200% auto;
-            animation: shimmer 5s linear infinite;
+            animation: shimmerText 4.5s linear infinite;
           }
 
-          .animate-fade-up {
-            animation: fadeInUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+          .card-glow {
+            transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+                        background-color 0.3s ease,
+                        box-shadow 0.35s ease,
+                        border-color 0.3s ease;
+          }
+          .card-glow:hover {
+            transform: translateY(-6px) scale(1.01);
+            box-shadow: 0 18px 36px -12px rgba(0, 179, 126, 0.28);
+          }
+
+          @keyframes modalIn {
+            0% { opacity: 0; transform: scale(0.92) translateY(16px); }
+            100% { opacity: 1; transform: scale(1) translateY(0); }
+          }
+          .animate-modal-in {
+            animation: modalIn 0.32s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
           }
         `}</style>
       </head>
