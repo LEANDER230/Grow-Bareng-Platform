@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useCallback } from "react";
 import Link from "next/link";
 
 const WA_NUMBER = "6285694057352";
@@ -46,8 +46,16 @@ const HELPER_OPTIONS = [
 
 type Mood = "idle" | "thinking" | "happy";
 
-function GrowieAvatar({ mood = "idle", size = "sm" }: { mood?: Mood; size?: "sm" | "lg" }) {
-  const box = size === "lg" ? "w-16 h-16" : "w-10 h-10";
+function GrowieAvatar({
+  mood = "idle",
+  size = "sm",
+  withSign = false,
+}: {
+  mood?: Mood;
+  size?: "sm" | "lg";
+  withSign?: boolean;
+}) {
+  const box = size === "lg" ? "w-20 h-20" : "w-11 h-11";
   const animClass =
     mood === "happy"
       ? "growie-jump"
@@ -56,95 +64,174 @@ function GrowieAvatar({ mood = "idle", size = "sm" }: { mood?: Mood; size?: "sm"
       : "growie-float";
 
   return (
-    <div className={`${box} relative shrink-0 ${animClass}`}>
-      {mood === "happy" && (
-        <span className="absolute -inset-1 rounded-full bg-[#34D399]/35 blur-md animate-pulse" />
-      )}
-      <svg viewBox="0 0 80 80" className="w-full h-full relative z-10 drop-shadow-md">
-        <defs>
-          <linearGradient id="growieBody" x1="0%" y1="0%" x2="0%" y2="100%">
-            <stop offset="0%" stopColor="#10B981" />
-            <stop offset="100%" stopColor="#047857" />
-          </linearGradient>
-        </defs>
+    <div
+      className={`${box} relative shrink-0 flex items-center justify-center transition-transform duration-500 ease-out`}
+    >
+      <div
+        className={`w-full h-full relative z-10 ${animClass}`}
+        style={{ transition: "transform 0.35s cubic-bezier(0.22, 1, 0.36, 1)" }}
+      >
+        <svg viewBox="0 0 96 96" className="w-full h-full drop-shadow-md overflow-visible">
+          <defs>
+            <linearGradient id="growieBodyGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stopColor="#10B981" />
+              <stop offset="100%" stopColor="#047857" />
+            </linearGradient>
+          </defs>
 
-        {/* Tunas kecil di kepala (bukan daun kelapa) */}
-        <g className={mood === "happy" ? "growie-leaf-fast" : "growie-leaf"}>
-          <path d="M40 20 V11" stroke="#34D399" strokeWidth="3.5" strokeLinecap="round" />
-          <ellipse cx="33" cy="11" rx="6" ry="3.5" transform="rotate(-22 33 11)" fill="#6EE7B7" />
-          <ellipse cx="47" cy="11" rx="6" ry="3.5" transform="rotate(22 47 11)" fill="#34D399" />
-        </g>
+          {/* Soft glow saat happy */}
+          {mood === "happy" && (
+            <circle
+              cx="48"
+              cy="48"
+              r="34"
+              fill="#34D399"
+              opacity="0.18"
+              className="growie-glow-pulse"
+            />
+          )}
 
-        {/* Tangan kiri & kanan */}
-        <rect
-          x="10"
-          y="39"
-          width="9"
-          height="16"
-          rx="4.5"
-          fill="#059669"
-          className={mood === "happy" ? "growie-wave-left" : ""}
-        />
-        <rect
-          x="61"
-          y="39"
-          width="9"
-          height="16"
-          rx="4.5"
-          fill="#059669"
-          className={mood === "happy" ? "growie-wave-right" : ""}
-        />
-
-        {/* Badan capsule maskot */}
-        <rect
-          x="17"
-          y="20"
-          width="46"
-          height="46"
-          rx="18"
-          fill="url(#growieBody)"
-          stroke="#A7F3D0"
-          strokeWidth="1.5"
-          strokeOpacity="0.45"
-        />
-
-        {/* Wajah / visor krem lembut */}
-        <rect x="24" y="29" width="32" height="24" rx="10" fill="#ECFDF5" />
-
-        {/* Pipi merona */}
-        <circle cx="29.5" cy="45.5" r="2.6" fill="#F9A8D4" fillOpacity="0.7" />
-        <circle cx="50.5" cy="45.5" r="2.6" fill="#F9A8D4" fillOpacity="0.7" />
-
-        {/* Mata */}
-        {mood === "happy" ? (
-          <g stroke="#064E3B" strokeWidth="2.6" strokeLinecap="round" fill="none">
-            <path d="M30 40 Q33.5 35.5 37 40" />
-            <path d="M43 40 Q46.5 35.5 50 40" />
+          {/* Tunas simetris di kepala */}
+          <g className={mood === "happy" ? "growie-leaf-happy" : "growie-leaf-idle"}>
+            <path
+              d="M48 22 V12"
+              stroke="#34D399"
+              strokeWidth="3.5"
+              strokeLinecap="round"
+            />
+            <ellipse
+              cx="40"
+              cy="12"
+              rx="6.5"
+              ry="3.6"
+              transform="rotate(-20 40 12)"
+              fill="#6EE7B7"
+            />
+            <ellipse
+              cx="56"
+              cy="12"
+              rx="6.5"
+              ry="3.6"
+              transform="rotate(20 56 12)"
+              fill="#34D399"
+            />
           </g>
-        ) : (
-          <g className="growie-blink">
-            <circle cx="33.5" cy="39.5" r="3" fill="#064E3B" />
-            <circle cx="46.5" cy="39.5" r="3" fill="#064E3B" />
-            <circle cx="32.5" cy="38.2" r="1" fill="#ffffff" />
-            <circle cx="45.5" cy="38.2" r="1" fill="#ffffff" />
-          </g>
-        )}
 
-        {/* Mulut */}
-        {mood === "thinking" ? (
-          <circle cx="40" cy="46.5" r="2" fill="#064E3B" />
-        ) : mood === "happy" ? (
-          <path d="M35.5 44.5 Q40 50.5 44.5 44.5" fill="none" stroke="#064E3B" strokeWidth="2.4" strokeLinecap="round" />
-        ) : (
-          <path d="M36.5 45.5 Q40 48.5 43.5 45.5" fill="none" stroke="#064E3B" strokeWidth="2" strokeLinecap="round" />
-        )}
-      </svg>
+          {/* Badan capsule simetris */}
+          <rect
+            x="22"
+            y="22"
+            width="52"
+            height="48"
+            rx="20"
+            fill="url(#growieBodyGrad)"
+            stroke="#A7F3D0"
+            strokeWidth="1.6"
+            strokeOpacity="0.45"
+          />
+
+          {/* Wajah visor krem lembut */}
+          <rect x="30" y="31" width="36" height="24" rx="10" fill="#ECFDF5" />
+
+          {/* Pipi merona */}
+          <circle cx="36" cy="48" r="2.6" fill="#F9A8D4" fillOpacity="0.7" />
+          <circle cx="60" cy="48" r="2.6" fill="#F9A8D4" fillOpacity="0.7" />
+
+          {/* Mata */}
+          {mood === "happy" ? (
+            <g stroke="#064E3B" strokeWidth="2.6" strokeLinecap="round" fill="none">
+              <path d="M36 42 Q40 37.5 44 42" />
+              <path d="M52 42 Q56 37.5 60 42" />
+            </g>
+          ) : (
+            <g className="growie-blink">
+              <circle cx="40" cy="41.5" r="3" fill="#064E3B" />
+              <circle cx="56" cy="41.5" r="3" fill="#064E3B" />
+              <circle cx="39" cy="40.2" r="1" fill="#ffffff" />
+              <circle cx="55" cy="40.2" r="1" fill="#ffffff" />
+            </g>
+          )}
+
+          {/* Mulut */}
+          {mood === "thinking" ? (
+            <circle cx="48" cy="48.5" r="2" fill="#064E3B" />
+          ) : mood === "happy" ? (
+            <path
+              d="M43 46.5 Q48 52.5 53 46.5"
+              fill="none"
+              stroke="#064E3B"
+              strokeWidth="2.4"
+              strokeLinecap="round"
+            />
+          ) : (
+            <path
+              d="M44 47.5 Q48 50.5 52 47.5"
+              fill="none"
+              stroke="#064E3B"
+              strokeWidth="2"
+              strokeLinecap="round"
+            />
+          )}
+
+          {/* Kertas / Papan yang dipegang Growie (simetris di depan dada) */}
+          {withSign ? (
+            <g className="growie-sign">
+              <rect
+                x="21"
+                y="60"
+                width="54"
+                height="24"
+                rx="6"
+                fill="#FFFBEB"
+                stroke="#FDE68A"
+                strokeWidth="1.5"
+              />
+              <text
+                x="48"
+                y="75.5"
+                textAnchor="middle"
+                fill="#065F46"
+                fontSize="10"
+                fontWeight="800"
+                fontFamily="system-ui, sans-serif"
+              >
+                GROWIE
+              </text>
+              {/* Dua tangan kecil memegang sisi kertas */}
+              <rect x="16" y="64" width="9" height="10" rx="4.5" fill="#059669" />
+              <rect x="71" y="64" width="9" height="10" rx="4.5" fill="#059669" />
+            </g>
+          ) : (
+            <>
+              <rect
+                x="13"
+                y="43"
+                width="9"
+                height="16"
+                rx="4.5"
+                fill="#059669"
+                className={mood === "happy" ? "growie-wave-left" : ""}
+              />
+              <rect
+                x="74"
+                y="43"
+                width="9"
+                height="16"
+                rx="4.5"
+                fill="#059669"
+                className={mood === "happy" ? "growie-wave-right" : ""}
+              />
+            </>
+          )}
+        </svg>
+      </div>
     </div>
   );
 }
 
 export default function GrowieWidget() {
   const [open, setOpen] = useState(false);
+  const [closing, setClosing] = useState(false);
   const [tab, setTab] = useState<"pilih" | "tanya">("tanya");
 
   // State tab Bantu Pilih
@@ -157,7 +244,19 @@ export default function GrowieWidget() {
   const [status, setStatus] = useState<Mood>("idle");
   const [waUrl, setWaUrl] = useState("");
 
-  // Reset saat pindah tab
+  // Smooth close dengan jeda animasi keluar
+  const handleClose = useCallback(() => {
+    if (closing) return;
+    setClosing(true);
+    setStatus("idle");
+    setTimeout(() => {
+      setOpen(false);
+      setClosing(false);
+      setPickLoading(false);
+    }, 240);
+  }, [closing]);
+
+  // Reset mood secara halus saat pindah tab
   useEffect(() => {
     setStatus("idle");
     setPickLoading(false);
@@ -188,7 +287,6 @@ export default function GrowieWidget() {
     const url = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(text)}`;
     setWaUrl(url);
 
-    // Tahap 1: Animasi berpikir (1,1 detik) -> Tahap 2: Animasi happy & tampil pesan konfirmasi (1,8 detik) -> Baru buka WA
     setTimeout(() => {
       setStatus("happy");
       setTimeout(() => {
@@ -198,91 +296,138 @@ export default function GrowieWidget() {
   };
 
   const resetForm = () => {
-    setQuestion("");
     setStatus("idle");
-    setWaUrl("");
+    setTimeout(() => {
+      setQuestion("");
+      setWaUrl("");
+    }, 150);
+  };
+
+  const resetPick = () => {
+    setStatus("idle");
+    setTimeout(() => {
+      setPick(null);
+      setPickLoading(false);
+    }, 150);
   };
 
   return (
     <>
       <style>{`
-        @keyframes growieFloat {
+        @keyframes growieFloatSmooth {
           0%, 100% { transform: translateY(0px); }
-          50% { transform: translateY(-5px); }
+          50% { transform: translateY(-4px); }
         }
-        @keyframes growieJump {
+        @keyframes growieJumpSmooth {
           0%, 100% { transform: translateY(0px) scale(1); }
-          30% { transform: translateY(-12px) scale(1.07); }
-          55% { transform: translateY(-2px) scale(0.97); }
-          75% { transform: translateY(-7px) scale(1.03); }
+          35% { transform: translateY(-10px) scale(1.04); }
+          60% { transform: translateY(-2px) scale(0.99); }
+          80% { transform: translateY(-5px) scale(1.01); }
         }
-        @keyframes growieThink {
-          0%, 100% { transform: rotate(-6deg) translateY(0); }
-          50% { transform: rotate(6deg) translateY(-3px); }
+        @keyframes growieThinkSmooth {
+          0%, 100% { transform: rotate(-4deg) translateY(0px); }
+          50% { transform: rotate(4deg) translateY(-2px); }
         }
-        @keyframes growieLeaf {
-          0%, 100% { transform: rotate(-6deg); }
-          50% { transform: rotate(6deg); }
+        @keyframes growieLeafIdle {
+          0%, 100% { transform: rotate(-4deg); }
+          50% { transform: rotate(4deg); }
         }
-        @keyframes growieWaveLeft {
+        @keyframes growieLeafHappy {
+          0%, 100% { transform: rotate(-9deg); }
+          50% { transform: rotate(9deg); }
+        }
+        @keyframes growieWaveL {
           0%, 100% { transform: rotate(0deg); }
-          50% { transform: rotate(22deg); }
+          50% { transform: rotate(18deg); }
         }
-        @keyframes growieWaveRight {
+        @keyframes growieWaveR {
           0%, 100% { transform: rotate(0deg); }
-          50% { transform: rotate(-22deg); }
+          50% { transform: rotate(-18deg); }
         }
-        @keyframes growieBlink {
+        @keyframes growieBlinkSmooth {
           0%, 46%, 50%, 100% { transform: scaleY(1); }
           48% { transform: scaleY(0.1); }
         }
-        @keyframes growieProgress {
+        @keyframes growieGlowPulse {
+          0%, 100% { opacity: 0.14; transform: scale(0.95); }
+          50% { opacity: 0.28; transform: scale(1.08); }
+        }
+        @keyframes growieModalIn {
+          0% { opacity: 0; transform: translateY(18px) scale(0.94); }
+          100% { opacity: 1; transform: translateY(0px) scale(1); }
+        }
+        @keyframes growieModalOut {
+          0% { opacity: 1; transform: translateY(0px) scale(1); }
+          100% { opacity: 0; transform: translateY(14px) scale(0.95); }
+        }
+        @keyframes growieBackdropIn {
+          0% { opacity: 0; }
+          100% { opacity: 1; }
+        }
+        @keyframes growieBackdropOut {
+          0% { opacity: 1; }
+          100% { opacity: 0; }
+        }
+        @keyframes growieProgressBar {
           0% { width: 0%; }
           100% { width: 100%; }
         }
-        .growie-float { animation: growieFloat 3s ease-in-out infinite; }
-        .growie-jump { animation: growieJump 0.9s cubic-bezier(0.34, 1.56, 0.64, 1) infinite; }
-        .growie-think { animation: growieThink 0.7s ease-in-out infinite; }
-        .growie-leaf { transform-origin: 40px 20px; animation: growieLeaf 2.4s ease-in-out infinite; }
-        .growie-leaf-fast { transform-origin: 40px 20px; animation: growieLeaf 0.45s ease-in-out infinite; }
-        .growie-wave-left { transform-origin: 14.5px 41px; animation: growieWaveLeft 0.45s ease-in-out infinite; }
-        .growie-wave-right { transform-origin: 65.5px 41px; animation: growieWaveRight 0.45s ease-in-out infinite; }
-        .growie-blink { transform-origin: 40px 39.5px; animation: growieBlink 4s infinite; }
-        .growie-progress { animation: growieProgress 1.8s linear forwards; }
+
+        .growie-float { animation: growieFloatSmooth 3.2s cubic-bezier(0.45, 0, 0.55, 1) infinite; }
+        .growie-jump { animation: growieJumpSmooth 1.05s cubic-bezier(0.37, 0, 0.63, 1) infinite; }
+        .growie-think { animation: growieThinkSmooth 1.1s cubic-bezier(0.45, 0, 0.55, 1) infinite; }
+
+        .growie-leaf-idle { transform-box: fill-box; transform-origin: center bottom; animation: growieLeafIdle 2.8s ease-in-out infinite; }
+        .growie-leaf-happy { transform-box: fill-box; transform-origin: center bottom; animation: growieLeafHappy 0.55s ease-in-out infinite; }
+        .growie-wave-left { transform-box: fill-box; transform-origin: center top; animation: growieWaveL 0.55s ease-in-out infinite; }
+        .growie-wave-right { transform-box: fill-box; transform-origin: center top; animation: growieWaveR 0.55s ease-in-out infinite; }
+        .growie-blink { transform-box: fill-box; transform-origin: center; animation: growieBlinkSmooth 4.2s infinite; }
+        .growie-glow-pulse { transform-box: fill-box; transform-origin: center; animation: growieGlowPulse 1.6s ease-in-out infinite; }
+
+        .growie-modal-in { animation: growieModalIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+        .growie-modal-out { animation: growieModalOut 0.24s cubic-bezier(0.4, 0, 1, 1) forwards; }
+        .growie-backdrop-in { animation: growieBackdropIn 0.25s ease-out forwards; }
+        .growie-backdrop-out { animation: growieBackdropOut 0.24s ease-in forwards; }
+        .growie-progress { animation: growieProgressBar 1.8s linear forwards; }
       `}</style>
 
-      {/* Tombol Floating */}
+      {/* Tombol Floating: Growie Simetris Megang Kertas */}
       <button
         type="button"
         onClick={() => {
+          setClosing(false);
           setOpen(true);
           setStatus("idle");
         }}
         style={{ position: "fixed", bottom: "20px", right: "20px", zIndex: 40 }}
-        className="flex items-center gap-2 pl-2 pr-4 py-1.5 rounded-full bg-[#06291E]/95 border border-[#34D399]/50 hover:border-[#34D399] text-white text-xs font-bold shadow-xl shadow-black/40 backdrop-blur-md transition-transform duration-200 hover:-translate-y-0.5 active:scale-95"
+        className="flex items-center gap-2.5 pl-2.5 pr-4 py-1.5 rounded-full bg-[#06291E]/95 border border-[#34D399]/50 hover:border-[#34D399] text-white text-xs font-bold shadow-xl shadow-black/40 backdrop-blur-md transition-all duration-300 ease-out hover:-translate-y-0.5 active:scale-95"
       >
-        <GrowieAvatar mood="idle" size="sm" />
+        <GrowieAvatar mood="idle" size="sm" withSign />
         <span className="whitespace-nowrap">Tanya Growie</span>
       </button>
 
-      {/* Modal */}
+      {/* Modal dengan Transisi Buka & Tutup Halus */}
       {open && (
         <div
-          className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4"
-          onClick={() => setOpen(false)}
+          className={`fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4 ${
+            closing ? "growie-backdrop-out" : "growie-backdrop-in"
+          }`}
+          onClick={handleClose}
         >
           <div
-            className="animate-modal-in bg-gradient-to-b from-[#0A3E2F] to-[#052118] border border-white/15 rounded-3xl p-6 max-w-sm w-full shadow-2xl"
+            className={`bg-gradient-to-b from-[#0A3E2F] to-[#052118] border border-white/15 rounded-3xl p-6 max-w-sm w-full shadow-2xl ${
+              closing ? "growie-modal-out" : "growie-modal-in"
+            }`}
             onClick={(e) => e.stopPropagation()}
           >
             {/* Header Karakter */}
             <div className="flex items-center gap-3.5 pb-4 border-b border-white/10">
-              <GrowieAvatar mood={status} size="lg" />
-              <div>
+              <GrowieAvatar mood={status} size="lg" withSign={status === "idle"} />
+              <div className="min-w-0">
                 <p className="text-[10px] font-bold uppercase tracking-widest text-[#6EE7B7]">
                   Growie · Grow Guide
                 </p>
-                <h3 className="text-base font-extrabold text-white leading-tight">
+                <h3 className="text-base font-extrabold text-white leading-tight transition-opacity duration-300">
                   {tab === "pilih" && pickLoading
                     ? "Mencarikan ruang terbaik..."
                     : tab === "pilih" && pick !== null
@@ -303,9 +448,9 @@ export default function GrowieWidget() {
               <button
                 type="button"
                 onClick={() => setTab("tanya")}
-                className={`py-1.5 rounded-full text-xs font-bold transition-colors ${
+                className={`py-1.5 rounded-full text-xs font-bold transition-all duration-200 ${
                   tab === "tanya"
-                    ? "bg-[#00B37E] text-white"
+                    ? "bg-[#00B37E] text-white shadow-sm"
                     : "text-white/65 hover:text-white"
                 }`}
               >
@@ -315,12 +460,11 @@ export default function GrowieWidget() {
                 type="button"
                 onClick={() => {
                   setTab("pilih");
-                  setPick(null);
-                  setPickLoading(false);
+                  resetPick();
                 }}
-                className={`py-1.5 rounded-full text-xs font-bold transition-colors ${
+                className={`py-1.5 rounded-full text-xs font-bold transition-all duration-200 ${
                   tab === "pilih"
-                    ? "bg-[#00B37E] text-white"
+                    ? "bg-[#00B37E] text-white shadow-sm"
                     : "text-white/65 hover:text-white"
                 }`}
               >
@@ -332,18 +476,24 @@ export default function GrowieWidget() {
             {tab === "tanya" && (
               <div className="mt-4">
                 {status === "thinking" ? (
-                  <div className="py-8 text-center animate-fade-up">
+                  <div className="py-8 text-center growie-modal-in">
                     <div className="inline-flex items-center gap-1.5">
                       <span className="w-2.5 h-2.5 rounded-full bg-[#34D399] animate-bounce" />
-                      <span className="w-2.5 h-2.5 rounded-full bg-[#34D399] animate-bounce" style={{ animationDelay: "120ms" }} />
-                      <span className="w-2.5 h-2.5 rounded-full bg-[#34D399] animate-bounce" style={{ animationDelay: "240ms" }} />
+                      <span
+                        className="w-2.5 h-2.5 rounded-full bg-[#34D399] animate-bounce"
+                        style={{ animationDelay: "120ms" }}
+                      />
+                      <span
+                        className="w-2.5 h-2.5 rounded-full bg-[#34D399] animate-bounce"
+                        style={{ animationDelay: "240ms" }}
+                      />
                     </div>
                     <p className="text-xs text-white/80 mt-3 font-medium">
                       Menyiapkan pesanmu untuk tim Grow Bareng...
                     </p>
                   </div>
                 ) : status === "happy" ? (
-                  <div className="bg-white/[0.08] border border-[#34D399]/40 rounded-2xl p-4 text-center animate-pop-in">
+                  <div className="bg-white/[0.08] border border-[#34D399]/40 rounded-2xl p-4 text-center growie-modal-in">
                     <p className="text-sm font-extrabold text-white">
                       Pesanmu diterima, tim kami akan segera membalas ya!
                     </p>
@@ -372,13 +522,13 @@ export default function GrowieWidget() {
                     </div>
                   </div>
                 ) : (
-                  <form onSubmit={handleSend} className="space-y-2.5">
+                  <form onSubmit={handleSend} className="space-y-2.5 growie-modal-in">
                     <input
                       type="text"
                       value={name}
                       onChange={(e) => setName(e.target.value)}
                       placeholder="Nama panggilanmu (opsional)"
-                      className="w-full px-4 py-2.5 rounded-2xl bg-white/[0.07] border border-white/10 focus:border-[#34D399] outline-none text-xs text-white placeholder:text-white/40"
+                      className="w-full px-4 py-2.5 rounded-2xl bg-white/[0.07] border border-white/10 focus:border-[#34D399] outline-none text-xs text-white placeholder:text-white/40 transition-colors"
                     />
                     <textarea
                       rows={3}
@@ -386,11 +536,11 @@ export default function GrowieWidget() {
                       value={question}
                       onChange={(e) => setQuestion(e.target.value)}
                       placeholder="Tulis pertanyaanmu di sini, nanti langsung dikirim sebagai: Halo Kak, saya GrowMates..."
-                      className="w-full px-4 py-2.5 rounded-2xl bg-white/[0.07] border border-white/10 focus:border-[#34D399] outline-none text-xs text-white placeholder:text-white/40 resize-none"
+                      className="w-full px-4 py-2.5 rounded-2xl bg-white/[0.07] border border-white/10 focus:border-[#34D399] outline-none text-xs text-white placeholder:text-white/40 resize-none transition-colors"
                     />
                     <button
                       type="submit"
-                      className="w-full py-2.5 rounded-full bg-[#00B37E] hover:bg-[#00CA8E] text-white text-xs font-bold transition-colors active:scale-95"
+                      className="w-full py-2.5 rounded-full bg-[#00B37E] hover:bg-[#00CA8E] text-white text-xs font-bold transition-all active:scale-95"
                     >
                       Kirim ke Tim
                     </button>
@@ -403,7 +553,7 @@ export default function GrowieWidget() {
             {tab === "pilih" && (
               <div className="mt-4">
                 {pick === null ? (
-                  <div className="space-y-2">
+                  <div className="space-y-2 growie-modal-in">
                     <p className="text-[11px] text-white/70 mb-2">
                       Pilih tujuanmu sekarang, biar Growie carikan program paling pas:
                     </p>
@@ -412,7 +562,7 @@ export default function GrowieWidget() {
                         key={opt.q}
                         type="button"
                         onClick={() => handleSelectProgram(idx)}
-                        className="w-full text-left px-4 py-3 rounded-2xl bg-white/[0.06] hover:bg-[#00B37E] border border-white/[0.06] text-xs font-semibold text-white transition-all hover:translate-x-0.5 flex items-center justify-between gap-2"
+                        className="w-full text-left px-4 py-3 rounded-2xl bg-white/[0.06] hover:bg-[#00B37E] border border-white/[0.06] text-xs font-semibold text-white transition-all duration-200 hover:translate-x-0.5 flex items-center justify-between gap-2"
                       >
                         <span>{opt.q}</span>
                         <span className="text-[#6EE7B7] font-bold">&rsaquo;</span>
@@ -420,18 +570,24 @@ export default function GrowieWidget() {
                     ))}
                   </div>
                 ) : pickLoading ? (
-                  <div className="py-8 text-center animate-fade-up">
+                  <div className="py-8 text-center growie-modal-in">
                     <div className="inline-flex items-center gap-1.5">
                       <span className="w-2.5 h-2.5 rounded-full bg-[#34D399] animate-bounce" />
-                      <span className="w-2.5 h-2.5 rounded-full bg-[#34D399] animate-bounce" style={{ animationDelay: "120ms" }} />
-                      <span className="w-2.5 h-2.5 rounded-full bg-[#34D399] animate-bounce" style={{ animationDelay: "240ms" }} />
+                      <span
+                        className="w-2.5 h-2.5 rounded-full bg-[#34D399] animate-bounce"
+                        style={{ animationDelay: "120ms" }}
+                      />
+                      <span
+                        className="w-2.5 h-2.5 rounded-full bg-[#34D399] animate-bounce"
+                        style={{ animationDelay: "240ms" }}
+                      />
                     </div>
                     <p className="text-xs text-white/80 mt-3 font-medium">
                       Mencocokkan program yang paling pas untukmu...
                     </p>
                   </div>
                 ) : (
-                  <div className="bg-white/[0.08] border border-[#34D399]/35 rounded-2xl p-4 animate-pop-in">
+                  <div className="bg-white/[0.08] border border-[#34D399]/35 rounded-2xl p-4 growie-modal-in">
                     <p className="text-[10px] font-bold uppercase tracking-widest text-[#6EE7B7]">
                       Rekomendasi Growie
                     </p>
@@ -457,7 +613,7 @@ export default function GrowieWidget() {
                       ) : (
                         <Link
                           href={HELPER_OPTIONS[pick].href}
-                          onClick={() => setOpen(false)}
+                          onClick={handleClose}
                           className="flex-1 py-2.5 rounded-full bg-[#00B37E] hover:bg-[#00CA8E] text-white text-xs font-bold text-center transition-colors"
                         >
                           {HELPER_OPTIONS[pick].cta}
@@ -465,10 +621,7 @@ export default function GrowieWidget() {
                       )}
                       <button
                         type="button"
-                        onClick={() => {
-                          setPick(null);
-                          setStatus("idle");
-                        }}
+                        onClick={resetPick}
                         className="px-4 py-2.5 rounded-full bg-white/10 hover:bg-white/20 text-xs font-semibold transition-colors"
                       >
                         Ulang
@@ -481,7 +634,7 @@ export default function GrowieWidget() {
 
             <button
               type="button"
-              onClick={() => setOpen(false)}
+              onClick={handleClose}
               className="mt-4 w-full py-2 rounded-full bg-white/10 hover:bg-white/20 text-xs font-semibold text-white/80 transition-colors"
             >
               Tutup
