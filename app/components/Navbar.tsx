@@ -15,7 +15,7 @@ export function GrowBarengLogo({ size = "md" }: { size?: "sm" | "md" | "lg" }) {
 }
 
 export function BacaBarengLogo({ size = "md" }: { size?: "sm" | "md" | "lg" }) {
-  const height = size === "sm" ? "h-8" : size === "lg" ? "h-14" : "h-11";
+  const height = size === "sm" ? "h-9" : size === "lg" ? "h-16" : "h-14";
   return (
     <img
       src="/logo-baca-bareng.png"
@@ -26,7 +26,7 @@ export function BacaBarengLogo({ size = "md" }: { size?: "sm" | "md" | "lg" }) {
 }
 
 export function HoursAndMilesLogo({ size = "md" }: { size?: "sm" | "md" | "lg" }) {
-  const height = size === "sm" ? "h-8" : size === "lg" ? "h-14" : "h-11";
+  const height = size === "sm" ? "h-9" : size === "lg" ? "h-16" : "h-14";
   return (
     <img
       src="/logo-hours-and-miles.png"
@@ -37,7 +37,7 @@ export function HoursAndMilesLogo({ size = "md" }: { size?: "sm" | "md" | "lg" }
 }
 
 export function BeraniMulaiLogo({ size = "md" }: { size?: "sm" | "md" | "lg" }) {
-  const height = size === "sm" ? "h-8" : size === "lg" ? "h-14" : "h-11";
+  const height = size === "sm" ? "h-9" : size === "lg" ? "h-16" : "h-14";
   return (
     <img
       src="/logo-berani-mulai.png"
@@ -59,7 +59,7 @@ export default function Navbar() {
           href="https://wa.me/6285694057352?text=Halo%20Grow%20Bareng%2C%20saya%20ingin%20bertanya."
           target="_blank"
           rel="noopener noreferrer"
-          className="px-5 py-2 rounded-full bg-[#00B37E] hover:bg-[#00CA8E] text-white text-xs sm:text-sm font-bold transition-all duration-300 shadow-lg shadow-[#00B37E]/25"
+          className="px-5 py-2 rounded-full bg-[#00B37E] hover:bg-[#00CA8E] text-white text-xs sm:text-sm font-bold transition-all duration-300 shadow-lg shadow-[#00B37E]/25 active:scale-95"
         >
           Hubungi Kami
         </a>
