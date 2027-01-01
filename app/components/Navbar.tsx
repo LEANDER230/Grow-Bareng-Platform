@@ -14,43 +14,40 @@ export function GrowBarengLogo({ size = "md" }: { size?: "sm" | "md" | "lg" }) {
   );
 }
 
-export function BacaBarengLogo({ size = "md" }: { size?: "sm" | "md" | "lg" }) {
-  const height = size === "sm" ? "h-8" : size === "lg" ? "h-14" : "h-12";
+export function BacaBarengLogo() {
   return (
     <img
       src="/logo-baca-bareng.png"
       alt="Baca Bareng Club"
-      className={`${height} w-auto object-contain object-left`}
+      className="h-12 w-auto max-w-[160px] object-contain object-left"
     />
   );
 }
 
-export function HoursAndMilesLogo({ size = "md" }: { size?: "sm" | "md" | "lg" }) {
-  const height = size === "sm" ? "h-8" : size === "lg" ? "h-14" : "h-12";
+export function HoursAndMilesLogo() {
   return (
     <img
       src="/logo-hours-and-miles.png"
       alt="Hours & Miles"
-      className={`${height} w-auto object-contain object-left`}
+      className="h-12 w-auto max-w-[160px] object-contain object-left"
     />
   );
 }
 
-export function BeraniMulaiLogo({ size = "md" }: { size?: "sm" | "md" | "lg" }) {
-  const height = size === "sm" ? "h-8" : size === "lg" ? "h-14" : "h-12";
+export function BeraniMulaiLogo() {
   return (
     <img
       src="/logo-berani-mulai.png"
       alt="Berani Mulai Festival"
-      className={`${height} w-auto object-contain object-left`}
+      className="h-11 w-auto max-w-[170px] object-contain object-left"
     />
   );
 }
 
 export default function Navbar() {
   return (
-    <header className="sticky top-0 z-50 bg-[#06291E]/65 backdrop-blur-md">
-      <div className="max-w-5xl mx-auto px-5 sm:px-8 h-12 flex items-center justify-between gap-4">
+    <header className="sticky top-0 z-50 bg-gradient-to-b from-[#06291E]/95 via-[#06291E]/60 to-transparent backdrop-blur-md">
+      <div className="max-w-5xl mx-auto px-5 sm:px-8 h-14 flex items-center justify-between gap-4">
         <Link href="/" className="shrink-0 flex items-center">
           <GrowBarengLogo size="sm" />
         </Link>
@@ -59,7 +56,7 @@ export default function Navbar() {
           href="https://wa.me/6285694057352?text=Halo%20Grow%20Bareng%2C%20saya%20ingin%20bertanya%20atau%20mendaftar."
           target="_blank"
           rel="noopener noreferrer"
-          className="btn-shine px-4 py-1.5 rounded-full bg-[#00B37E] hover:bg-[#00CA8E] text-white text-xs font-bold transition-transform duration-200 active:scale-95"
+          className="px-4 py-1.5 rounded-full bg-[#00B37E] hover:bg-[#00CA8E] text-white text-xs font-bold transition-all duration-200 active:scale-95 shadow-lg shadow-[#00B37E]/25"
         >
           Hubungi Kami
         </a>
