@@ -1,38 +1,48 @@
 "use client";
 
 import React from "react";
+import {
+  GrowBarengLogo,
+  BacaBarengLogo,
+  HoursAndMilesLogo,
+  BeraniMulaiLogo,
+} from "./Navbar";
 
 const SOCIAL_ACCOUNTS = [
   {
     href: "https://instagram.com/grow.bareng",
     handle: "@grow.bareng",
     desc: "Info utama, oprec & kolaborasi",
+    logo: <GrowBarengLogo size="sm" />,
   },
   {
     href: "https://instagram.com/bacabareng.club",
     handle: "@bacabareng.club",
     desc: "30 Day Challenge & Digital Detox",
+    logo: <BacaBarengLogo size="sm" />,
   },
   {
     href: "https://instagram.com/hoursnmiles",
     handle: "@hoursnmiles",
     desc: "Jadwal lari santai & Back to Nature",
+    logo: <HoursAndMilesLogo size="sm" />,
   },
   {
     href: "https://instagram.com/beranimulaifest",
     handle: "@beranimulaifest",
     desc: "Update festival & speaker tahunan",
+    logo: <BeraniMulaiLogo size="sm" />,
   },
 ];
 
 function InstagramIcon() {
   return (
     <svg
-      className="w-5 h-5 text-[#6EE7B7] group-hover:text-white transition-colors shrink-0"
+      className="w-4 h-4 text-[#6EE7B7] group-hover:text-white transition-colors shrink-0"
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
-      strokeWidth="1.8"
+      strokeWidth="1.9"
       strokeLinecap="round"
       strokeLinejoin="round"
       aria-hidden="true"
@@ -46,53 +56,60 @@ function InstagramIcon() {
 
 export default function Footer() {
   return (
-    <footer className="relative overflow-hidden bg-gradient-to-b from-transparent via-[#06291E]/95 to-[#03140F] pt-10 pb-6 px-5 sm:px-8">
-      <div className="absolute top-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-[#34D399]/60 to-transparent animate-shimmer-text" />
+    <footer className="relative overflow-hidden bg-gradient-to-b from-transparent via-[#06291E]/95 to-[#03140F] pt-12 pb-7 px-5 sm:px-8">
+      {/* Garis cahaya shimmer di atas footer */}
+      <div className="absolute top-0 left-0 right-0 h-[1.5px] bg-gradient-to-r from-transparent via-[#34D399]/80 to-transparent animate-shimmer-text" />
 
-      <div className="relative z-10 max-w-5xl mx-auto">
-        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pb-6">
-          <div>
-            <h2 className="text-lg sm:text-xl font-extrabold text-white">
-              Ikuti keseharian &amp; jadwal terbaru kami.
-            </h2>
-            <p className="text-xs text-white/65 mt-1">
-              Biar nggak ketinggalan slot program, buka akun Instagram sesuai ruang yang kamu minati.
-            </p>
-          </div>
-          <a
-            href="https://wa.me/6285694057352?text=Halo%20Grow%20Bareng%2C%20saya%20ingin%20bertanya."
-            target="_blank"
-            rel="noopener noreferrer"
-            className="btn-shine shrink-0 px-5 py-2.5 rounded-full bg-[#00B37E] hover:bg-[#00CA8E] text-white text-xs font-bold transition-transform duration-200 active:scale-95"
-          >
-            Chat Tim via WhatsApp
-          </a>
+      {/* Cahaya ambient bersinar lembut di belakang kartu */}
+      <div className="pointer-events-none absolute -bottom-20 left-1/2 -translate-x-1/2 w-[38rem] h-[16rem] rounded-full bg-[#00B37E]/25 blur-[110px] animate-orb" />
+
+      <div className="relative z-10 max-w-6xl mx-auto">
+        {/* Heading terpusat tanpa tombol WhatsApp */}
+        <div className="text-center max-w-xl mx-auto mb-8">
+          <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-[#6EE7B7] mb-1.5">
+            Ikuti Ekosistem Kami
+          </p>
+          <h2 className="text-xl sm:text-2xl font-extrabold tracking-tight text-white">
+            Jangan lewatkan jadwal &amp; keseruan terbaru kami di Instagram.
+          </h2>
         </div>
 
-        {/* Grid 4 kolom sejajar dengan ikon Instagram di sebelah kanan */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pb-7 border-b border-white/[0.08]">
-          {SOCIAL_ACCOUNTS.map((acc) => (
+        {/* Grid 4 kartu logo asli + ikon Instagram + animasi kilap bersinar */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 pb-8 border-b border-white/[0.08]">
+          {SOCIAL_ACCOUNTS.map((acc, idx) => (
             <a
               key={acc.href}
               href={acc.href}
               target="_blank"
               rel="noopener noreferrer"
-              className="group bg-white/[0.05] hover:bg-white/[0.11] border border-white/[0.07] hover:border-[#34D399]/50 rounded-2xl p-4 flex items-center justify-between gap-3 transition-all duration-300 hover:-translate-y-1"
+              style={{ animationDelay: `${idx * 80}ms` }}
+              className="btn-shine card-glow animate-pop-in group relative bg-white/[0.06] hover:bg-white/[0.12] border border-white/[0.1] hover:border-[#34D399]/70 backdrop-blur-xl rounded-2xl p-4 flex flex-col justify-between gap-4 shadow-lg shadow-black/20 hover:shadow-[#00B37E]/25"
             >
-              <div className="min-w-0">
-                <p className="text-xs font-bold text-[#6EE7B7] group-hover:text-white transition-colors truncate">
+              {/* Baris atas: Logo masing-masing + ikon Instagram */}
+              <div className="flex items-center justify-between gap-3">
+                <div className="h-8 flex items-center justify-start overflow-hidden">
+                  {acc.logo}
+                </div>
+                <div className="w-8 h-8 rounded-full bg-white/[0.06] group-hover:bg-[#00B37E]/30 border border-white/[0.08] flex items-center justify-center transition-all duration-300 group-hover:scale-110">
+                  <InstagramIcon />
+                </div>
+              </div>
+
+              {/* Baris bawah: Handle + keterangan singkat */}
+              <div>
+                <p className="text-xs font-extrabold text-[#6EE7B7] group-hover:text-white transition-colors">
                   {acc.handle}
                 </p>
-                <p className="text-[11px] text-white/60 mt-1 leading-snug">
+                <p className="text-[11px] text-white/65 mt-0.5 leading-snug">
                   {acc.desc}
                 </p>
               </div>
-              <InstagramIcon />
             </a>
           ))}
         </div>
 
-        <p className="pt-5 text-center text-[11px] text-white/45">
+        {/* Copyright rata tengah paling bawah */}
+        <p className="pt-6 text-center text-[11px] text-white/50 tracking-wide">
           © 2027 Grow Bareng. All rights reserved.
         </p>
       </div>
