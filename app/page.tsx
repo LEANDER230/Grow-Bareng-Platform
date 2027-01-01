@@ -15,6 +15,7 @@ type EventItem = {
   time: string;
   title: string;
   subtitle: string;
+  poster?: string;
   speakers?: string[];
   details: string[];
   href: string;
@@ -29,6 +30,7 @@ const METRICS = [
   { value: "100+", label: "Alumni Tim" },
 ];
 
+// Upload poster ke folder public/poster/ sesuai nama file di bawah
 const AGENDA_EVENTS: EventItem[] = [
   {
     id: "talk-1",
@@ -37,13 +39,15 @@ const AGENDA_EVENTS: EventItem[] = [
     time: "19:30–20:30 WIB",
     title: "Sehat Fisik, Sehat Pikiran.",
     subtitle: "Belajar Bareng Talk #1",
+    poster: "/poster/talk-1.jpg",
     speakers: [
       "dr. Faris Annas — Lecturer, Content Creator & Surfers",
       "Salsabila Nur Azizah — Trainer at FITHUB",
     ],
     details: [
-      "Memahami hubungan kesehatan fisik dengan fokus dan produktivitas.",
-      "Termasuk dalam tiket 30 Day Challenge (Q&A langsung bersama narasumber).",
+      "Belajar Bareng Talks adalah sesi diskusi interaktif bareng praktisi.",
+      "Membahas hubungan kesehatan fisik dengan fokus dan produktivitas.",
+      "Sudah termasuk dalam tiket 30 Day Challenge.",
     ],
     href: "https://bit.ly/DaftarBacaBarengClubGB",
     cta: "Daftar Sekarang",
@@ -56,12 +60,13 @@ const AGENDA_EVENTS: EventItem[] = [
     time: "19:30–20:30 WIB",
     title: "Menjadi Dewasa saat Puasa",
     subtitle: "Belajar Bareng Talk #2",
+    poster: "/poster/talk-2.jpg",
     speakers: [
       "Moh. Rifli Mubarak — Orygen Global Mental Health Fellow",
       "Naurah Nazifah, S.Psi — Founder & Counselor Narajiwa",
     ],
     details: [
-      "Self-awareness, emotional maturity, dan membangun kebiasaan positif.",
+      "Fokus pada self-awareness, emotional maturity, dan kebiasaan positif.",
       "Termasuk Group Access, Reading Kit (sticker & workbook), dan 4x Book Review.",
     ],
     href: "https://bit.ly/DaftarBacaBarengClubGB",
@@ -75,8 +80,9 @@ const AGENDA_EVENTS: EventItem[] = [
     time: "05:00 WIB · Zoom",
     title: "30 Day Reading Challenge",
     subtitle: "Bangun kebiasaan baca & journaling",
+    poster: "/poster/30-day-challenge.jpg",
     details: [
-      "Biar niat baca nggak cuma jadi wacana, mulai bareng mentor & teman yang suportif.",
+      "Cocok biar niat baca nggak cuma jadi wacana.",
       "Bonus Belajar Bareng Talks 1 & 2, Reading Kit, dan 4x Book Review.",
     ],
     href: "https://bit.ly/DaftarBacaBarengClubGB",
@@ -90,6 +96,7 @@ const AGENDA_EVENTS: EventItem[] = [
     time: "Di Taman",
     title: "Digital Detox: Silent Reading",
     subtitle: "Lepas HP sejenak & baca santai",
+    poster: "/poster/digital-detox.jpg",
     details: [
       "Ruang offline buat mengurangi screen time, main games, dan kenalan sama teman baru.",
       "Cek jadwal dan lokasi terbaru di halaman Baca Bareng Club.",
@@ -104,9 +111,9 @@ const AGENDA_EVENTS: EventItem[] = [
     time: "Mingguan & Bulanan",
     title: "Running & Back to Nature",
     subtitle: "10% sport, 10% networking, 80% fun",
+    poster: "/poster/hours-and-miles.jpg",
     details: [
       "Lari santai sepulang kerja tanpa tekanan pace sekaligus eksplor alam bareng circle baru.",
-      "Cocok buat kamu yang pengin aktif bergerak sambil nambah relasi.",
     ],
     href: "/hours-and-miles",
     cta: "Ikut Hours & Miles",
@@ -143,6 +150,38 @@ const PROGRAMS = [
   },
 ];
 
+const HELPER_OPTIONS = [
+  {
+    q: "Mau rutin baca & kurangi main HP",
+    title: "Baca Bareng Club",
+    desc: "Pas banget buat kamu yang pengin konsisten baca lewat 30 Day Challenge jam 5 pagi atau santai di Digital Detox.",
+    href: "/baca-bareng",
+    cta: "Buka Baca Bareng",
+  },
+  {
+    q: "Mau ikut diskusi & insight praktisi",
+    title: "Belajar Bareng Talks #1 & #2",
+    desc: "Sesi talkshow bareng narasumber keren soal kesehatan fisik, pikiran, dan kedewasaan emosional.",
+    href: "https://bit.ly/DaftarBacaBarengClubGB",
+    cta: "Daftar Sekarang",
+    external: true,
+  },
+  {
+    q: "Mau olahraga santai & cari teman baru",
+    title: "Hours & Miles",
+    desc: "Lari santai tanpa mikirin pace dan trip bulanan ke alam terbuka.",
+    href: "/hours-and-miles",
+    cta: "Ikut Hours & Miles",
+  },
+  {
+    q: "Mau bantu di balik layar sebagai tim",
+    title: "Volunteer Grow Bareng",
+    desc: "Gabung bareng 100+ alumni tim untuk ikut ngerancang event dan program seru lainnya.",
+    href: "/volunteer",
+    cta: "Daftar Volunteer",
+  },
+];
+
 const COLLABORATORS = [
   "Gramedia Digital",
   "MySkill",
@@ -158,8 +197,35 @@ const COLLABORATORS = [
   "Students CEOs",
 ];
 
+function PosterSlot({ src, alt }: { src?: string; alt: string }) {
+  const [failed, setFailed] = useState(false);
+
+  if (!src || failed) {
+    return (
+      <div className="w-full h-36 rounded-2xl bg-gradient-to-br from-[#00B37E]/25 via-[#0B4A38]/60 to-[#041B14] border border-white/[0.08] flex items-center justify-center mb-4">
+        <span className="text-[11px] font-bold uppercase tracking-widest text-white/50">
+          Poster Segera Hadir
+        </span>
+      </div>
+    );
+  }
+
+  return (
+    <div className="w-full h-36 rounded-2xl overflow-hidden mb-4 bg-[#041B14]">
+      <img
+        src={src}
+        alt={alt}
+        onError={() => setFailed(true)}
+        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+      />
+    </div>
+  );
+}
+
 export default function HomePage() {
   const [selectedEvent, setSelectedEvent] = useState<EventItem | null>(null);
+  const [helperOpen, setHelperOpen] = useState(false);
+  const [helperPick, setHelperPick] = useState<number | null>(null);
 
   return (
     <div className="relative min-h-screen bg-animated-gradient text-white overflow-x-hidden">
@@ -173,8 +239,8 @@ export default function HomePage() {
       </div>
 
       <div className="relative z-10 max-w-5xl mx-auto px-5 sm:px-8">
-        {/* 1. HERO (pt-28 sm:pt-32 biar bebas dari header) */}
-        <section className="pt-28 pb-10 sm:pt-32 sm:pb-12 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center animate-pop-in">
+        {/* 1. HERO — Rapat & bersih di bawah navbar */}
+        <section className="pt-20 pb-8 sm:pt-24 sm:pb-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center animate-pop-in">
           <div className="lg:col-span-7 text-left">
             <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight leading-[1.12]">
               Berani mulai,{" "}
@@ -218,14 +284,14 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* 2. AGENDA & PENDAFTARAN — SWIPE CAROUSEL PRESISI */}
+        {/* 2. AGENDA & PENDAFTARAN — SWIPE CAROUSEL + SLOT POSTER */}
         <section id="agenda" className="py-8 scroll-mt-20">
           <div className="mb-4">
             <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight">
               Agenda &amp; Pendaftaran
             </h2>
             <p className="text-xs sm:text-sm text-white/65 mt-1">
-              Geser ke samping untuk lihat semua program, lalu tap kartu untuk detail &amp; pendaftaran.
+              Geser ke samping untuk lihat semua acara, lalu tap untuk detail &amp; daftar.
             </p>
           </div>
 
@@ -235,10 +301,12 @@ export default function HomePage() {
                 key={ev.id}
                 type="button"
                 onClick={() => setSelectedEvent(ev)}
-                className="snap-start shrink-0 w-[80vw] sm:w-[295px] min-h-[215px] text-left card-glow border border-white/[0.08] hover:border-[#34D399]/50 bg-white/[0.07] hover:bg-white/[0.13] backdrop-blur-xl rounded-3xl p-5 flex flex-col justify-between active:scale-[0.98]"
+                className="group snap-start shrink-0 w-[82vw] sm:w-[300px] text-left card-glow border border-white/[0.08] hover:border-[#34D399]/50 bg-white/[0.07] hover:bg-white/[0.13] backdrop-blur-xl rounded-3xl p-4 flex flex-col justify-between active:scale-[0.98]"
               >
                 <div>
-                  <div className="flex items-center justify-between gap-2 mb-3">
+                  <PosterSlot src={ev.poster} alt={ev.title} />
+
+                  <div className="flex items-center justify-between gap-2 mb-2">
                     <span className="shrink-0 px-2.5 py-1 rounded-full bg-[#00B37E]/25 text-[#6EE7B7] text-[10px] font-bold uppercase tracking-wider">
                       {ev.category}
                     </span>
@@ -249,12 +317,9 @@ export default function HomePage() {
                   <p className="text-[11px] font-semibold text-[#A7F3D0]">
                     {ev.subtitle}
                   </p>
-                  <h3 className="text-lg font-extrabold text-white mt-0.5 leading-snug">
+                  <h3 className="text-base sm:text-lg font-extrabold text-white mt-0.5 leading-snug">
                     {ev.title}
                   </h3>
-                  <p className="text-xs text-white/70 mt-2 leading-relaxed line-clamp-2">
-                    {ev.details[0]}
-                  </p>
                 </div>
 
                 <div className="mt-4 pt-3 border-t border-white/[0.08] flex items-center justify-between gap-2 text-xs font-bold">
@@ -339,6 +404,105 @@ export default function HomePage() {
         </section>
       </div>
 
+      {/* Tombol Melayang Bantu Pilih Program */}
+      <button
+        type="button"
+        onClick={() => {
+          setHelperOpen(true);
+          setHelperPick(null);
+        }}
+        className="fixed bottom-5 right-5 z-40 btn-shine flex items-center gap-2 px-4 py-3 rounded-full bg-[#00B37E] hover:bg-[#00CA8E] text-white text-xs font-extrabold shadow-xl shadow-[#00B37E]/35 transition-transform duration-200 hover:scale-105 active:scale-95"
+      >
+        <span className="relative flex h-2.5 w-2.5">
+          <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-white opacity-75" />
+          <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-white" />
+        </span>
+        Bingung pilih?
+      </button>
+
+      {/* Modal Helper Bantu Pilih */}
+      {helperOpen && (
+        <div
+          className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4"
+          onClick={() => setHelperOpen(false)}
+        >
+          <div
+            className="animate-modal-in bg-[#06291E] border border-white/15 rounded-3xl p-6 max-w-sm w-full shadow-2xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <h3 className="text-lg font-extrabold text-white">
+              Cocoknya ikut yang mana ya?
+            </h3>
+            <p className="text-xs text-white/65 mt-1">
+              Pilih yang paling sesuai sama kebutuhanmu sekarang:
+            </p>
+
+            {helperPick === null ? (
+              <div className="mt-4 space-y-2">
+                {HELPER_OPTIONS.map((opt, idx) => (
+                  <button
+                    key={opt.q}
+                    type="button"
+                    onClick={() => setHelperPick(idx)}
+                    className="w-full text-left px-4 py-3 rounded-2xl bg-white/[0.07] hover:bg-[#00B37E] text-xs font-semibold text-white transition-colors"
+                  >
+                    {opt.q}
+                  </button>
+                ))}
+              </div>
+            ) : (
+              <div className="mt-4 bg-white/[0.07] rounded-2xl p-4">
+                <p className="text-[11px] font-bold uppercase tracking-wider text-[#6EE7B7]">
+                  Rekomendasi buat kamu
+                </p>
+                <h4 className="text-base font-extrabold text-white mt-1">
+                  {HELPER_OPTIONS[helperPick].title}
+                </h4>
+                <p className="text-xs text-white/75 mt-1 leading-relaxed">
+                  {HELPER_OPTIONS[helperPick].desc}
+                </p>
+
+                <div className="mt-4 flex gap-2">
+                  {HELPER_OPTIONS[helperPick].external ? (
+                    <a
+                      href={HELPER_OPTIONS[helperPick].href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex-1 py-2 rounded-full bg-[#00B37E] hover:bg-[#00CA8E] text-white text-xs font-bold text-center"
+                    >
+                      {HELPER_OPTIONS[helperPick].cta}
+                    </a>
+                  ) : (
+                    <Link
+                      href={HELPER_OPTIONS[helperPick].href}
+                      onClick={() => setHelperOpen(false)}
+                      className="flex-1 py-2 rounded-full bg-[#00B37E] hover:bg-[#00CA8E] text-white text-xs font-bold text-center"
+                    >
+                      {HELPER_OPTIONS[helperPick].cta}
+                    </Link>
+                  )}
+                  <button
+                    type="button"
+                    onClick={() => setHelperPick(null)}
+                    className="px-4 py-2 rounded-full bg-white/10 text-xs font-semibold"
+                  >
+                    Ulang
+                  </button>
+                </div>
+              </div>
+            )}
+
+            <button
+              type="button"
+              onClick={() => setHelperOpen(false)}
+              className="mt-4 w-full py-2 rounded-full bg-white/10 hover:bg-white/20 text-xs font-semibold text-white/80"
+            >
+              Tutup
+            </button>
+          </div>
+        </div>
+      )}
+
       {/* Modal Detail Agenda */}
       {selectedEvent && (
         <div
@@ -411,11 +575,3 @@ export default function HomePage() {
                 className="px-5 py-2.5 rounded-full bg-white/10 hover:bg-white/20 text-white text-xs sm:text-sm font-semibold transition"
               >
                 Tutup
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
-    </div>
-  );
-}
