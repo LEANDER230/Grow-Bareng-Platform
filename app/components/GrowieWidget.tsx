@@ -5,7 +5,20 @@ import Link from "next/link";
 
 const WA_NUMBER = "6285694057352";
 
-const HELPER_OPTIONS = [
+type Activity = "none" | "reading" | "talking" | "running" | "volunteer";
+type Mood = "idle" | "thinking" | "happy" | "settling";
+
+const HELPER_OPTIONS: {
+  q: string;
+  title: string;
+  desc: string;
+  href: string;
+  cta: string;
+  external: boolean;
+  note: string;
+  activity: Activity;
+  growieLine: string;
+}[] = [
   {
     q: "Ingin rutin membaca & kurangi screen time",
     title: "30 Day Challenge / Digital Detox",
@@ -14,6 +27,8 @@ const HELPER_OPTIONS = [
     cta: "Daftar Baca Bareng",
     external: true,
     note: "Cocok buat kamu yang ingin konsisten mulai dari 15 menit sehari.",
+    activity: "reading",
+    growieLine: "Asyik! Yuk baca bareng Growie~",
   },
   {
     q: "Ingin diskusi langsung dengan praktisi",
@@ -23,6 +38,8 @@ const HELPER_OPTIONS = [
     cta: "Amankan Slot",
     external: true,
     note: "Sesi dua arah, jadi kamu bebas tanya langsung.",
+    activity: "talking",
+    growieLine: "Seru nih! Siap ngobrol bareng praktisi?",
   },
   {
     q: "Ingin olahraga santai & perluas relasi",
@@ -32,6 +49,8 @@ const HELPER_OPTIONS = [
     cta: "Buka Hours & Miles",
     external: false,
     note: "Ramah pemula, fokusnya gerak bareng & cari teman baru.",
+    activity: "running",
+    growieLine: "Gas lari santai bareng teman baru!",
   },
   {
     q: "Ingin berkontribusi di balik layar",
@@ -41,21 +60,31 @@ const HELPER_OPTIONS = [
     cta: "Gabung Volunteer",
     external: false,
     note: "Pas buat nambah pengalaman organisasi & portofolio.",
+    activity: "volunteer",
+    growieLine: "Keren! Yuk bikin dampak bareng!",
   },
 ];
 
-type Mood = "idle" | "thinking" | "happy" | "settling";
-
-function GrowieAvatar({ mood = "idle", size = "sm" }: { mood?: Mood; size?: "sm" | "lg" }) {
-  const box = size === "lg" ? "w-16 h-16" : "w-12 h-12";
+function GrowieAvatar({
+  mood = "idle",
+  activity = "none",
+  size = "sm",
+}: {
+  mood?: Mood;
+  activity?: Activity;
+  size?: "sm" | "lg";
+}) {
+  const box = size === "lg" ? "w-20 h-20" : "w-14 h-14";
   const animClass =
-    mood === "happy"
+    activity === "running"
+      ? "growie-run"
+      : mood === "happy"
       ? "growie-jump"
       : mood === "thinking"
       ? "growie-think"
       : mood === "settling"
       ? "growie-settle"
-      : "growie-float";
+      : "growie-dance";
 
   return (
     <div
@@ -71,42 +100,37 @@ function GrowieAvatar({ mood = "idle", size = "sm" }: { mood?: Mood; size?: "sm"
             </linearGradient>
           </defs>
 
-          {/* Soft glow saat happy */}
-          {mood === "happy" && (
-            <circle
-              cx="48"
-              cy="48"
-              r="34"
-              fill="#34D399"
-              opacity="0.18"
-              className="growie-glow-pulse"
-            />
+          {/* Soft glow & sparkle meriah saat happy / punya aktivitas */}
+          {(mood === "happy" || activity !== "none") && (
+            <g className="growie-sparkle">
+              <circle cx="48" cy="48" r="35" fill="#34D399" opacity="0.16" />
+              <path
+                d="M16 20 L18 14 L20 20 L26 22 L20 24 L18 30 L16 24 L10 22 Z"
+                fill="#FDE68A"
+              />
+              <path
+                d="M80 18 L81.5 13 L83 18 L88 19.5 L83 21 L81.5 26 L80 21 L75 19.5 Z"
+                fill="#6EE7B7"
+              />
+              <circle cx="84" cy="64" r="2.5" fill="#FDE68A" />
+              <circle cx="12" cy="60" r="2" fill="#A7F3D0" />
+            </g>
+          )}
+
+          {/* Speed lines khusus aktivitas lari (Hours & Miles) */}
+          {activity === "running" && (
+            <g stroke="#6EE7B7" strokeWidth="2.5" strokeLinecap="round" className="growie-speed">
+              <line x1="2" y1="36" x2="12" y2="36" />
+              <line x1="0" y1="48" x2="10" y2="48" />
+              <line x1="4" y1="60" x2="12" y2="60" />
+            </g>
           )}
 
           {/* Tunas simetris di kepala */}
-          <g className={mood === "happy" ? "growie-leaf-happy" : "growie-leaf-idle"}>
-            <path
-              d="M48 22 V12"
-              stroke="#34D399"
-              strokeWidth="3.5"
-              strokeLinecap="round"
-            />
-            <ellipse
-              cx="40"
-              cy="12"
-              rx="6.5"
-              ry="3.6"
-              transform="rotate(-20 40 12)"
-              fill="#6EE7B7"
-            />
-            <ellipse
-              cx="56"
-              cy="12"
-              rx="6.5"
-              ry="3.6"
-              transform="rotate(20 56 12)"
-              fill="#34D399"
-            />
+          <g className={mood === "happy" || activity !== "none" ? "growie-leaf-happy" : "growie-leaf-idle"}>
+            <path d="M48 22 V12" stroke="#34D399" strokeWidth="3.5" strokeLinecap="round" />
+            <ellipse cx="40" cy="12" rx="6.5" ry="3.6" transform="rotate(-20 40 12)" fill="#6EE7B7" />
+            <ellipse cx="56" cy="12" rx="6.5" ry="3.6" transform="rotate(20 56 12)" fill="#34D399" />
           </g>
 
           {/* Tangan kiri & kanan */}
@@ -117,7 +141,13 @@ function GrowieAvatar({ mood = "idle", size = "sm" }: { mood?: Mood; size?: "sm"
             height="16"
             rx="4.5"
             fill="#059669"
-            className={mood === "happy" ? "growie-wave-left" : ""}
+            className={
+              activity === "running"
+                ? "growie-arm-run-l"
+                : mood === "happy"
+                ? "growie-wave-left"
+                : "growie-arm-idle-l"
+            }
           />
           <rect
             x="74"
@@ -126,7 +156,13 @@ function GrowieAvatar({ mood = "idle", size = "sm" }: { mood?: Mood; size?: "sm"
             height="16"
             rx="4.5"
             fill="#059669"
-            className={mood === "happy" ? "growie-wave-right" : ""}
+            className={
+              activity === "running"
+                ? "growie-arm-run-r"
+                : mood === "happy" || activity === "talking"
+                ? "growie-wave-right"
+                : "growie-arm-idle-r"
+            }
           />
 
           {/* Badan capsule simetris */}
@@ -150,10 +186,17 @@ function GrowieAvatar({ mood = "idle", size = "sm" }: { mood?: Mood; size?: "sm"
           <circle cx="60" cy="48" r="2.6" fill="#F9A8D4" fillOpacity="0.7" />
 
           {/* Mata */}
-          {mood === "happy" ? (
+          {mood === "happy" || activity === "volunteer" ? (
             <g stroke="#064E3B" strokeWidth="2.6" strokeLinecap="round" fill="none">
               <path d="M36 42 Q40 37.5 44 42" />
               <path d="M52 42 Q56 37.5 60 42" />
+            </g>
+          ) : activity === "reading" ? (
+            <g fill="#064E3B">
+              <circle cx="40" cy="43.5" r="2.8" />
+              <circle cx="56" cy="43.5" r="2.8" />
+              <circle cx="39.2" cy="42.5" r="0.9" fill="#ffffff" />
+              <circle cx="55.2" cy="42.5" r="0.9" fill="#ffffff" />
             </g>
           ) : (
             <g className="growie-blink">
@@ -167,7 +210,7 @@ function GrowieAvatar({ mood = "idle", size = "sm" }: { mood?: Mood; size?: "sm"
           {/* Mulut */}
           {mood === "thinking" ? (
             <circle cx="48" cy="48.5" r="2" fill="#064E3B" />
-          ) : mood === "happy" ? (
+          ) : mood === "happy" || activity !== "none" ? (
             <path
               d="M43 46.5 Q48 52.5 53 46.5"
               fill="none"
@@ -184,6 +227,47 @@ function GrowieAvatar({ mood = "idle", size = "sm" }: { mood?: Mood; size?: "sm"
               strokeLinecap="round"
             />
           )}
+
+          {/* PROPERTI AKTIVITAS */}
+          {/* 1. Baca Buku (Baca Bareng Club) */}
+          {activity === "reading" && (
+            <g className="growie-prop-in">
+              <path
+                d="M27 58 C34 55, 42 56, 48 60 C54 56, 62 55, 69 58 L69 78 C62 75, 54 76, 48 80 C42 76, 34 75, 27 78 Z"
+                fill="#FFFBEB"
+                stroke="#F59E0B"
+                strokeWidth="2"
+                strokeLinejoin="round"
+              />
+              <line x1="48" y1="60" x2="48" y2="80" stroke="#F59E0B" strokeWidth="2" />
+              <line x1="33" y1="64" x2="43" y2="65" stroke="#D97706" strokeWidth="1.5" strokeLinecap="round" />
+              <line x1="33" y1="69" x2="42" y2="70" stroke="#D97706" strokeWidth="1.5" strokeLinecap="round" />
+              <line x1="53" y1="65" x2="63" y2="64" stroke="#D97706" strokeWidth="1.5" strokeLinecap="round" />
+              <line x1="54" y1="70" x2="63" y2="69" stroke="#D97706" strokeWidth="1.5" strokeLinecap="round" />
+            </g>
+          )}
+
+          {/* 2. Pegang Mic (Belajar Bareng Talks) */}
+          {activity === "talking" && (
+            <g className="growie-prop-in">
+              <rect x="65" y="49" width="6" height="17" rx="3" fill="#374151" transform="rotate(-22 68 57)" />
+              <circle cx="64" cy="46" r="6" fill="#FDE68A" stroke="#064E3B" strokeWidth="1.5" />
+              <path d="M72 40 Q76 44 72 48" fill="none" stroke="#6EE7B7" strokeWidth="2" strokeLinecap="round" className="growie-glow-pulse" />
+            </g>
+          )}
+
+          {/* 3. Hati / Semangat (Volunteer) */}
+          {activity === "volunteer" && (
+            <g className="growie-prop-in">
+              <path
+                d="M48 77 C48 77, 34 68, 34 59 C34 54, 38 51, 42 51 C45 51, 47 53, 48 55 C49 53, 51 51, 54 51 C58 51, 62 54, 62 59 C62 68, 48 77, 48 77 Z"
+                fill="#FB7185"
+                stroke="#FFE4E6"
+                strokeWidth="1.8"
+                className="growie-heart-beat"
+              />
+            </g>
+          )}
         </svg>
       </div>
     </div>
@@ -195,17 +279,19 @@ export default function GrowieWidget() {
   const [closing, setClosing] = useState(false);
   const [tab, setTab] = useState<"pilih" | "tanya">("tanya");
 
-  // State tab Bantu Pilih
   const [pick, setPick] = useState<number | null>(null);
   const [pickLoading, setPickLoading] = useState(false);
 
-  // State tab Tanya Langsung
   const [name, setName] = useState("");
   const [question, setQuestion] = useState("");
   const [status, setStatus] = useState<Mood>("idle");
   const [waUrl, setWaUrl] = useState("");
 
-  // Smooth transition: happy/thinking -> settling (mendarat lembut) -> idle
+  const activeActivity: Activity =
+    tab === "pilih" && !pickLoading && pick !== null
+      ? HELPER_OPTIONS[pick].activity
+      : "none";
+
   const smoothToIdle = useCallback((onDone?: () => void) => {
     setStatus((prev) => (prev === "idle" ? "idle" : "settling"));
     setTimeout(() => {
@@ -214,7 +300,6 @@ export default function GrowieWidget() {
     }, 320);
   }, []);
 
-  // Smooth close: redam gerakan Growie dulu -> fade out modal -> unmount
   const handleClose = useCallback(() => {
     if (closing) return;
     setStatus((prev) => (prev === "idle" ? "idle" : "settling"));
@@ -241,7 +326,7 @@ export default function GrowieWidget() {
     setTimeout(() => {
       setPickLoading(false);
       setStatus("happy");
-    }, 850);
+    }, 800);
   };
 
   const handleSend = (e: React.FormEvent) => {
@@ -283,19 +368,26 @@ export default function GrowieWidget() {
   return (
     <>
       <style>{`
-        @keyframes growieFloatSmooth {
-          0%, 100% { transform: translateY(0px); }
-          50% { transform: translateY(-4px); }
+        /* Idle: Growie joget/goyang ceria, nggak diam aja */
+        @keyframes growieDance {
+          0%, 100% { transform: translateY(0px) rotate(-3deg); }
+          25% { transform: translateY(-4px) rotate(2deg); }
+          50% { transform: translateY(-1px) rotate(3.5deg); }
+          75% { transform: translateY(-5px) rotate(-2deg); }
         }
         @keyframes growieJumpSmooth {
           0%, 100% { transform: translateY(0px) scale(1); }
-          35% { transform: translateY(-10px) scale(1.04); }
-          60% { transform: translateY(-2px) scale(0.99); }
-          80% { transform: translateY(-5px) scale(1.01); }
+          35% { transform: translateY(-10px) scale(1.05); }
+          60% { transform: translateY(-2px) scale(0.98); }
+          80% { transform: translateY(-5px) scale(1.02); }
+        }
+        @keyframes growieRun {
+          0%, 100% { transform: translateY(0px) rotate(6deg); }
+          50% { transform: translateY(-6px) rotate(10deg); }
         }
         @keyframes growieThinkSmooth {
-          0%, 100% { transform: rotate(-4deg) translateY(0px); }
-          50% { transform: rotate(4deg) translateY(-2px); }
+          0%, 100% { transform: rotate(-5deg) translateY(0px); }
+          50% { transform: rotate(5deg) translateY(-3px); }
         }
         @keyframes growieSettleSmooth {
           0% { transform: translateY(-4px) scale(1.02) rotate(0deg); }
@@ -303,28 +395,56 @@ export default function GrowieWidget() {
           100% { transform: translateY(0px) scale(1) rotate(0deg); }
         }
         @keyframes growieLeafIdle {
-          0%, 100% { transform: rotate(-4deg); }
-          50% { transform: rotate(4deg); }
+          0%, 100% { transform: rotate(-6deg); }
+          50% { transform: rotate(6deg); }
         }
         @keyframes growieLeafHappy {
-          0%, 100% { transform: rotate(-9deg); }
-          50% { transform: rotate(9deg); }
+          0%, 100% { transform: rotate(-12deg); }
+          50% { transform: rotate(12deg); }
         }
         @keyframes growieWaveL {
           0%, 100% { transform: rotate(0deg); }
-          50% { transform: rotate(18deg); }
+          50% { transform: rotate(24deg); }
         }
         @keyframes growieWaveR {
           0%, 100% { transform: rotate(0deg); }
-          50% { transform: rotate(-18deg); }
+          50% { transform: rotate(-24deg); }
+        }
+        @keyframes growieArmIdleL {
+          0%, 100% { transform: rotate(-6deg); }
+          50% { transform: rotate(10deg); }
+        }
+        @keyframes growieArmIdleR {
+          0%, 100% { transform: rotate(6deg); }
+          50% { transform: rotate(-10deg); }
+        }
+        @keyframes growieArmRunL {
+          0%, 100% { transform: rotate(-30deg); }
+          50% { transform: rotate(25deg); }
+        }
+        @keyframes growieArmRunR {
+          0%, 100% { transform: rotate(25deg); }
+          50% { transform: rotate(-30deg); }
         }
         @keyframes growieBlinkSmooth {
           0%, 46%, 50%, 100% { transform: scaleY(1); }
           48% { transform: scaleY(0.1); }
         }
-        @keyframes growieGlowPulse {
-          0%, 100% { opacity: 0.14; transform: scale(0.95); }
-          50% { opacity: 0.28; transform: scale(1.08); }
+        @keyframes growieSparkle {
+          0%, 100% { opacity: 0.7; transform: scale(0.96); }
+          50% { opacity: 1; transform: scale(1.06); }
+        }
+        @keyframes growiePropIn {
+          0% { opacity: 0; transform: scale(0.6) translateY(8px); }
+          100% { opacity: 1; transform: scale(1) translateY(0px); }
+        }
+        @keyframes growieHeartBeat {
+          0%, 100% { transform: scale(1); }
+          50% { transform: scale(1.12); }
+        }
+        @keyframes growieSpeed {
+          0%, 100% { opacity: 0.4; transform: translateX(0); }
+          50% { opacity: 1; transform: translateX(-4px); }
         }
         @keyframes growieModalIn {
           0% { opacity: 0; transform: translateY(18px) scale(0.94); }
@@ -347,17 +467,25 @@ export default function GrowieWidget() {
           100% { width: 100%; }
         }
 
-        .growie-float { animation: growieFloatSmooth 3.2s cubic-bezier(0.45, 0, 0.55, 1) infinite; }
+        .growie-dance { animation: growieDance 2.6s ease-in-out infinite; }
         .growie-jump { animation: growieJumpSmooth 1.05s cubic-bezier(0.37, 0, 0.63, 1) infinite; }
-        .growie-think { animation: growieThinkSmooth 1.1s cubic-bezier(0.45, 0, 0.55, 1) infinite; }
+        .growie-run { animation: growieRun 0.45s ease-in-out infinite; }
+        .growie-think { animation: growieThinkSmooth 1.05s ease-in-out infinite; }
         .growie-settle { animation: growieSettleSmooth 0.34s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
 
-        .growie-leaf-idle { transform-box: fill-box; transform-origin: center bottom; animation: growieLeafIdle 2.8s ease-in-out infinite; }
-        .growie-leaf-happy { transform-box: fill-box; transform-origin: center bottom; animation: growieLeafHappy 0.55s ease-in-out infinite; }
+        .growie-leaf-idle { transform-box: fill-box; transform-origin: center bottom; animation: growieLeafIdle 2s ease-in-out infinite; }
+        .growie-leaf-happy { transform-box: fill-box; transform-origin: center bottom; animation: growieLeafHappy 0.5s ease-in-out infinite; }
         .growie-wave-left { transform-box: fill-box; transform-origin: center top; animation: growieWaveL 0.55s ease-in-out infinite; }
         .growie-wave-right { transform-box: fill-box; transform-origin: center top; animation: growieWaveR 0.55s ease-in-out infinite; }
-        .growie-blink { transform-box: fill-box; transform-origin: center; animation: growieBlinkSmooth 4.2s infinite; }
-        .growie-glow-pulse { transform-box: fill-box; transform-origin: center; animation: growieGlowPulse 1.6s ease-in-out infinite; }
+        .growie-arm-idle-l { transform-box: fill-box; transform-origin: center top; animation: growieArmIdleL 2.2s ease-in-out infinite; }
+        .growie-arm-idle-r { transform-box: fill-box; transform-origin: center top; animation: growieArmIdleR 2.2s ease-in-out infinite; }
+        .growie-arm-run-l { transform-box: fill-box; transform-origin: center top; animation: growieArmRunL 0.45s ease-in-out infinite; }
+        .growie-arm-run-r { transform-box: fill-box; transform-origin: center top; animation: growieArmRunR 0.45s ease-in-out infinite; }
+        .growie-blink { transform-box: fill-box; transform-origin: center; animation: growieBlinkSmooth 4s infinite; }
+        .growie-sparkle { transform-box: fill-box; transform-origin: center; animation: growieSparkle 1.4s ease-in-out infinite; }
+        .growie-prop-in { transform-box: fill-box; transform-origin: center; animation: growiePropIn 0.4s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+        .growie-heart-beat { transform-box: fill-box; transform-origin: center; animation: growieHeartBeat 0.9s ease-in-out infinite; }
+        .growie-speed { animation: growieSpeed 0.4s linear infinite; }
 
         .growie-modal-in { animation: growieModalIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
         .growie-modal-out { animation: growieModalOut 0.3s cubic-bezier(0.4, 0, 1, 1) forwards; }
@@ -366,7 +494,7 @@ export default function GrowieWidget() {
         .growie-progress { animation: growieProgressBar 1.8s linear forwards; }
       `}</style>
 
-      {/* Tombol Floating: Speech Bubble + Growie Tanpa Latar Belakang */}
+      {/* Tombol Floating: Balon Chat Rapi + Growie Joget Tanpa Background */}
       <button
         type="button"
         onClick={() => {
@@ -374,21 +502,27 @@ export default function GrowieWidget() {
           setOpen(true);
           setStatus("idle");
         }}
-        style={{ position: "fixed", bottom: "18px", right: "20px", zIndex: 40 }}
-        className="group flex items-center gap-2 transition-all duration-300 ease-out hover:-translate-y-1 active:scale-95"
+        style={{ position: "fixed", bottom: "16px", right: "18px", zIndex: 40 }}
+        className="group flex flex-col items-end gap-0.5 transition-transform duration-300 ease-out hover:-translate-y-1 active:scale-95"
       >
-        {/* Speech Bubble dengan ekor mengarah ke kanan (ke Growie) */}
-        <div className="relative bg-[#ECFDF5] text-[#064E3B] px-3.5 py-2 rounded-2xl shadow-lg shadow-black/25 border border-[#A7F3D0] flex items-center">
-          <span className="text-xs font-extrabold whitespace-nowrap tracking-tight">
+        {/* Balon chat rapi di atas Growie (tidak ketiban/rusak ke kiri) */}
+        <div className="relative mr-3 bg-[#ECFDF5] text-[#064E3B] px-3 py-1 rounded-full shadow-lg shadow-black/25">
+          <span className="text-[11px] font-extrabold whitespace-nowrap tracking-tight">
             Tanya Growie
           </span>
-          <span
+          {/* Ekor balon chat mulus pakai SVG segitiga */}
+          <svg
+            width="10"
+            height="6"
+            viewBox="0 0 10 6"
+            className="absolute right-3 -bottom-[5px] text-[#ECFDF5]"
             aria-hidden="true"
-            className="w-2.5 h-2.5 bg-[#ECFDF5] border-r border-t border-[#A7F3D0] rotate-45 absolute -right-[5.5px] top-1/2 -translate-y-1/2"
-          />
+          >
+            <path d="M0 0 L10 0 L6 6 Z" fill="currentColor" />
+          </svg>
         </div>
 
-        {/* Growie langsung menyatu tanpa lingkaran background */}
+        {/* Maskot Growie langsung menyatu dengan background & terus bergoyang ceria */}
         <GrowieAvatar mood="idle" size="sm" />
       </button>
 
@@ -406,22 +540,18 @@ export default function GrowieWidget() {
             }`}
             onClick={(e) => e.stopPropagation()}
           >
-            {/* Header Karakter + Speech Bubble Dialog */}
+            {/* Header Karakter + Sapaan Natural */}
             <div className="flex items-center gap-3.5 pb-4 border-b border-white/10">
-              <GrowieAvatar mood={status} size="lg" />
-              <div className="relative flex-1 bg-white/[0.08] border border-white/12 rounded-2xl px-3.5 py-2.5">
-                <span
-                  aria-hidden="true"
-                  className="w-2.5 h-2.5 bg-[#124B3B] border-l border-b border-white/12 rotate-45 absolute -left-[5.5px] top-1/2 -translate-y-1/2"
-                />
-                <p className="text-[10px] font-bold uppercase tracking-widest text-[#6EE7B7]">
-                  Growie · Grow Guide
+              <GrowieAvatar mood={status} activity={activeActivity} size="lg" />
+              <div className="flex-1 min-w-0">
+                <p className="text-[11px] font-bold text-[#6EE7B7]">
+                  Hai, aku Growie!
                 </p>
                 <h3 className="text-sm font-extrabold text-white leading-snug mt-0.5 transition-opacity duration-300">
                   {tab === "pilih" && pickLoading
-                    ? "Mencarikan ruang terbaik..."
+                    ? "Sebentar ya, lagi dicocokin..."
                     : tab === "pilih" && pick !== null
-                    ? "Ini rekomendasi pas buat kamu!"
+                    ? HELPER_OPTIONS[pick].growieLine
                     : status === "happy"
                     ? "Oke! Pihak kami segera membalas"
                     : status === "thinking"
