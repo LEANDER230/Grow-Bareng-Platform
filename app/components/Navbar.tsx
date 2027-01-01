@@ -5,7 +5,6 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 
 type BrandTheme = "grow" | "baca" | "hours" | "festival";
-type LogoProps = { size?: "sm" | "md" | "lg"; dark?: boolean };
 
 function getTheme(pathname: string): BrandTheme {
   if (
@@ -24,143 +23,47 @@ function getTheme(pathname: string): BrandTheme {
   return "grow";
 }
 
-export function GrowBarengLogo({ size = "md", dark = false }: LogoProps) {
-  const iconClass =
-    size === "sm" ? "w-7 h-7" : size === "lg" ? "w-10 h-10" : "w-8 h-8";
-  const topText =
-    size === "sm" ? "text-[14px]" : size === "lg" ? "text-[22px]" : "text-[18px]";
-  const bottomText =
-    size === "sm" ? "text-[8px]" : size === "lg" ? "text-[12px]" : "text-[10px]";
-
-  const greenColor = dark ? "#14D496" : "#00B37E";
-  const arrowColor = dark ? "#F5F6E8" : "#141414";
-  const barengColor = dark ? "text-white" : "text-[#141414]";
-
+export function GrowBarengLogo({ size = "md" }: { size?: "sm" | "md" | "lg" }) {
+  const height = size === "sm" ? "h-7" : size === "lg" ? "h-11" : "h-9";
   return (
-    <span className="inline-flex items-center gap-2 shrink-0 select-none">
-      {/* Logo transparan tanpa latar belakang */}
-      <svg className={`${iconClass} shrink-0`} viewBox="0 0 36 36" fill="none" aria-hidden="true">
-        <path
-          d="M7 13.5L18 4L29 13.5"
-          stroke={greenColor}
-          strokeWidth="3.8"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
-        <path
-          d="M6 20.5L18 10.5L30 20.5"
-          stroke={greenColor}
-          strokeWidth="3.8"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
-        <path
-          d="M10.5 26.5L18 19L25.5 26.5"
-          stroke={arrowColor}
-          strokeWidth="4.2"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
-        <path
-          d="M18 20.5V32"
-          stroke={arrowColor}
-          strokeWidth="4.2"
-          strokeLinecap="round"
-        />
-      </svg>
-      <span className="flex flex-col leading-none">
-        <span
-          style={{ color: greenColor }}
-          className={`font-black tracking-[0.04em] ${topText}`}
-        >
-          GROW
-        </span>
-        <span
-          className={`font-extrabold tracking-[0.34em] mt-0.5 ${bottomText} ${barengColor}`}
-        >
-          BARENG
-        </span>
-      </span>
-    </span>
+    <img
+      src="/logo-grow-bareng.png"
+      alt="Grow Bareng"
+      className={`${height} w-auto object-contain`}
+    />
   );
 }
 
-export function BacaBarengLogo({ size = "md" }: LogoProps) {
-  const iconClass =
-    size === "sm" ? "w-7 h-7" : size === "lg" ? "w-10 h-11" : "w-8 h-9";
-  const textClass =
-    size === "sm" ? "text-[13px]" : size === "lg" ? "text-[18px]" : "text-[15px]";
-
+export function BacaBarengLogo({ size = "md" }: { size?: "sm" | "md" | "lg" }) {
+  const height = size === "sm" ? "h-7" : size === "lg" ? "h-11" : "h-9";
   return (
-    <span className="inline-flex items-center gap-2 shrink-0 select-none">
-      <svg className={`${iconClass} shrink-0`} viewBox="0 0 40 44" fill="none" aria-hidden="true">
-        <path
-          d="M4 11L25 2.5C26.7 1.8 28.5 3.1 28.5 4.9V28.5C28.5 30 27.5 31.3 26.1 31.8L4 37.5V11Z"
-          fill="#38BDF8"
-          fillOpacity="0.85"
-        />
-        <path
-          d="M4 12.5C4 10.6 5.6 9 7.5 9H32.5C34.4 9 36 10.6 36 12.5V31.5C36 33.4 34.4 35 32.5 35H29.5L26.5 41.5L23.5 35H7.5C5.6 35 4 33.4 4 31.5V12.5Z"
-          fill="#0099EE"
-          fillOpacity="0.72"
-        />
-        <path
-          d="M4 12.5C4 10.6 5.6 9 7.5 9H28.5V28.5C28.5 30 27.5 31.3 26.1 31.8L4 35V12.5Z"
-          fill="#0284C7"
-          fillOpacity="0.55"
-        />
-      </svg>
-      <span className={`font-extrabold tracking-tight text-[#0A2B4C] whitespace-nowrap ${textClass}`}>
-        Baca Bareng <span className="text-[#0099EE]">Club.</span>
-      </span>
-    </span>
+    <img
+      src="/logo-baca-bareng.png"
+      alt="Baca Bareng Club"
+      className={`${height} w-auto object-contain`}
+    />
   );
 }
 
-export function HoursAndMilesLogo({ size = "md" }: LogoProps) {
-  const iconClass =
-    size === "sm" ? "w-7 h-6" : size === "lg" ? "w-10 h-8" : "w-8 h-7";
-  const textClass =
-    size === "sm" ? "text-[13px]" : size === "lg" ? "text-[18px]" : "text-[15px]";
-
+export function HoursAndMilesLogo({ size = "md" }: { size?: "sm" | "md" | "lg" }) {
+  const height = size === "sm" ? "h-7" : size === "lg" ? "h-11" : "h-9";
   return (
-    <span className="inline-flex items-center gap-2 shrink-0 select-none">
-      {/* Ikon gunung transparan tanpa lingkaran background */}
-      <svg className={`${iconClass} shrink-0`} viewBox="0 0 36 30" fill="none" aria-hidden="true">
-        <path
-          d="M4 24.5L11.5 9C12.3 7.4 14.5 7.4 15.3 9L18.3 15L21.7 11.4C22.9 10.1 25 10.4 25.8 12L31.5 23.2C32.2 24.6 31.2 26 29.7 26H5.8C4.3 26 3.3 24.6 4 24.5Z"
-          stroke="#FF5C1A"
-          strokeWidth="3.4"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
-      </svg>
-      <span className={`font-extrabold tracking-tight text-[#1F1F1F] whitespace-nowrap ${textClass}`}>
-        Hours <span className="text-[#FF5C1A]">&amp; Miles</span>
-      </span>
-    </span>
+    <img
+      src="/logo-hours-and-miles.png"
+      alt="Hours & Miles"
+      className={`${height} w-auto object-contain`}
+    />
   );
 }
 
-export function BeraniMulaiLogo({ size = "md" }: LogoProps) {
-  const iconClass =
-    size === "sm" ? "w-6 h-7" : size === "lg" ? "w-9 h-11" : "w-7 h-9";
-  const textClass =
-    size === "sm" ? "text-[13px]" : size === "lg" ? "text-[18px]" : "text-[15px]";
-
+export function BeraniMulaiLogo({ size = "md" }: { size?: "sm" | "md" | "lg" }) {
+  const height = size === "sm" ? "h-7" : size === "lg" ? "h-11" : "h-9";
   return (
-    <span className="inline-flex items-center gap-2 shrink-0 select-none">
-      <svg className={`${iconClass} shrink-0`} viewBox="0 0 30 40" fill="none" aria-hidden="true">
-        <ellipse cx="15" cy="20" rx="12.5" ry="17" stroke="#FF5232" strokeWidth="1.5" strokeOpacity="0.85" />
-        <ellipse cx="15" cy="20" rx="10" ry="14" stroke="#FF5232" strokeWidth="1.6" strokeDasharray="18 3" />
-        <ellipse cx="15" cy="20" rx="7.5" ry="10.8" stroke="#FFD600" strokeWidth="1.6" strokeDasharray="14 2.5" />
-        <ellipse cx="15" cy="20" rx="5" ry="7.6" stroke="#FF5232" strokeWidth="1.6" strokeDasharray="10 2" />
-        <ellipse cx="15" cy="20" rx="2.5" ry="4.2" stroke="#FFD600" strokeWidth="1.6" />
-      </svg>
-      <span className={`font-extrabold tracking-tight text-white whitespace-nowrap ${textClass}`}>
-        Berani Mulai <span className="text-[#FFD600]">Fest</span>
-      </span>
-    </span>
+    <img
+      src="/logo-berani-mulai.png"
+      alt="Berani Mulai Festival"
+      className={`${height} w-auto object-contain`}
+    />
   );
 }
 
