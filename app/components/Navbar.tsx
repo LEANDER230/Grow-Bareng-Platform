@@ -71,6 +71,7 @@ const THEME_CONFIG: Record<
   BrandTheme,
   {
     wrapper: string;
+    barClass: string;
     linkText: string;
     linkActive: string;
     ctaBg: string;
@@ -84,11 +85,14 @@ const THEME_CONFIG: Record<
   }
 > = {
   grow: {
-    wrapper: "fixed top-0 left-0 right-0 z-50 px-4 sm:px-8 pt-4",
+    wrapper: "fixed top-0 left-0 right-0 z-50 px-4 sm:px-8 pt-3 sm:pt-4",
+    barClass:
+      "bg-white/95 backdrop-blur-md rounded-full px-4 sm:px-7 py-2 shadow-lg shadow-[#06291E]/15 border border-white/80",
     linkText: "text-[#06291E]/85 hover:text-[#00B37E]",
     linkActive: "text-[#00B37E]",
     ctaBg: "bg-[#00B37E] hover:bg-[#00996B] text-white",
-    ctaHref: "https://wa.me/6285694057352",
+    ctaHref:
+      "https://wa.me/6285694057352?text=Halo%20Grow%20Bareng%2C%20saya%20ingin%20bertanya.",
     ctaLabel: "Hubungi Kami",
     homeHref: "/",
     logo: <GrowBarengLogo size="md" />,
@@ -98,11 +102,13 @@ const THEME_CONFIG: Record<
       { href: "/berani-mulai-festival", label: "Berani Mulai" },
       { href: "/volunteer", label: "Volunteer" },
     ],
-    menuBtn: "bg-white/95 text-[#06291E] shadow-md",
-    dropdownBg: "bg-white text-[#06291E] border border-slate-200",
+    menuBtn: "bg-[#00B37E]/10 text-[#06291E] hover:bg-[#00B37E]/20",
+    dropdownBg: "bg-[#06291E] text-white border border-white/15",
   },
   baca: {
-    wrapper: "sticky top-0 z-50 bg-[#E6F6FE]/90 backdrop-blur-md border-b border-[#0099EE]/20 px-4 sm:px-8 py-3",
+    wrapper:
+      "sticky top-0 z-50 bg-[#E6F6FE]/95 backdrop-blur-md border-b border-[#0099EE]/20 px-4 sm:px-8 py-3",
+    barClass: "",
     linkText: "text-[#0A2B4C]/80 hover:text-[#0099EE]",
     linkActive: "text-[#0099EE]",
     ctaBg: "bg-[#0A2B4C] hover:bg-[#0099EE] text-white",
@@ -119,7 +125,9 @@ const THEME_CONFIG: Record<
     dropdownBg: "bg-white text-[#0A2B4C] border border-[#0099EE]/20",
   },
   hours: {
-    wrapper: "sticky top-0 z-50 bg-[#1A1D1B]/95 backdrop-blur-md border-b border-white/10 px-4 sm:px-8 py-3",
+    wrapper:
+      "sticky top-0 z-50 bg-[#1A1D1B]/95 backdrop-blur-md border-b border-white/10 px-4 sm:px-8 py-3",
+    barClass: "",
     linkText: "text-white/80 hover:text-[#FF5C1A]",
     linkActive: "text-[#FF5C1A]",
     ctaBg: "bg-[#FF5C1A] hover:bg-[#E04A0D] text-white",
@@ -136,7 +144,9 @@ const THEME_CONFIG: Record<
     dropdownBg: "bg-[#1A1D1B] text-white border border-white/15",
   },
   festival: {
-    wrapper: "sticky top-0 z-50 bg-[#1E2146]/95 backdrop-blur-md border-b border-white/15 px-4 sm:px-8 py-3",
+    wrapper:
+      "sticky top-0 z-50 bg-[#1E2146]/95 backdrop-blur-md border-b border-white/15 px-4 sm:px-8 py-3",
+    barClass: "",
     linkText: "text-white/85 hover:text-[#FFD600]",
     linkActive: "text-[#FFD600]",
     ctaBg: "bg-[#FFD600] hover:bg-[#F2C700] text-[#1E2146]",
@@ -159,17 +169,12 @@ export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
   const theme = getTheme(pathname);
   const config = THEME_CONFIG[theme];
-  const isGrow = theme === "grow";
   const isExternalCta = config.ctaHref.startsWith("http");
 
   return (
     <header className={config.wrapper}>
       <div
-        className={`max-w-6xl mx-auto flex items-center justify-between gap-4 ${
-          isGrow
-            ? "bg-white/90 backdrop-blur-md rounded-full px-5 sm:px-7 py-2.5 shadow-lg shadow-[#06291E]/10 border border-white/80"
-            : ""
-        }`}
+        className={`max-w-6xl mx-auto flex items-center justify-between gap-4 ${config.barClass}`}
       >
         <Link
           href={config.homeHref}
@@ -244,7 +249,7 @@ export default function Navbar() {
 
       {menuOpen && (
         <div
-          className={`md:hidden max-w-6xl mx-auto mt-2 rounded-3xl p-4 space-y-1 shadow-xl ${config.dropdownBg}`}
+          className={`md:hidden max-w-6xl mx-auto mt-2.5 rounded-3xl p-4 space-y-1 shadow-2xl ${config.dropdownBg}`}
         >
           {config.links.map((item) => {
             const isActive = pathname === item.href;
@@ -254,7 +259,13 @@ export default function Navbar() {
                 href={item.href}
                 onClick={() => setMenuOpen(false)}
                 className={`block px-4 py-3 rounded-2xl text-sm font-bold transition ${
-                  isActive ? config.linkActive : config.linkText
+                  theme === "grow"
+                    ? isActive
+                      ? "bg-[#00B37E] text-white"
+                      : "text-white/85 hover:bg-white/10"
+                    : isActive
+                    ? config.linkActive
+                    : config.linkText
                 }`}
               >
                 {item.label}
