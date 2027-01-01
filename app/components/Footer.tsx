@@ -4,21 +4,21 @@ import React from "react";
 
 export default function Footer() {
   return (
-    <footer className="bg-[#004A5D] text-white py-6 px-4 sm:px-6 border-t border-white/10">
-      <div className="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-6 text-xs">
+    <footer className="bg-white border-t border-gray-100 py-8 px-4 sm:px-6">
+      <div className="max-w-6xl mx-auto flex flex-wrap items-center justify-center gap-x-8 gap-y-3 text-sm text-gray-500">
         <a
           href="https://instagram.com/grow.bareng"
           target="_blank"
           rel="noopener noreferrer"
-          className="text-white/80 hover:text-white font-semibold transition"
+          className="hover:text-[#00B37E] font-medium transition-colors"
         >
-          Instagram: @grow.bareng
+          @grow.bareng
         </a>
         <a
           href="https://instagram.com/bacabareng.club"
           target="_blank"
           rel="noopener noreferrer"
-          className="text-white/80 hover:text-white font-semibold transition"
+          className="hover:text-[#00B37E] font-medium transition-colors"
         >
           @bacabareng.club
         </a>
@@ -26,7 +26,7 @@ export default function Footer() {
           href="https://instagram.com/hoursnmiles"
           target="_blank"
           rel="noopener noreferrer"
-          className="text-white/80 hover:text-white font-semibold transition"
+          className="hover:text-[#00B37E] font-medium transition-colors"
         >
           @hoursnmiles
         </a>
@@ -34,7 +34,7 @@ export default function Footer() {
           href="https://instagram.com/beranimulaifest"
           target="_blank"
           rel="noopener noreferrer"
-          className="text-white/80 hover:text-white font-semibold transition"
+          className="hover:text-[#00B37E] font-medium transition-colors"
         >
           @beranimulaifest
         </a>
