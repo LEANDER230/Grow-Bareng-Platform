@@ -1,10 +1,11 @@
 import React from "react";
-import Navbar, { GrowBarengLogo } from "./components/Navbar";
+import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
+
 export const metadata = {
-  title: "Baca Bareng Club | Komunitas Literasi & Self-Growth",
+  title: "Grow Bareng | Ekosistem Komunitas Pengembangan Diri",
   description:
-    "Ruang baca bareng yang hangat, ramah, dan suportif bagi anak muda Indonesia. 30 Day Morning Reading Challenge & Digital Detox.",
+    "Berani mulai, tumbuh bareng. Ruang bertumbuh anak muda Indonesia melalui Baca Bareng Club, Hours & Miles, dan Berani Mulai Festival.",
 };
 
 export default function RootLayout({
@@ -24,8 +25,11 @@ export default function RootLayout({
           body { font-family: 'Plus Jakarta Sans', sans-serif; }
         `}</style>
       </head>
-      <body className="bg-white text-slate-900 antialiased selection:bg-[#8EE0FF]/50 selection:text-[#0B3553]">
+      <body className="bg-white text-[#141414] min-h-screen flex flex-col">
         <Navbar />
-        <main>{children}</main>
-<Footer />
-      
+        <main className="flex-1">{children}</main>
+        <Footer />
+      </body>
+    </html>
+  );
+}
