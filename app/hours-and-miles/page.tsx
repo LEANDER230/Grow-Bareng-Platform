@@ -55,10 +55,10 @@ export default function HoursAndMilesPage() {
   }
 
   return (
-    <div className="bg-[#FFF9F0] text-[#353838] pb-20 overflow-x-hidden">
+    <div className="bg-white text-[#141414] pb-20 overflow-x-hidden">
       {/* HERO */}
       <section className="max-w-5xl mx-auto px-4 sm:px-6 pt-12 pb-12 sm:pt-20 sm:pb-16">
-        <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#E85731] mb-4">
+        <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#FF5C1A] mb-4">
           10% Sport • 10% Networking • 80% Have Fun
         </p>
         <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight max-w-2xl mb-4">
@@ -72,13 +72,13 @@ export default function HoursAndMilesPage() {
         <div className="flex flex-col sm:flex-row gap-3">
           <a
             href="#daftar"
-            className="px-6 py-3.5 rounded-2xl bg-[#E85731] hover:bg-[#C94422] text-white text-sm font-bold text-center transition"
+            className="px-6 py-3.5 rounded-2xl bg-[#FF5C1A] hover:bg-[#E04A0D] text-white text-sm font-bold text-center transition"
           >
             Daftar &amp; Bayar Sekarang
           </a>
           <a
             href="#back-to-nature"
-            className="px-6 py-3.5 rounded-2xl border border-[#FBB040]/70 bg-white hover:border-[#E85731] text-[#353838] text-sm font-bold text-center transition"
+            className="px-6 py-3.5 rounded-2xl border border-slate-300 bg-white hover:border-[#FF5C1A] text-[#141414] text-sm font-bold text-center transition"
           >
             Explore Back to Nature
           </a>
@@ -90,9 +90,9 @@ export default function HoursAndMilesPage() {
         id="program"
         className="max-w-5xl mx-auto px-4 sm:px-6 grid grid-cols-1 md:grid-cols-2 gap-6 pb-14"
       >
-        <div className="bg-white border border-[#FBB040]/45 rounded-3xl p-7 flex flex-col justify-between">
+        <div className="bg-slate-50 border border-slate-200 rounded-3xl p-7 flex flex-col justify-between">
           <div>
-            <span className="text-xs font-bold text-[#E85731]">Mingguan</span>
+            <span className="text-xs font-bold text-[#FF5C1A]">Mingguan</span>
             <h2 className="text-2xl font-extrabold mt-2 mb-2">
               Running &amp; Networking
             </h2>
@@ -104,15 +104,15 @@ export default function HoursAndMilesPage() {
           <a
             href="#daftar"
             onClick={() => setEventChoice("Running & Networking")}
-            className="w-full py-3 rounded-2xl bg-[#E85731] hover:bg-[#C94422] text-white text-sm font-bold text-center transition"
+            className="w-full py-3 rounded-2xl bg-[#FF5C1A] hover:bg-[#E04A0D] text-white text-sm font-bold text-center transition"
           >
             Pilih Running &amp; Networking
           </a>
         </div>
 
-        <div className="bg-white border border-[#FBB040]/45 rounded-3xl p-7 flex flex-col justify-between">
+        <div className="bg-slate-50 border border-slate-200 rounded-3xl p-7 flex flex-col justify-between">
           <div>
-            <span className="text-xs font-bold text-[#E85731]">Bulanan</span>
+            <span className="text-xs font-bold text-[#FF5C1A]">Bulanan</span>
             <h2 className="text-2xl font-extrabold mt-2 mb-2">
               Back to Nature
             </h2>
@@ -124,7 +124,7 @@ export default function HoursAndMilesPage() {
           <a
             href="#daftar"
             onClick={() => setEventChoice("Back to Nature")}
-            className="w-full py-3 rounded-2xl bg-[#2E2A27] hover:bg-[#1E1B19] text-white text-sm font-bold text-center transition"
+            className="w-full py-3 rounded-2xl bg-[#1F1F1F] hover:bg-black text-white text-sm font-bold text-center transition"
           >
             Pilih Back to Nature
           </a>
@@ -134,7 +134,7 @@ export default function HoursAndMilesPage() {
       {/* EXPLORE BACK TO NATURE */}
       <section id="back-to-nature" className="max-w-5xl mx-auto px-4 sm:px-6 pb-16">
         <div className="mb-7">
-          <p className="text-xs font-bold uppercase tracking-wider text-[#E85731] mb-1.5">
+          <p className="text-xs font-bold uppercase tracking-wider text-[#FF5C1A] mb-1.5">
             Explore Opportunities
           </p>
           <h2 className="text-2xl sm:text-3xl font-extrabold">
@@ -146,10 +146,10 @@ export default function HoursAndMilesPage() {
           {BACK_TO_NATURE_OPTIONS.map((item) => (
             <div
               key={item.title}
-              className="bg-white border border-[#FBB040]/35 rounded-2xl p-6 flex flex-col justify-between"
+              className="bg-white border border-slate-200 rounded-2xl p-6 flex flex-col justify-between"
             >
               <div>
-                <span className="inline-block text-[11px] font-bold text-[#C94422] bg-[#FBB040]/20 px-3 py-1 rounded-full mb-3">
+                <span className="inline-block text-[11px] font-bold text-[#FF5C1A] bg-[#FF5C1A]/10 px-3 py-1 rounded-full mb-3">
                   {item.tag}
                 </span>
                 <h3 className="text-base font-extrabold mb-1.5">{item.title}</h3>
@@ -160,7 +160,7 @@ export default function HoursAndMilesPage() {
                   href={item.link}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mt-4 inline-block text-xs font-bold text-[#E85731] hover:underline"
+                  className="mt-4 inline-block text-xs font-bold text-[#FF5C1A] hover:underline"
                 >
                   {item.linkLabel} →
                 </a>
@@ -172,10 +172,10 @@ export default function HoursAndMilesPage() {
 
       {/* FORM DAFTAR + WAJIB PAYMENT QRIS */}
       <section id="daftar" className="max-w-5xl mx-auto px-4 sm:px-6">
-        <div className="bg-white border-2 border-[#FBB040]/50 rounded-3xl p-6 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <div className="bg-slate-50 border border-slate-200 rounded-3xl p-6 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           {/* KOLOM FORM */}
           <div className="lg:col-span-7">
-            <p className="text-xs font-bold uppercase tracking-wider text-[#E85731] mb-1">
+            <p className="text-xs font-bold uppercase tracking-wider text-[#FF5C1A] mb-1">
               Registrasi &amp; Pembayaran
             </p>
             <h2 className="text-2xl font-extrabold mb-2">
@@ -188,13 +188,13 @@ export default function HoursAndMilesPage() {
 
             <form onSubmit={handleSubmit} className="space-y-4">
               <div>
-                <label className="block text-xs font-bold text-[#353838] mb-1.5">
+                <label className="block text-xs font-bold text-[#141414] mb-1.5">
                   Pilih Event
                 </label>
                 <select
                   value={eventChoice}
                   onChange={(e) => setEventChoice(e.target.value)}
-                  className="w-full px-4 py-3 rounded-xl border border-slate-200 bg-[#FFF9F0]/50 text-sm font-semibold focus:outline-none focus:border-[#E85731]"
+                  className="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white text-sm font-semibold focus:outline-none focus:border-[#FF5C1A]"
                 >
                   <option value="Running & Networking">Running &amp; Networking</option>
                   <option value="Back to Nature">Back to Nature</option>
@@ -205,7 +205,7 @@ export default function HoursAndMilesPage() {
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-[#353838] mb-1.5">
+                <label className="block text-xs font-bold text-[#141414] mb-1.5">
                   Nama Lengkap *
                 </label>
                 <input
@@ -214,13 +214,13 @@ export default function HoursAndMilesPage() {
                   value={fullName}
                   onChange={(e) => setFullName(e.target.value)}
                   placeholder="Nama sesuai panggilan"
-                  className="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-[#E85731]"
+                  className="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:border-[#FF5C1A]"
                 />
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-bold text-[#353838] mb-1.5">
+                  <label className="block text-xs font-bold text-[#141414] mb-1.5">
                     Nomor WhatsApp *
                   </label>
                   <input
@@ -229,11 +229,11 @@ export default function HoursAndMilesPage() {
                     value={whatsapp}
                     onChange={(e) => setWhatsapp(e.target.value)}
                     placeholder="08xxxxxxxxxx"
-                    className="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-[#E85731]"
+                    className="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:border-[#FF5C1A]"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-bold text-[#353838] mb-1.5">
+                  <label className="block text-xs font-bold text-[#141414] mb-1.5">
                     Username Instagram
                   </label>
                   <input
@@ -241,19 +241,19 @@ export default function HoursAndMilesPage() {
                     value={instagram}
                     onChange={(e) => setInstagram(e.target.value)}
                     placeholder="@username"
-                    className="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-[#E85731]"
+                    className="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:border-[#FF5C1A]"
                   />
                 </div>
               </div>
 
-              <label className="flex items-start gap-3 p-4 rounded-2xl bg-[#FFF9F0] border border-[#FBB040]/40 cursor-pointer">
+              <label className="flex items-start gap-3 p-4 rounded-2xl bg-white border border-slate-200 cursor-pointer">
                 <input
                   type="checkbox"
                   checked={hasPaid}
                   onChange={(e) => setHasPaid(e.target.checked)}
-                  className="mt-0.5 w-4 h-4 accent-[#E85731]"
+                  className="mt-0.5 w-4 h-4 accent-[#FF5C1A]"
                 />
-                <span className="text-xs text-[#353838] leading-relaxed">
+                <span className="text-xs text-[#141414] leading-relaxed">
                   <strong>Saya wajib sudah melakukan pembayaran</strong> melalui QRIS{" "}
                   <strong>GROW BARENG PAYMENTS, ORG</strong> dan siap melampirkan bukti transfer
                   di WhatsApp.
@@ -265,7 +265,7 @@ export default function HoursAndMilesPage() {
                 disabled={!hasPaid}
                 className={`w-full py-3.5 rounded-2xl text-sm font-bold transition ${
                   hasPaid
-                    ? "bg-[#E85731] hover:bg-[#C94422] text-white cursor-pointer"
+                    ? "bg-[#FF5C1A] hover:bg-[#E04A0D] text-white cursor-pointer"
                     : "bg-slate-200 text-slate-400 cursor-not-allowed"
                 }`}
               >
@@ -275,11 +275,11 @@ export default function HoursAndMilesPage() {
           </div>
 
           {/* KOLOM QRIS */}
-          <div className="lg:col-span-5 bg-[#FFF9F0] border border-[#FBB040]/40 rounded-2xl p-5 text-center">
-            <p className="text-xs font-bold uppercase tracking-wider text-[#E85731] mb-1">
+          <div className="lg:col-span-5 bg-white border border-slate-200 rounded-2xl p-5 text-center">
+            <p className="text-xs font-bold uppercase tracking-wider text-[#FF5C1A] mb-1">
               Wajib Payment
             </p>
-            <p className="text-sm font-extrabold text-[#353838] mb-3">
+            <p className="text-sm font-extrabold text-[#141414] mb-3">
               QRIS Grow Bareng Payments
             </p>
             <div className="bg-white p-3 rounded-xl border border-slate-200 inline-block w-full max-w-[260px]">
