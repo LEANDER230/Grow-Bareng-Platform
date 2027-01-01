@@ -53,7 +53,7 @@ export function BeraniMulaiLogo({ size = "md" }: LogoProps) {
 
 export default function Navbar() {
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 bg-gradient-to-b from-[#06291E]/80 via-[#06291E]/30 to-transparent backdrop-blur-sm">
+    <header className="fixed top-0 left-0 right-0 z-50 bg-gradient-to-b from-[#06291E]/85 via-[#06291E]/35 to-transparent backdrop-blur-[2px]">
       <div className="max-w-5xl mx-auto px-5 sm:px-8 h-14 flex items-center justify-between gap-4">
         <Link href="/" className="shrink-0 flex items-center">
           <GrowBarengLogo size="sm" />
@@ -63,7 +63,7 @@ export default function Navbar() {
           href="https://wa.me/6285694057352?text=Halo%20Grow%20Bareng%2C%20saya%20ingin%20bertanya%20atau%20mendaftar."
           target="_blank"
           rel="noopener noreferrer"
-          className="px-4 py-1.5 rounded-full bg-[#00B37E] hover:bg-[#00CA8E] text-white text-xs font-bold transition-all duration-200 active:scale-95 shadow-lg shadow-[#00B37E]/25"
+          className="btn-shine px-4 py-1.5 rounded-full bg-[#00B37E] hover:bg-[#00CA8E] text-white text-xs font-bold transition-all duration-200 active:scale-95 shadow-lg shadow-[#00B37E]/25"
         >
           Hubungi Kami
         </a>
