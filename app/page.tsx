@@ -16,7 +16,8 @@ const PROGRAMS = [
     tagline: "Literasi & Kenal Diri",
     desc: "30 Day Challenge setiap jam 5 pagi dan Digital Detox: Silent Reading.",
     href: "/baca-bareng",
-    cta: "Masuk →",
+    accent: "text-[#0099EE]",
+    cta: "Pelajari lebih lanjut →",
   },
   {
     id: "hours-and-miles",
@@ -25,7 +26,8 @@ const PROGRAMS = [
     tagline: "Fun & Sport Activities",
     desc: "10% sport, 10% networking, 80% have fun. Lari santai & Back to Nature.",
     href: "/hours-and-miles",
-    cta: "Masuk →",
+    accent: "text-[#FF5C1A]",
+    cta: "Pelajari lebih lanjut →",
   },
   {
     id: "berani-mulai-festival",
@@ -34,7 +36,8 @@ const PROGRAMS = [
     tagline: "Festival Tahunan",
     desc: "Menjembatani niat dan tindakan lewat booth experience & kolaborasi.",
     href: "/berani-mulai-festival",
-    cta: "Masuk →",
+    accent: "text-[#1E2146]",
+    cta: "Pelajari lebih lanjut →",
   },
 ];
 
@@ -49,98 +52,120 @@ const POSTERS = [
 
 export default function HomePage() {
   return (
-    <div className="bg-gradient-to-b from-[#005B72] via-[#3A7D6B] to-[#004A5D] text-white overflow-x-hidden">
-      {/* HERO COMPACT */}
-      <section className="max-w-6xl mx-auto px-4 sm:px-6 pt-10 pb-10 sm:pt-14 sm:pb-12 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-        <div className="lg:col-span-7">
-          <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight leading-[1.12]">
-            Berani mulai, bertumbuh bareng, membangun masa depan.
+    <div className="bg-white text-[#111827] overflow-x-hidden">
+      {/* HERO — Bersih, Tegas, Standar Global */}
+      <section className="max-w-6xl mx-auto px-4 sm:px-6 pt-16 pb-16 sm:pt-24 sm:pb-20">
+        <div className="max-w-3xl">
+          <h1 className="text-4xl sm:text-6xl font-extrabold tracking-tight leading-[1.08] text-[#111827]">
+            Berani mulai,{" "}
+            <span className="text-[#00B37E]">bertumbuh bareng</span>, membangun
+            masa depan.
           </h1>
-          <p className="mt-3.5 text-sm sm:text-base text-white/85 leading-relaxed max-w-lg">
+          <p className="mt-6 text-lg text-gray-600 leading-relaxed max-w-2xl">
             Satu pintu untuk seluruh ruang tumbuh anak muda Indonesia — mulai
             dari literasi, olahraga santai, hingga festival keberanian.
           </p>
 
-          <div className="mt-6 flex flex-wrap gap-3">
+          <div className="mt-9 flex flex-wrap items-center gap-4">
             <a
               href="#program"
-              className="px-6 py-2.5 rounded-full bg-white text-[#005B72] hover:bg-[#EAF4EF] text-sm font-bold transition-all"
+              className="px-7 py-3.5 rounded-full bg-[#00B37E] hover:bg-[#00996B] text-white text-sm font-semibold transition-colors"
             >
               Pilih Program
             </a>
             <Link
               href="/volunteer"
-              className="px-6 py-2.5 rounded-full bg-white/15 hover:bg-white/25 text-white text-sm font-semibold transition-all"
+              className="px-7 py-3.5 rounded-full border border-gray-300 hover:border-gray-900 text-gray-900 text-sm font-semibold transition-colors"
             >
               Gabung Volunteer
             </Link>
           </div>
         </div>
 
-        <div className="lg:col-span-5 grid grid-cols-3 gap-3 text-center">
-          <div className="bg-white/10 backdrop-blur-sm rounded-2xl py-4 px-2">
-            <p className="text-xl sm:text-2xl font-extrabold">15K+</p>
-            <p className="text-[11px] text-white/75 mt-0.5">Followers IG</p>
+        {/* Statistik Ringkas — Garis Halus */}
+        <div className="mt-16 pt-10 border-t border-gray-100 grid grid-cols-3 gap-8 max-w-xl">
+          <div>
+            <p className="text-3xl sm:text-4xl font-extrabold text-[#111827]">
+              15K+
+            </p>
+            <p className="text-xs sm:text-sm text-gray-500 mt-1">Followers IG</p>
           </div>
-          <div className="bg-white/10 backdrop-blur-sm rounded-2xl py-4 px-2">
-            <p className="text-xl sm:text-2xl font-extrabold">4.8/5</p>
-            <p className="text-[11px] text-white/75 mt-0.5">Kepuasan</p>
+          <div>
+            <p className="text-3xl sm:text-4xl font-extrabold text-[#111827]">
+              4.8/5
+            </p>
+            <p className="text-xs sm:text-sm text-gray-500 mt-1">Kepuasan</p>
           </div>
-          <div className="bg-white/10 backdrop-blur-sm rounded-2xl py-4 px-2">
-            <p className="text-xl sm:text-2xl font-extrabold">100+</p>
-            <p className="text-[11px] text-white/75 mt-0.5">Alumni Tim</p>
+          <div>
+            <p className="text-3xl sm:text-4xl font-extrabold text-[#111827]">
+              100+
+            </p>
+            <p className="text-xs sm:text-sm text-gray-500 mt-1">Alumni Tim</p>
           </div>
         </div>
       </section>
 
       {/* TIGA RUANG TUMBUH */}
-      <section id="program" className="max-w-6xl mx-auto px-4 sm:px-6 pb-10 sm:pb-12">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-          {PROGRAMS.map((item) => (
-            <Link
-              key={item.id}
-              href={item.href}
-              className="group bg-white text-[#353838] rounded-2xl p-5 flex flex-col justify-between transition-all duration-200 hover:-translate-y-0.5 shadow-lg shadow-black/10"
-            >
-              <div>
-                <div className="h-14 flex items-center mb-3">{item.logo}</div>
-                <p className="text-[11px] font-bold uppercase tracking-wider text-[#5A9A77]">
-                  {item.tagline}
-                </p>
-                <h2 className="text-lg font-extrabold text-[#141414] mt-0.5">
-                  {item.title}
-                </h2>
-                <p className="text-xs text-[#353838]/75 leading-relaxed mt-1.5">
-                  {item.desc}
-                </p>
-              </div>
-              <span className="mt-4 text-xs font-bold text-[#005B72] group-hover:translate-x-1 transition-transform inline-block">
-                {item.cta}
-              </span>
-            </Link>
-          ))}
+      <section id="program" className="bg-[#F7F8FA] py-16 sm:py-20">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6">
+          <div className="mb-10">
+            <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#111827]">
+              Tiga Ruang Tumbuh
+            </h2>
+            <p className="text-sm sm:text-base text-gray-600 mt-2">
+              Pilih komunitas yang paling sesuai dengan tujuanmu saat ini.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {PROGRAMS.map((item) => (
+              <Link
+                key={item.id}
+                href={item.href}
+                className="group bg-white rounded-2xl p-7 border border-gray-200/80 hover:border-gray-300 flex flex-col justify-between transition-all hover:shadow-md"
+              >
+                <div>
+                  <div className="h-12 flex items-center mb-6">{item.logo}</div>
+                  <p
+                    className={`text-xs font-semibold uppercase tracking-wider mb-1.5 ${item.accent}`}
+                  >
+                    {item.tagline}
+                  </p>
+                  <h3 className="text-xl font-bold text-[#111827]">
+                    {item.title}
+                  </h3>
+                  <p className="text-sm text-gray-600 leading-relaxed mt-2">
+                    {item.desc}
+                  </p>
+                </div>
+                <span className="mt-6 text-sm font-semibold text-[#111827] group-hover:text-[#00B37E] transition-colors">
+                  {item.cta}
+                </span>
+              </Link>
+            ))}
+          </div>
         </div>
       </section>
 
-      {/* GALERI POSTER ACARA */}
-      <section className="max-w-6xl mx-auto px-4 sm:px-6 pb-12">
-        <div className="flex items-center justify-between mb-4">
-          <h2 className="text-lg sm:text-xl font-extrabold tracking-tight">
+      {/* DOKUMENTASI & ACARA */}
+      <section className="max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-20">
+        <div className="flex items-center justify-between mb-6">
+          <h2 className="text-xl sm:text-2xl font-extrabold tracking-tight text-[#111827]">
             Dokumentasi &amp; Acara
           </h2>
           <Link
             href="/baca-bareng"
-            className="text-xs font-semibold text-white/80 hover:text-white transition"
+            className="text-sm font-semibold text-gray-600 hover:text-[#00B37E] transition-colors"
           >
-            Lihat selengkapnya →
+            Lihat semua →
           </Link>
         </div>
 
-        <div className="grid grid-cols-3 sm:grid-cols-6 gap-2.5">
+        <div className="grid grid-cols-3 sm:grid-cols-6 gap-3">
           {POSTERS.map((src, i) => (
             <div
               key={src}
-              className="aspect-[4/5] rounded-xl overflow-hidden bg-white/10"
+              className="aspect-[4/5] rounded-xl overflow-hidden bg-gray-100"
             >
               <img
                 src={src}
