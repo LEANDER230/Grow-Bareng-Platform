@@ -1,377 +1,255 @@
-"use client";
-
-import React, { useState } from "react";
 import Link from "next/link";
 
-const WA_NUMBER = "6285694057352";
-
-const HELPER_OPTIONS = [
+const AGENDAS = [
   {
-    q: "Ingin rutin membaca & kurangi screen time",
-    title: "30 Day Challenge / Digital Detox",
-    desc: "Bangun kebiasaan baca jam 05:00 WIB lewat Zoom atau rehat santai di taman bareng sesama GrowMates.",
+    id: 1,
+    category: "Baca Bareng Club",
+    badge: "Buka Pendaftaran",
+    title: "30 Day Reading Challenge",
+    date: "Setiap Hari · 05:00 WIB",
+    location: "Online via Zoom",
+    desc: "Bangun kebiasaan baca pagi konsisten bareng sesama GrowMates tanpa merasa sendirian.",
+    cta: "Daftar Sekarang",
     href: "https://bit.ly/DaftarBacaBarengClubGB",
-    cta: "Daftar Baca Bareng",
     external: true,
+    accent: "from-[#0E5942] to-[#06291E]",
   },
   {
-    q: "Ingin diskusi langsung dengan praktisi",
-    title: "Belajar Bareng Talks #1 & #2",
-    desc: "Sesi interaktif seputar kesehatan fisik, pikiran, dan kedewasaan emosional (28–29 Jan 2027).",
-    href: "https://bit.ly/DaftarBacaBarengClubGB",
+    id: 2,
+    category: "Baca Bareng Club",
+    badge: "Event Offline",
+    title: "Digital Detox in The Park",
+    date: "Sabtu · 08:00 WIB",
+    location: "Taman Kota",
+    desc: "Rehat sejenak dari layar, bawa buku favoritmu, dan ngobrol santai di ruang terbuka hijau.",
     cta: "Amankan Slot",
+    href: "https://bit.ly/DaftarBacaBarengClubGB",
     external: true,
+    accent: "from-[#126249] to-[#073024]",
   },
   {
-    q: "Ingin olahraga santai & perluas relasi",
-    title: "Hours & Miles",
-    desc: "Lari santai tanpa tekanan pace dan agenda bulanan Back to Nature bersama komunitas.",
+    id: 3,
+    category: "Belajar Bareng",
+    badge: "Segera Hadir",
+    title: "Belajar Bareng Talks #1 & #2",
+    date: "28–29 Jan 2027",
+    location: "Online Interactive Session",
+    desc: "Diskusi langsung bareng praktisi seputar kesehatan fisik, pikiran, dan kedewasaan emosional.",
+    cta: "Info & Registrasi",
+    href: "https://bit.ly/DaftarBacaBarengClubGB",
+    external: true,
+    accent: "from-[#0B4A38] to-[#041B14]",
+  },
+  {
+    id: 4,
+    category: "Hours & Miles",
+    badge: "Komunitas Lari",
+    title: "Weekend Easy Run",
+    date: "Minggu · 06:00 WIB",
+    location: "Car Free Day / Titik Kumpul",
+    desc: "Lari santai tanpa tekanan pace, cocok untuk pemula yang ingin gerak bareng dan tambah relasi.",
+    cta: "Lihat Detail",
     href: "/hours-and-miles",
-    cta: "Buka Hours & Miles",
-  },
-  {
-    q: "Ingin berkontribusi di balik layar",
-    title: "Volunteer Grow Bareng",
-    desc: "Bergabung bersama 100+ alumni tim untuk merancang program dan event berdampak.",
-    href: "/volunteer",
-    cta: "Gabung Volunteer",
+    external: false,
+    accent: "from-[#0F523D] to-[#052118]",
   },
 ];
 
-type Mood = "idle" | "thinking" | "happy";
+const PROGRAMS = [
+  {
+    tag: "Literasi & Kebiasaan",
+    title: "Baca Bareng Club",
+    desc: "Ruang aman buat bangun rutinitas baca, refleksi, dan diskusi buku tanpa tekanan.",
+    href: "https://bit.ly/DaftarBacaBarengClubGB",
+    cta: "Ikut Baca Bareng",
+    external: true,
+  },
+  {
+    tag: "Olahraga & Relasi",
+    title: "Hours & Miles",
+    desc: "Komunitas lari santai dan agenda Back to Nature untuk menjaga ritme hidup sehat.",
+    href: "/hours-and-miles",
+    cta: "Jelajahi Hours & Miles",
+    external: false,
+  },
+  {
+    tag: "Perayaan Tahunan",
+    title: "Berani Mulai Festival",
+    desc: "Ruang bertemu, berbagi cerita, dan merayakan langkah pertama anak muda Indonesia.",
+    href: "/volunteer",
+    cta: "Lihat Kolaborasi",
+    external: false,
+  },
+];
 
-function GrowieAvatar({ mood = "idle", size = "sm" }: { mood?: Mood; size?: "sm" | "lg" }) {
-  const box = size === "lg" ? "w-14 h-14" : "w-9 h-9";
-  const animClass =
-    mood === "happy"
-      ? "growie-jump"
-      : mood === "thinking"
-      ? "growie-think"
-      : "growie-float";
-
+export default function HomePage() {
   return (
-    <div className={`${box} relative shrink-0 ${animClass}`}>
-      {mood === "happy" && (
-        <span className="absolute -inset-1 rounded-full bg-[#34D399]/30 blur-md animate-pulse" />
-      )}
-      <svg viewBox="0 0 64 64" className="w-full h-full relative z-10 drop-shadow-md">
-        {/* Daun kecil di atas kepala */}
-        <g className={mood === "happy" ? "growie-leaf-fast" : "growie-leaf"}>
-          <path d="M32 20 C32 9, 20 7, 17 15 C22 18, 28 20, 32 20 Z" fill="#6EE7B7" />
-          <path d="M32 20 C32 9, 44 7, 47 15 C42 18, 36 20, 32 20 Z" fill="#34D399" />
-        </g>
+    <div className="bg-animated-gradient min-h-screen text-white overflow-x-clip">
+      {/* 1. HERO SECTION */}
+      <section className="relative pt-24 pb-20 md:pt-32 md:pb-28 px-6 max-w-6xl mx-auto text-center">
+        {/* Ambient Glow */}
+        <div className="pointer-events-none absolute top-10 left-1/2 -translate-x-1/2 w-[520px] h-[520px] rounded-full bg-[#00B37E]/15 blur-[110px] animate-float-slow" />
 
-        {/* Kepala/tubuh bulat modern */}
-        <circle cx="32" cy="37" r="19" fill="url(#growieGrad)" stroke="#A7F3D0" strokeWidth="1.2" strokeOpacity="0.4" />
-        <defs>
-          <radialGradient id="growieGrad" cx="35%" cy="28%" r="72%">
-            <stop offset="0%" stopColor="#00C48C" />
-            <stop offset="100%" stopColor="#006E4E" />
-          </radialGradient>
-        </defs>
+        <div className="relative z-10 animate-fade-up">
+          <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/[0.08] border border-white/15 text-xs font-semibold text-[#6EE7B7] mb-6">
+            <span className="w-2 h-2 rounded-full bg-[#34D399] animate-pulse" />
+            Selamat datang, GrowMates
+          </span>
 
-        {/* Ekspresi mata */}
-        {mood === "happy" ? (
-          <g stroke="#041B14" strokeWidth="2.5" strokeLinecap="round" fill="none">
-            <path d="M22 36 Q25 32 28 36" />
-            <path d="M36 36 Q39 32 42 36" />
-          </g>
-        ) : (
-          <g className="growie-blink">
-            <circle cx="25" cy="36" r="2.6" fill="#041B14" />
-            <circle cx="39" cy="36" r="2.6" fill="#041B14" />
-            <circle cx="24" cy="35" r="0.9" fill="#ffffff" />
-            <circle cx="38" cy="35" r="0.9" fill="#ffffff" />
-          </g>
-        )}
+          <h1 className="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight leading-[1.12] max-w-4xl mx-auto">
+            Berani Mulai,{" "}
+            <span className="bg-gradient-to-r from-[#6EE7B7] via-[#34D399] to-[#A7F3D0] bg-clip-text text-transparent animate-shimmer-text">
+              Tumbuh Bareng
+            </span>
+            , Bangun Masa Depan.
+          </h1>
 
-        {/* Senyum / mulut */}
-        {mood === "thinking" ? (
-          <circle cx="32" cy="43.5" r="2" fill="#041B14" />
-        ) : mood === "happy" ? (
-          <path d="M27 42 Q32 48 37 42" fill="none" stroke="#041B14" strokeWidth="2.4" strokeLinecap="round" />
-        ) : (
-          <path d="M28 42.5 Q32 45.5 36 42.5" fill="none" stroke="#041B14" strokeWidth="2" strokeLinecap="round" />
-        )}
-      </svg>
-    </div>
-  );
-}
+          <p className="mt-6 text-base md:text-lg text-white/75 max-w-2xl mx-auto leading-relaxed">
+            Ekosistem komunitas anak muda untuk membangun kebiasaan baik, menjaga kesehatan fisik &amp; pikiran, serta memperluas relasi yang suportif.
+          </p>
 
-export default function GrowieWidget() {
-  const [open, setOpen] = useState(false);
-  const [tab, setTab] = useState<"pilih" | "tanya">("tanya");
-  const [pick, setPick] = useState<number | null>(null);
-
-  const [name, setName] = useState("");
-  const [question, setQuestion] = useState("");
-  const [status, setStatus] = useState<Mood>("idle");
-  const [waUrl, setWaUrl] = useState("");
-
-  const handleSend = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!question.trim()) return;
-
-    setStatus("thinking");
-
-    const cleanName = name.trim() || "GrowMates";
-    const text = `Halo Grow Bareng, saya ${cleanName}.\n\nPertanyaan: ${question.trim()}`;
-    const url = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(text)}`;
-    setWaUrl(url);
-
-    setTimeout(() => {
-      setStatus("happy");
-      window.open(url, "_blank", "noopener,noreferrer");
-    }, 900);
-  };
-
-  const resetForm = () => {
-    setQuestion("");
-    setStatus("idle");
-    setWaUrl("");
-  };
-
-  return (
-    <>
-      <style>{`
-        @keyframes growieFloat {
-          0%, 100% { transform: translateY(0px); }
-          50% { transform: translateY(-5px); }
-        }
-        @keyframes growieJump {
-          0%, 100% { transform: translateY(0px) scale(1); }
-          30% { transform: translateY(-14px) scale(1.08); }
-          55% { transform: translateY(-2px) scale(0.96); }
-          75% { transform: translateY(-8px) scale(1.03); }
-        }
-        @keyframes growieThink {
-          0%, 100% { transform: rotate(-6deg) translateY(0); }
-          50% { transform: rotate(6deg) translateY(-4px); }
-        }
-        @keyframes growieLeaf {
-          0%, 100% { transform: rotate(-5deg); }
-          50% { transform: rotate(6deg); }
-        }
-        @keyframes growieBlink {
-          0%, 46%, 50%, 100% { transform: scaleY(1); }
-          48% { transform: scaleY(0.1); }
-        }
-        .growie-float { animation: growieFloat 3s ease-in-out infinite; }
-        .growie-jump { animation: growieJump 0.9s cubic-bezier(0.34, 1.56, 0.64, 1) infinite; }
-        .growie-think { animation: growieThink 0.7s ease-in-out infinite; }
-        .growie-leaf { transform-origin: 32px 20px; animation: growieLeaf 2.4s ease-in-out infinite; }
-        .growie-leaf-fast { transform-origin: 32px 20px; animation: growieLeaf 0.5s ease-in-out infinite; }
-        .growie-blink { transform-origin: 32px 36px; animation: growieBlink 4s infinite; }
-      `}</style>
-
-      {/* Tombol Melayang Growie */}
-      <button
-        type="button"
-        onClick={() => {
-          setOpen(true);
-          setStatus("idle");
-        }}
-        style={{ position: "fixed", bottom: "20px", right: "20px", zIndex: 40 }}
-        className="flex items-center gap-2 pl-2 pr-4 py-1.5 rounded-full bg-[#06291E]/95 border border-[#34D399]/50 hover:border-[#34D399] text-white text-xs font-bold shadow-xl shadow-black/40 backdrop-blur-md transition-transform duration-200 hover:-translate-y-0.5 active:scale-95"
-      >
-        <GrowieAvatar mood="idle" size="sm" />
-        <span className="whitespace-nowrap">Tanya Growie</span>
-      </button>
-
-      {/* Pop-up Growie */}
-      {open && (
-        <div
-          className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4"
-          onClick={() => setOpen(false)}
-        >
-          <div
-            className="animate-modal-in bg-gradient-to-b from-[#0A3E2F] to-[#052118] border border-white/15 rounded-3xl p-6 max-w-sm w-full shadow-2xl"
-            onClick={(e) => e.stopPropagation()}
-          >
-            {/* Header Growie */}
-            <div className="flex items-center gap-3.5 pb-4 border-b border-white/10">
-              <GrowieAvatar mood={status} size="lg" />
-              <div>
-                <p className="text-[10px] font-bold uppercase tracking-widest text-[#6EE7B7]">
-                  Growie · Asisten Grow Bareng
-                </p>
-                <h3 className="text-base font-extrabold text-white leading-tight">
-                  {status === "happy"
-                    ? "Pesanmu sudah siap!"
-                    : status === "thinking"
-                    ? "Sebentar ya, lagi diteruskan..."
-                    : "Ada yang bisa Growie bantu?"}
-                </h3>
-              </div>
-            </div>
-
-            {/* Tab Switcher */}
-            <div className="mt-4 grid grid-cols-2 gap-1.5 bg-white/[0.06] p-1 rounded-full">
-              <button
-                type="button"
-                onClick={() => setTab("tanya")}
-                className={`py-1.5 rounded-full text-xs font-bold transition-colors ${
-                  tab === "tanya"
-                    ? "bg-[#00B37E] text-white"
-                    : "text-white/65 hover:text-white"
-                }`}
-              >
-                Tanya Langsung
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  setTab("pilih");
-                  setPick(null);
-                }}
-                className={`py-1.5 rounded-full text-xs font-bold transition-colors ${
-                  tab === "pilih"
-                    ? "bg-[#00B37E] text-white"
-                    : "text-white/65 hover:text-white"
-                }`}
-              >
-                Bantu Pilih
-              </button>
-            </div>
-
-            {/* Konten Tab 1: Tanya Langsung */}
-            {tab === "tanya" && (
-              <div className="mt-4">
-                {status === "thinking" ? (
-                  <div className="py-8 text-center">
-                    <div className="inline-flex items-center gap-1.5">
-                      <span className="w-2 h-2 rounded-full bg-[#34D399] animate-bounce" />
-                      <span className="w-2 h-2 rounded-full bg-[#34D399] animate-bounce" style={{ animationDelay: "120ms" }} />
-                      <span className="w-2 h-2 rounded-full bg-[#34D399] animate-bounce" style={{ animationDelay: "240ms" }} />
-                    </div>
-                    <p className="text-xs text-white/75 mt-3">
-                      Menyiapkan pesanmu untuk tim kami...
-                    </p>
-                  </div>
-                ) : status === "happy" ? (
-                  <div className="bg-white/[0.08] border border-[#34D399]/40 rounded-2xl p-4 text-center">
-                    <p className="text-sm font-extrabold text-white">
-                      Akan langsung dijawab ya oleh tim kami.
-                    </p>
-                    <p className="text-xs text-white/75 mt-1.5 leading-relaxed">
-                      Kalau WhatsApp belum terbuka otomatis, klik tombol di bawah ini ya, GrowMates.
-                    </p>
-                    <div className="mt-4 flex gap-2">
-                      <a
-                        href={waUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="flex-1 py-2.5 rounded-full bg-[#00B37E] hover:bg-[#00CA8E] text-white text-xs font-bold text-center transition-colors"
-                      >
-                        Buka WhatsApp
-                      </a>
-                      <button
-                        type="button"
-                        onClick={resetForm}
-                        className="px-4 py-2.5 rounded-full bg-white/10 hover:bg-white/20 text-xs font-semibold transition-colors"
-                      >
-                        Tanya Lagi
-                      </button>
-                    </div>
-                  </div>
-                ) : (
-                  <form onSubmit={handleSend} className="space-y-2.5">
-                    <input
-                      type="text"
-                      value={name}
-                      onChange={(e) => setName(e.target.value)}
-                      placeholder="Namamu (opsional)"
-                      className="w-full px-4 py-2.5 rounded-2xl bg-white/[0.07] border border-white/10 focus:border-[#34D399] outline-none text-xs text-white placeholder:text-white/40"
-                    />
-                    <textarea
-                      rows={3}
-                      required
-                      value={question}
-                      onChange={(e) => setQuestion(e.target.value)}
-                      placeholder="Tulis pertanyaanmu di sini, nanti langsung diteruskan ke tim kami..."
-                      className="w-full px-4 py-2.5 rounded-2xl bg-white/[0.07] border border-white/10 focus:border-[#34D399] outline-none text-xs text-white placeholder:text-white/40 resize-none"
-                    />
-                    <button
-                      type="submit"
-                      className="w-full py-2.5 rounded-full bg-[#00B37E] hover:bg-[#00CA8E] text-white text-xs font-bold transition-colors active:scale-95"
-                    >
-                      Kirim ke Tim
-                    </button>
-                  </form>
-                )}
-              </div>
-            )}
-
-            {/* Konten Tab 2: Bantu Pilih */}
-            {tab === "pilih" && (
-              <div className="mt-4">
-                {pick === null ? (
-                  <div className="space-y-2">
-                    {HELPER_OPTIONS.map((opt, idx) => (
-                      <button
-                        key={opt.q}
-                        type="button"
-                        onClick={() => setPick(idx)}
-                        className="w-full text-left px-4 py-3 rounded-2xl bg-white/[0.06] hover:bg-[#00B37E] border border-white/[0.06] text-xs font-semibold text-white transition-colors flex items-center justify-between gap-2"
-                      >
-                        <span>{opt.q}</span>
-                        <span className="text-[#6EE7B7] font-bold">&rsaquo;</span>
-                      </button>
-                    ))}
-                  </div>
-                ) : (
-                  <div className="bg-white/[0.07] border border-[#34D399]/30 rounded-2xl p-4">
-                    <p className="text-[10px] font-bold uppercase tracking-widest text-[#6EE7B7]">
-                      Rekomendasi untukmu
-                    </p>
-                    <h4 className="text-base font-extrabold text-white mt-1">
-                      {HELPER_OPTIONS[pick].title}
-                    </h4>
-                    <p className="text-xs text-white/80 mt-1.5 leading-relaxed">
-                      {HELPER_OPTIONS[pick].desc}
-                    </p>
-                    <div className="mt-4 flex gap-2">
-                      {HELPER_OPTIONS[pick].external ? (
-                        <a
-                          href={HELPER_OPTIONS[pick].href}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="flex-1 py-2.5 rounded-full bg-[#00B37E] hover:bg-[#00CA8E] text-white text-xs font-bold text-center"
-                        >
-                          {HELPER_OPTIONS[pick].cta}
-                        </a>
-                      ) : (
-                        <Link
-                          href={HELPER_OPTIONS[pick].href}
-                          onClick={() => setOpen(false)}
-                          className="flex-1 py-2.5 rounded-full bg-[#00B37E] hover:bg-[#00CA8E] text-white text-xs font-bold text-center"
-                        >
-                          {HELPER_OPTIONS[pick].cta}
-                        </Link>
-                      )}
-                      <button
-                        type="button"
-                        onClick={() => setPick(null)}
-                        className="px-4 py-2.5 rounded-full bg-white/10 hover:bg-white/20 text-xs font-semibold"
-                      >
-                        Ulang
-                      </button>
-                    </div>
-                  </div>
-                )}
-              </div>
-            )}
-
-            <button
-              type="button"
-              onClick={() => setOpen(false)}
-              className="mt-4 w-full py-2 rounded-full bg-white/10 hover:bg-white/20 text-xs font-semibold text-white/80 transition-colors"
+          <div className="mt-9 flex flex-wrap items-center justify-center gap-3.5">
+            <a
+              href="#agenda"
+              className="btn-shine px-7 py-3.5 rounded-full bg-[#00B37E] hover:bg-[#00CA8E] text-white text-sm font-bold shadow-lg shadow-[#00B37E]/25 transition-all hover:-translate-y-0.5 active:scale-95"
             >
-              Tutup
-            </button>
+              Lihat Agenda Terbaru
+            </a>
+            <a
+              href="#program"
+              className="px-7 py-3.5 rounded-full bg-white/[0.08] hover:bg-white/[0.15] border border-white/15 text-white text-sm font-semibold transition-all"
+            >
+              Kenali Program
+            </a>
           </div>
         </div>
-      )}
-    </>
+      </section>
+
+      {/* 2. AGENDA & PENDAFTARAN (HORIZONTAL SWIPE TANPA PANAH) */}
+      <section id="agenda" className="py-16 md:py-20 max-w-6xl mx-auto">
+        <div className="px-6 flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-8">
+          <div>
+            <p className="text-xs font-bold uppercase tracking-widest text-[#6EE7B7]">
+              Agenda &amp; Pendaftaran
+            </p>
+            <h2 className="text-2xl md:text-3xl font-extrabold mt-1">
+              Ikuti Ruang Tumbuh Terdekat
+            </h2>
+          </div>
+          <p className="text-xs text-white/60">
+            Geser ke samping untuk melihat jadwal lainnya &rarr;
+          </p>
+        </div>
+
+        {/* Horizontal Swipe Container */}
+        <div className="flex gap-5 overflow-x-auto snap-x snap-mandatory px-6 pb-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+          {AGENDAS.map((item) => (
+            <article
+              key={item.id}
+              className={`snap-start shrink-0 w-[85%] sm:w-[360px] rounded-3xl bg-gradient-to-br ${item.accent} border border-white/10 p-6 flex flex-col justify-between card-glow`}
+            >
+              <div>
+                <div className="flex items-center justify-between gap-2 mb-4">
+                  <span className="text-[11px] font-semibold text-[#6EE7B7]">
+                    {item.category}
+                  </span>
+                  <span className="px-2.5 py-1 rounded-full bg-white/10 text-[10px] font-bold text-white/90">
+                    {item.badge}
+                  </span>
+                </div>
+
+                {/* Area Rasio Poster 4:5 (Opsional Visual) */}
+                <div className="aspect-[4/5] w-full rounded-2xl bg-white/[0.04] border border-white/10 mb-5 flex flex-col items-center justify-center p-6 text-center">
+                  <span className="text-xs font-semibold text-[#6EE7B7]/80 uppercase tracking-widest mb-2">
+                    {item.date}
+                  </span>
+                  <h3 className="text-xl font-extrabold text-white leading-snug">
+                    {item.title}
+                  </h3>
+                  <p className="text-xs text-white/60 mt-2">{item.location}</p>
+                </div>
+
+                <p className="text-sm text-white/75 leading-relaxed">
+                  {item.desc}
+                </p>
+              </div>
+
+              <div className="mt-6">
+                {item.external ? (
+                  <a
+                    href={item.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="block w-full text-center py-3 rounded-full bg-white text-[#06291E] hover:bg-[#A7F3D0] text-xs font-bold transition-colors"
+                  >
+                    {item.cta}
+                  </a>
+                ) : (
+                  <Link
+                    href={item.href}
+                    className="block w-full text-center py-3 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-white text-xs font-bold transition-colors"
+                  >
+                    {item.cta}
+                  </Link>
+                )}
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      {/* 3. EKOSISTEM PROGRAM */}
+      <section id="program" className="py-16 md:py-24 px-6 max-w-6xl mx-auto">
+        <div className="text-center max-w-2xl mx-auto mb-12">
+          <p className="text-xs font-bold uppercase tracking-widest text-[#6EE7B7]">
+            Ekosistem Grow Bareng
+          </p>
+          <h2 className="text-2xl md:text-3xl font-extrabold mt-1">
+            Tiga Ruang untuk Melangkah
+          </h2>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {PROGRAMS.map((prog) => (
+            <div
+              key={prog.title}
+              className="rounded-3xl bg-white/[0.05] border border-white/10 p-7 flex flex-col justify-between card-glow"
+            >
+              <div>
+                <span className="text-[11px] font-bold uppercase tracking-wider text-[#6EE7B7]">
+                  {prog.tag}
+                </span>
+                <h3 className="text-xl font-extrabold text-white mt-2">
+                  {prog.title}
+                </h3>
+                <p className="text-sm text-white/75 mt-3 leading-relaxed">
+                  {prog.desc}
+                </p>
+              </div>
+
+              <div className="mt-7">
+                {prog.external ? (
+                  <a
+                    href={prog.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 text-sm font-bold text-[#6EE7B7] hover:text-white transition-colors"
+                  >
+                    {prog.cta} <span>&rarr;</span>
+                  </a>
+                ) : (
+                  <Link
+                    href={prog.href}
+                    className="inline-flex items-center gap-1.5 text-sm font-bold text-[#6EE7B7] hover:text-white transition-colors"
+                  >
+                    {prog.cta} <span>&rarr;</span>
+                  </Link>
+                )}
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+    </div>
   );
 }
