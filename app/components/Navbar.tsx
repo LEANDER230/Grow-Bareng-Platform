@@ -19,41 +19,41 @@ export function GrowBarengLogo({ size = "md" }: LogoProps) {
 }
 
 export function BacaBarengLogo({ size = "md" }: LogoProps) {
-  const height = size === "sm" ? "h-8" : size === "lg" ? "h-12" : "h-11";
+  const height = size === "sm" ? "h-8" : size === "lg" ? "h-10" : "h-10";
   return (
     <img
       src="/logo-baca-bareng.png"
       alt="Baca Bareng Club"
-      className={`${height} w-auto max-w-[160px] object-contain object-left`}
+      className={`${height} w-auto max-w-[155px] object-contain object-left`}
     />
   );
 }
 
 export function HoursAndMilesLogo({ size = "md" }: LogoProps) {
-  const height = size === "sm" ? "h-8" : size === "lg" ? "h-12" : "h-11";
+  const height = size === "sm" ? "h-8" : size === "lg" ? "h-10" : "h-10";
   return (
     <img
       src="/logo-hours-and-miles.png"
       alt="Hours & Miles"
-      className={`${height} w-auto max-w-[160px] object-contain object-left`}
+      className={`${height} w-auto max-w-[155px] object-contain object-left`}
     />
   );
 }
 
 export function BeraniMulaiLogo({ size = "md" }: LogoProps) {
-  const height = size === "sm" ? "h-8" : size === "lg" ? "h-11" : "h-10";
+  const height = size === "sm" ? "h-8" : size === "lg" ? "h-10" : "h-10";
   return (
     <img
       src="/logo-berani-mulai.png"
       alt="Berani Mulai Festival"
-      className={`${height} w-auto max-w-[170px] object-contain object-left`}
+      className={`${height} w-auto max-w-[165px] object-contain object-left`}
     />
   );
 }
 
 export default function Navbar() {
   return (
-    <header className="sticky top-0 z-50 bg-gradient-to-b from-[#06291E]/95 via-[#06291E]/60 to-transparent backdrop-blur-md">
+    <header className="fixed top-0 left-0 right-0 z-50 bg-gradient-to-b from-[#06291E]/80 via-[#06291E]/30 to-transparent backdrop-blur-sm">
       <div className="max-w-5xl mx-auto px-5 sm:px-8 h-14 flex items-center justify-between gap-4">
         <Link href="/" className="shrink-0 flex items-center">
           <GrowBarengLogo size="sm" />
