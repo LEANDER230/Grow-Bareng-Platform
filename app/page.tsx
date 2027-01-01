@@ -1,12 +1,14 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import {
   BacaBarengLogo,
   HoursAndMilesLogo,
   BeraniMulaiLogo,
 } from "./components/Navbar";
+
+type EventTheme = "health" | "ramadan" | "reading" | "detox" | "running";
 
 type EventItem = {
   id: string;
@@ -15,9 +17,8 @@ type EventItem = {
   time: string;
   title: string;
   subtitle: string;
-  // Cukup tulis prefix nama file (tanpa -1.jpg).
-  // Sistem otomatis mengecek -1.jpg s/d -5.jpg di public/poster/
   posterPrefix: string;
+  theme: EventTheme;
   speakers?: string[];
   details: string[];
   href: string;
@@ -34,10 +35,6 @@ const METRICS = [
   { value: "100+", label: "Alumni Tim" },
 ];
 
-// Upload file poster ukuran Feed IG (4:5) ke folder public/poster/
-// Contoh:
-// talk-1-1.jpg, talk-1-2.jpg (kalau cuma upload 2, otomatis tampil 2 slide!)
-// digital-detox-1.jpg, digital-detox-2.jpg, digital-detox-3.jpg (otomatis 3 slide!)
 const AGENDA_EVENTS: EventItem[] = [
   {
     id: "talk-1",
@@ -47,6 +44,7 @@ const AGENDA_EVENTS: EventItem[] = [
     title: "Sehat Fisik, Sehat Pikiran.",
     subtitle: "Belajar Bareng Talk #1",
     posterPrefix: "/poster/talk-1",
+    theme: "health",
     speakers: [
       "dr. Faris Annas — Lecturer, Content Creator & Surfers",
       "Salsabila Nur Azizah — Trainer at FITHUB",
@@ -68,6 +66,7 @@ const AGENDA_EVENTS: EventItem[] = [
     title: "Menjadi Dewasa saat Puasa",
     subtitle: "Belajar Bareng Talk #2",
     posterPrefix: "/poster/talk-2",
+    theme: "ramadan",
     speakers: [
       "Moh. Rifli Mubarak — Orygen Global Mental Health Fellow",
       "Naurah Nazifah, S.Psi — Founder & Counselor Narajiwa",
@@ -88,6 +87,7 @@ const AGENDA_EVENTS: EventItem[] = [
     title: "30 Day Reading Challenge",
     subtitle: "Bangun kebiasaan baca & journaling",
     posterPrefix: "/poster/30-day-challenge",
+    theme: "reading",
     details: [
       "Biar niat baca nggak cuma jadi wacana, mulai bareng mentor & teman yang suportif.",
       "Bonus Belajar Bareng Talks 1 & 2, Reading Kit, dan 4x Book Review.",
@@ -104,6 +104,7 @@ const AGENDA_EVENTS: EventItem[] = [
     title: "Digital Detox: Silent Reading",
     subtitle: "Lepas HP sejenak & baca santai",
     posterPrefix: "/poster/digital-detox",
+    theme: "detox",
     details: [
       "Ruang offline buat mengurangi screen time, main games, dan kenalan sama teman baru.",
       "Cek jadwal dan lokasi terbaru di halaman Baca Bareng Club.",
@@ -119,11 +120,53 @@ const AGENDA_EVENTS: EventItem[] = [
     title: "Running & Back to Nature",
     subtitle: "10% sport, 10% networking, 80% fun",
     posterPrefix: "/poster/hours-and-miles",
+    theme: "running",
     details: [
       "Lari santai sepulang kerja tanpa tekanan pace sekaligus eksplor alam bareng circle baru.",
     ],
     href: "/hours-and-miles",
     cta: "Ikut Hours & Miles",
+  },
+];
+
+const FINDER_OPTIONS = [
+  {
+    id: "habit",
+    label: "Mau rutin baca",
+    badge: "Baca Bareng Club",
+    title: "30 Day Reading Challenge",
+    desc: "Cocok buat kamu yang niat baca tapi sering ketunda. Bareng mentor & teman setiap jam 05:00 WIB lewat Zoom.",
+    href: "https://bit.ly/DaftarBacaBarengClubGB",
+    cta: "Daftar 30 Day Challenge",
+    external: true,
+  },
+  {
+    id: "talk",
+    label: "Mau insight praktisi",
+    badge: "Belajar Bareng Talks",
+    title: "Talk #1 & Talk #2 (Jan 2027)",
+    desc: "Diskusi interaktif soal kesehatan fisik, pikiran, self-awareness, dan kedewasaan emosional bersama 4 narasumber.",
+    href: "https://bit.ly/DaftarBacaBarengClubGB",
+    cta: "Amankan Slot Early Bird",
+    external: true,
+  },
+  {
+    id: "sport",
+    label: "Mau gerak & cari circle",
+    badge: "Hours & Miles",
+    title: "Running & Back to Nature",
+    desc: "Lari santai sepulang kerja tanpa tekanan pace ditambah trip bulanan ke alam terbuka.",
+    href: "/hours-and-miles",
+    cta: "Buka Hours & Miles",
+  },
+  {
+    id: "team",
+    label: "Mau ikut jadi tim",
+    badge: "Volunteer Grow Bareng",
+    title: "Bergabung di Balik Layar",
+    desc: "Kolaborasi bareng 100+ alumni tim untuk merancang event dan ekosistem tumbuh bareng anak muda.",
+    href: "/volunteer",
+    cta: "Gabung Volunteer",
   },
 ];
 
@@ -157,38 +200,6 @@ const PROGRAMS = [
   },
 ];
 
-const HELPER_OPTIONS = [
-  {
-    q: "Mau rutin baca & kurangi main HP",
-    title: "Baca Bareng Club",
-    desc: "Pas banget buat kamu yang pengin konsisten baca lewat 30 Day Challenge jam 5 pagi atau santai di Digital Detox.",
-    href: "/baca-bareng",
-    cta: "Buka Baca Bareng",
-  },
-  {
-    q: "Mau ikut diskusi & insight praktisi",
-    title: "Belajar Bareng Talks #1 & #2",
-    desc: "Sesi talkshow bareng narasumber keren soal kesehatan fisik, pikiran, dan kedewasaan emosional.",
-    href: "https://bit.ly/DaftarBacaBarengClubGB",
-    cta: "Daftar Sekarang",
-    external: true,
-  },
-  {
-    q: "Mau olahraga santai & cari teman baru",
-    title: "Hours & Miles",
-    desc: "Lari santai tanpa mikirin pace dan trip bulanan ke alam terbuka.",
-    href: "/hours-and-miles",
-    cta: "Ikut Hours & Miles",
-  },
-  {
-    q: "Mau bantu di balik layar sebagai tim",
-    title: "Volunteer Grow Bareng",
-    desc: "Gabung bareng 100+ alumni tim untuk ikut ngerancang event dan program seru lainnya.",
-    href: "/volunteer",
-    cta: "Daftar Volunteer",
-  },
-];
-
 const COLLABORATORS = [
   "Gramedia Digital",
   "MySkill",
@@ -204,42 +215,149 @@ const COLLABORATORS = [
   "Students CEOs",
 ];
 
-function MascotIcon({ size = "sm" }: { size?: "sm" | "lg" }) {
-  const box = size === "lg" ? "w-11 h-11" : "w-7 h-7";
+function ThematicPosterVisual({ theme }: { theme: EventTheme }) {
+  if (theme === "health") {
+    return (
+      <div className="w-full h-full flex flex-col items-center justify-center p-4 text-center relative overflow-hidden">
+        <div className="absolute w-32 h-32 rounded-full bg-[#34D399]/15 blur-2xl animate-pulse" />
+        <svg
+          viewBox="0 0 120 60"
+          className="w-28 h-16 text-[#6EE7B7] relative z-10 mb-2"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="3"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        >
+          <path
+            d="M4 32 H26 L36 12 L48 50 L60 22 L70 36 L82 32 H116"
+            className="animate-pulse"
+          />
+        </svg>
+        <span className="text-[10px] font-bold uppercase tracking-widest text-[#6EE7B7]">
+          Poster Segera Hadir
+        </span>
+        <span className="text-[10px] text-white/45 mt-0.5">
+          Feed IG (4:5)
+        </span>
+      </div>
+    );
+  }
+
+  if (theme === "ramadan") {
+    return (
+      <div className="w-full h-full flex flex-col items-center justify-center p-4 text-center relative overflow-hidden">
+        <div className="absolute w-28 h-28 rounded-full bg-[#FDE68A]/10 blur-2xl animate-pulse" />
+        <svg
+          viewBox="0 0 64 64"
+          className="w-14 h-14 text-[#A7F3D0] relative z-10 mb-2 animate-orb"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2.4"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        >
+          <path d="M40 12a20 20 0 1 0 12 36A16 16 0 0 1 40 12z" />
+          <path d="M46 16v6M43 19h6" className="animate-pulse" />
+          <path d="M54 28v4M52 30h4" />
+        </svg>
+        <span className="text-[10px] font-bold uppercase tracking-widest text-[#6EE7B7]">
+          Poster Segera Hadir
+        </span>
+        <span className="text-[10px] text-white/45 mt-0.5">
+          Feed IG (4:5)
+        </span>
+      </div>
+    );
+  }
+
+  if (theme === "reading") {
+    return (
+      <div className="w-full h-full flex flex-col items-center justify-center p-4 text-center relative overflow-hidden">
+        <div className="absolute w-32 h-32 rounded-full bg-[#34D399]/15 blur-2xl animate-pulse" />
+        <svg
+          viewBox="0 0 64 64"
+          className="w-16 h-16 text-[#6EE7B7] relative z-10 mb-2 animate-orb"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2.2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        >
+          <path d="M32 18c-6-4-14-4-22-2v32c8-2 16-2 22 2 6-4 14-4 22-2V16c-8-2-16-2-22 2z" />
+          <path d="M32 18v32" />
+          <path d="M16 26h10M16 33h10M38 26h10M38 33h10" />
+        </svg>
+        <span className="text-[10px] font-bold uppercase tracking-widest text-[#6EE7B7]">
+          Poster Segera Hadir
+        </span>
+        <span className="text-[10px] text-white/45 mt-0.5">
+          Feed IG (4:5)
+        </span>
+      </div>
+    );
+  }
+
+  if (theme === "detox") {
+    return (
+      <div className="w-full h-full flex flex-col items-center justify-center p-4 text-center relative overflow-hidden">
+        <div className="absolute w-32 h-32 rounded-full bg-[#34D399]/15 blur-2xl animate-pulse" />
+        <svg
+          viewBox="0 0 64 64"
+          className="w-16 h-16 text-[#6EE7B7] relative z-10 mb-2 animate-orb"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2.2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        >
+          <path d="M18 32h24v12a10 10 0 0 1-10 10H28a10 10 0 0 1-10-10V32z" />
+          <path d="M42 35h4a5 5 0 0 1 0 10h-4" />
+          <path d="M24 24c0-4 3-4 3-8M32 24c0-4 3-4 3-8" className="animate-pulse" />
+        </svg>
+        <span className="text-[10px] font-bold uppercase tracking-widest text-[#6EE7B7]">
+          Poster Segera Hadir
+        </span>
+        <span className="text-[10px] text-white/45 mt-0.5">
+          Feed IG (4:5)
+        </span>
+      </div>
+    );
+  }
+
   return (
-    <div
-      className={`${box} rounded-full bg-gradient-to-br from-[#34D399] to-[#008C62] flex items-center justify-center shadow-lg shadow-[#00B37E]/30 animate-orb shrink-0`}
-    >
+    <div className="w-full h-full flex flex-col items-center justify-center p-4 text-center relative overflow-hidden">
+      <div className="absolute w-32 h-32 rounded-full bg-[#34D399]/15 blur-2xl animate-pulse" />
       <svg
-        className={size === "lg" ? "w-6 h-6 text-white" : "w-4 h-4 text-white"}
-        viewBox="0 0 24 24"
+        viewBox="0 0 64 64"
+        className="w-16 h-16 text-[#6EE7B7] relative z-10 mb-2 animate-orb"
         fill="none"
         stroke="currentColor"
         strokeWidth="2.2"
         strokeLinecap="round"
         strokeLinejoin="round"
-        aria-hidden="true"
       >
-        <path d="M12 20V10" />
-        <path d="M12 14c-3.5 0-6-2.5-6-6 3.5 0 6 2.5 6 6z" />
-        <path d="M12 12c3.5 0 6-2.5 6-6-3.5 0-6 2.5-6 6z" />
+        <path d="M6 48 L22 20 L34 38 L44 26 L58 48 Z" />
+        <path d="M10 54 H54" className="animate-pulse" />
       </svg>
+      <span className="text-[10px] font-bold uppercase tracking-widest text-[#6EE7B7]">
+        Poster Segera Hadir
+      </span>
+      <span className="text-[10px] text-white/45 mt-0.5">
+        Feed IG (4:5)
+      </span>
     </div>
   );
 }
 
-/**
- * Smart Poster Carousel:
- * Otomatis mengecek -1.jpg sampai -5.jpg di folder public/poster/.
- * Yang ADA filenya saja yang akan ditampilkan sebagai slide & titik indikator.
- * Kalau belum ada satupun file, tampil placeholder animasi elegan.
- */
 function SmartPosterCarousel({
   prefix,
   alt,
+  theme,
 }: {
   prefix: string;
   alt: string;
+  theme: EventTheme;
 }) {
   const [validSlides, setValidSlides] = useState<string[]>([]);
   const [checked, setChecked] = useState(false);
@@ -275,30 +393,12 @@ function SmartPosterCarousel({
 
   const total = validSlides.length;
 
-  const prev = (e: React.MouseEvent) => {
-    e.stopPropagation();
-    setIdx((prevIdx) => (prevIdx - 1 + total) % total);
-  };
-
-  const next = (e: React.MouseEvent) => {
-    e.stopPropagation();
-    setIdx((prevIdx) => (prevIdx + 1) % total);
-  };
-
   return (
-    <div className="relative w-full aspect-[4/5] rounded-2xl overflow-hidden mb-4 bg-gradient-to-br from-[#00B37E]/20 via-[#0B4A38]/55 to-[#041B14] border border-white/[0.08]">
+    <div className="relative w-full aspect-[4/5] rounded-2xl overflow-hidden mb-3.5 bg-gradient-to-br from-[#00B37E]/15 via-[#0B4A38]/55 to-[#041B14] border border-white/[0.08]">
       {!checked ? (
         <div className="w-full h-full animate-pulse bg-white/[0.04]" />
       ) : total === 0 ? (
-        <div className="w-full h-full flex flex-col items-center justify-center gap-2 px-4 text-center">
-          <div className="w-10 h-10 rounded-full bg-[#00B37E]/20 border border-[#34D399]/30 flex items-center justify-center animate-orb">
-            <span className="w-2.5 h-2.5 rounded-full bg-[#34D399]" />
-          </div>
-          <span className="text-[10px] font-bold uppercase tracking-widest text-[#6EE7B7]">
-            Poster Feed IG (4:5)
-          </span>
-          <span className="text-[11px] text-white/45">Segera hadir</span>
-        </div>
+        <ThematicPosterVisual theme={theme} />
       ) : (
         <>
           <img
@@ -308,35 +408,22 @@ function SmartPosterCarousel({
           />
 
           {total > 1 && (
-            <>
-              <button
-                type="button"
-                onClick={prev}
-                aria-label="Slide sebelumnya"
-                className="absolute left-2 top-1/2 -translate-y-1/2 w-7 h-7 rounded-full bg-black/55 hover:bg-[#00B37E] text-white text-sm flex items-center justify-center backdrop-blur-sm transition-colors"
-              >
-                &lsaquo;
-              </button>
-              <button
-                type="button"
-                onClick={next}
-                aria-label="Slide berikutnya"
-                className="absolute right-2 top-1/2 -translate-y-1/2 w-7 h-7 rounded-full bg-black/55 hover:bg-[#00B37E] text-white text-sm flex items-center justify-center backdrop-blur-sm transition-colors"
-              >
-                &rsaquo;
-              </button>
-
-              <div className="absolute bottom-2.5 left-1/2 -translate-x-1/2 flex items-center gap-1.5 bg-black/45 px-2.5 py-1 rounded-full backdrop-blur-sm">
-                {validSlides.map((_, dotIdx) => (
-                  <span
-                    key={dotIdx}
-                    className={`h-1.5 rounded-full transition-all duration-300 ${
-                      dotIdx === idx ? "w-4 bg-[#34D399]" : "w-1.5 bg-white/50"
-                    }`}
-                  />
-                ))}
-              </div>
-            </>
+            <div className="absolute bottom-2.5 left-1/2 -translate-x-1/2 flex items-center gap-1.5 bg-black/50 px-2.5 py-1 rounded-full backdrop-blur-sm">
+              {validSlides.map((_, dotIdx) => (
+                <button
+                  key={dotIdx}
+                  type="button"
+                  aria-label={`Slide ${dotIdx + 1}`}
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    setIdx(dotIdx);
+                  }}
+                  className={`h-1.5 rounded-full transition-all duration-300 ${
+                    dotIdx === idx ? "w-5 bg-[#34D399]" : "w-1.5 bg-white/50"
+                  }`}
+                />
+              ))}
+            </div>
           )}
         </>
       )}
@@ -346,17 +433,10 @@ function SmartPosterCarousel({
 
 export default function HomePage() {
   const [selectedEvent, setSelectedEvent] = useState<EventItem | null>(null);
-  const [helperOpen, setHelperOpen] = useState(false);
-  const [helperPick, setHelperPick] = useState<number | null>(null);
-  const carouselRef = useRef<HTMLDivElement | null>(null);
+  const [finderId, setFinderId] = useState<string>(FINDER_OPTIONS[0].id);
 
-  const scrollCarousel = (dir: "left" | "right") => {
-    if (!carouselRef.current) return;
-    carouselRef.current.scrollBy({
-      left: dir === "left" ? -310 : 310,
-      behavior: "smooth",
-    });
-  };
+  const activeFinder =
+    FINDER_OPTIONS.find((item) => item.id === finderId) || FINDER_OPTIONS[0];
 
   return (
     <div className="relative min-h-screen bg-animated-gradient text-white overflow-x-hidden">
@@ -369,7 +449,7 @@ export default function HomePage() {
         />
       </div>
 
-      <div className="relative z-10 max-w-5xl mx-auto px-5 sm:px-8">
+      <div className="relative z-10 max-w-6xl mx-auto px-5 sm:px-8">
         {/* 1. HERO */}
         <section className="pt-20 pb-8 sm:pt-24 sm:pb-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center animate-pop-in">
           <div className="lg:col-span-7 text-left">
@@ -415,52 +495,29 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* 2. AGENDA & PENDAFTARAN — SMART AUTO-DETECT POSTER (1–5 SLIDE) */}
+        {/* 2. AGENDA & PENDAFTARAN — GRID PRESISI (TANPA PANAH & TANPA KEPOTONG) */}
         <section id="agenda" className="py-8 scroll-mt-20">
-          <div className="flex items-end justify-between gap-4 mb-4">
-            <div>
-              <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight">
-                Agenda &amp; Pendaftaran
-              </h2>
-              <p className="text-xs sm:text-sm text-white/65 mt-1">
-                Geser poster untuk lihat slide berikutnya, lalu tap kartu untuk detail &amp; daftar.
-              </p>
-            </div>
-
-            <div className="hidden sm:flex items-center gap-2 shrink-0">
-              <button
-                type="button"
-                onClick={() => scrollCarousel("left")}
-                aria-label="Geser kiri"
-                className="w-9 h-9 rounded-full bg-white/10 hover:bg-[#00B37E] text-white flex items-center justify-center transition-colors"
-              >
-                &larr;
-              </button>
-              <button
-                type="button"
-                onClick={() => scrollCarousel("right")}
-                aria-label="Geser kanan"
-                className="w-9 h-9 rounded-full bg-white/10 hover:bg-[#00B37E] text-white flex items-center justify-center transition-colors"
-              >
-                &rarr;
-              </button>
-            </div>
+          <div className="mb-5">
+            <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight">
+              Agenda &amp; Pendaftaran
+            </h2>
+            <p className="text-xs sm:text-sm text-white/65 mt-1">
+              Semua agenda aktif ditampilkan utuh. Klik kartu untuk lihat detail pembicara dan cara daftar.
+            </p>
           </div>
 
-          <div
-            ref={carouselRef}
-            className="flex gap-4 overflow-x-auto snap-x snap-mandatory pb-2 -mx-5 px-5 sm:mx-0 sm:px-0 items-stretch [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-          >
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 items-stretch">
             {AGENDA_EVENTS.map((ev) => (
               <div
                 key={ev.id}
                 onClick={() => setSelectedEvent(ev)}
-                className="group cursor-pointer snap-start shrink-0 w-[78vw] sm:w-[270px] text-left card-glow border border-white/[0.08] hover:border-[#34D399]/50 bg-white/[0.07] hover:bg-white/[0.13] backdrop-blur-xl rounded-3xl p-4 flex flex-col justify-between active:scale-[0.98]"
+                className="group cursor-pointer card-glow border border-white/[0.08] hover:border-[#34D399]/50 bg-white/[0.07] hover:bg-white/[0.13] backdrop-blur-xl rounded-3xl p-4 flex flex-col justify-between active:scale-[0.98]"
               >
                 <div>
                   <SmartPosterCarousel
                     prefix={ev.posterPrefix}
                     alt={ev.title}
+                    theme={ev.theme}
                   />
 
                   <div className="flex items-center justify-between gap-2 mb-2">
@@ -474,21 +531,95 @@ export default function HomePage() {
                   <p className="text-[11px] font-semibold text-[#A7F3D0]">
                     {ev.subtitle}
                   </p>
-                  <h3 className="text-base font-extrabold text-white mt-0.5 leading-snug">
+                  <h3 className="text-sm sm:text-base font-extrabold text-white mt-0.5 leading-snug">
                     {ev.title}
                   </h3>
                 </div>
 
-                <div className="mt-4 pt-3 border-t border-white/[0.08] flex items-center justify-between gap-2 text-xs font-bold">
+                <div className="mt-4 pt-3 border-t border-white/[0.08] flex items-center justify-between gap-2 text-[11px] font-bold">
                   <span className="text-white/65 truncate">{ev.time}</span>
-                  <span className="shrink-0 text-[#34D399]">Detail &amp; Daftar</span>
+                  <span className="shrink-0 text-[#34D399]">Detail</span>
                 </div>
               </div>
             ))}
           </div>
         </section>
 
-        {/* 3. TIGA RUANG TUMBUH */}
+        {/* 3. REKOMENDASI INTERAKTIF — MENYATU DI HALAMAN, TIDAK MENGHALANGI KARTU */}
+        <section className="py-6">
+          <div className="bg-white/[0.06] border border-white/[0.09] backdrop-blur-xl rounded-3xl p-6 sm:p-7">
+            <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+              <div className="max-w-md">
+                <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#6EE7B7] mb-1">
+                  Panduan Cepat
+                </p>
+                <h2 className="text-xl sm:text-2xl font-extrabold text-white">
+                  Bingung mulai dari mana?
+                </h2>
+                <p className="text-xs sm:text-sm text-white/65 mt-1">
+                  Pilih tujuan yang paling dekat sama kamu sekarang.
+                </p>
+              </div>
+
+              <div className="flex flex-wrap gap-2">
+                {FINDER_OPTIONS.map((opt) => {
+                  const isActive = opt.id === finderId;
+                  return (
+                    <button
+                      key={opt.id}
+                      type="button"
+                      onClick={() => setFinderId(opt.id)}
+                      className={`px-4 py-2 rounded-full text-xs font-bold transition-all duration-200 active:scale-95 ${
+                        isActive
+                          ? "bg-[#00B37E] text-white shadow-lg shadow-[#00B37E]/30"
+                          : "bg-white/[0.08] text-white/75 hover:bg-white/[0.16]"
+                      }`}
+                    >
+                      {opt.label}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            <div
+              key={activeFinder.id}
+              className="animate-pop-in mt-5 bg-[#06291E]/75 border border-[#34D399]/25 rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+            >
+              <div>
+                <p className="text-[10px] font-bold uppercase tracking-widest text-[#6EE7B7]">
+                  {activeFinder.badge}
+                </p>
+                <h3 className="text-lg font-extrabold text-white mt-0.5">
+                  {activeFinder.title}
+                </h3>
+                <p className="text-xs sm:text-sm text-white/75 mt-1 max-w-2xl">
+                  {activeFinder.desc}
+                </p>
+              </div>
+
+              {activeFinder.external ? (
+                <a
+                  href={activeFinder.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-shine shrink-0 px-6 py-2.5 rounded-full bg-[#00B37E] hover:bg-[#00CA8E] text-white text-xs sm:text-sm font-bold text-center transition"
+                >
+                  {activeFinder.cta}
+                </a>
+              ) : (
+                <Link
+                  href={activeFinder.href}
+                  className="btn-shine shrink-0 px-6 py-2.5 rounded-full bg-[#00B37E] hover:bg-[#00CA8E] text-white text-xs sm:text-sm font-bold text-center transition"
+                >
+                  {activeFinder.cta}
+                </Link>
+              )}
+            </div>
+          </div>
+        </section>
+
+        {/* 4. TIGA RUANG TUMBUH */}
         <section id="program" className="py-8 scroll-mt-20">
           <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight mb-5">
             Tiga Ruang Tumbuh
@@ -525,7 +656,7 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* 4. KOLABORASI */}
+        {/* 5. KOLABORASI */}
         <section className="pt-6 pb-8">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-5">
             <div>
@@ -561,110 +692,6 @@ export default function HomePage() {
         </section>
       </div>
 
-      {/* Tombol Melayang Maskot — Terkunci di Pojok Kanan Bawah */}
-      <button
-        type="button"
-        onClick={() => {
-          setHelperOpen(true);
-          setHelperPick(null);
-        }}
-        style={{ position: "fixed", bottom: "20px", right: "20px", zIndex: 40 }}
-        className="btn-shine flex items-center gap-2.5 pl-2.5 pr-4 py-2 rounded-full bg-[#06291E]/95 border border-[#34D399]/50 hover:border-[#34D399] text-white text-xs font-extrabold shadow-2xl shadow-[#00B37E]/30 backdrop-blur-md transition-all duration-300 hover:scale-105 active:scale-95"
-      >
-        <MascotIcon size="sm" />
-        <span className="whitespace-nowrap">Bingung pilih?</span>
-      </button>
-
-      {/* Modal Helper dengan Maskot Animasi */}
-      {helperOpen && (
-        <div
-          className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4"
-          onClick={() => setHelperOpen(false)}
-        >
-          <div
-            className="animate-modal-in relative overflow-hidden bg-gradient-to-b from-[#0B4A38] to-[#052118] border border-[#34D399]/30 rounded-3xl p-6 max-w-sm w-full shadow-2xl shadow-[#00B37E]/20"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div className="flex items-center gap-3.5 pb-4 border-b border-white/10">
-              <MascotIcon size="lg" />
-              <div>
-                <p className="text-[10px] font-bold uppercase tracking-widest text-[#6EE7B7]">
-                  Teman Pilih Grow Bareng
-                </p>
-                <h3 className="text-base font-extrabold text-white leading-tight">
-                  Cocoknya ikut yang mana ya?
-                </h3>
-              </div>
-            </div>
-
-            {helperPick === null ? (
-              <div className="mt-4 space-y-2.5">
-                {HELPER_OPTIONS.map((opt, idx) => (
-                  <button
-                    key={opt.q}
-                    type="button"
-                    onClick={() => setHelperPick(idx)}
-                    style={{ animationDelay: `${idx * 50}ms` }}
-                    className="animate-pop-in w-full text-left px-4 py-3 rounded-2xl bg-white/[0.08] hover:bg-[#00B37E] border border-white/[0.06] hover:border-[#34D399] text-xs font-semibold text-white transition-all duration-200 hover:translate-x-1 flex items-center justify-between gap-2"
-                  >
-                    <span>{opt.q}</span>
-                    <span className="text-[#6EE7B7] font-bold">&rsaquo;</span>
-                  </button>
-                ))}
-              </div>
-            ) : (
-              <div className="animate-pop-in mt-4 bg-white/[0.08] border border-[#34D399]/30 rounded-2xl p-4">
-                <p className="text-[10px] font-bold uppercase tracking-widest text-[#6EE7B7]">
-                  Rekomendasi buat kamu
-                </p>
-                <h4 className="text-lg font-extrabold text-white mt-1">
-                  {HELPER_OPTIONS[helperPick].title}
-                </h4>
-                <p className="text-xs text-white/80 mt-1.5 leading-relaxed">
-                  {HELPER_OPTIONS[helperPick].desc}
-                </p>
-
-                <div className="mt-4 flex gap-2">
-                  {HELPER_OPTIONS[helperPick].external ? (
-                    <a
-                      href={HELPER_OPTIONS[helperPick].href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="btn-shine flex-1 py-2.5 rounded-full bg-[#00B37E] hover:bg-[#00CA8E] text-white text-xs font-bold text-center"
-                    >
-                      {HELPER_OPTIONS[helperPick].cta}
-                    </a>
-                  ) : (
-                    <Link
-                      href={HELPER_OPTIONS[helperPick].href}
-                      onClick={() => setHelperOpen(false)}
-                      className="btn-shine flex-1 py-2.5 rounded-full bg-[#00B37E] hover:bg-[#00CA8E] text-white text-xs font-bold text-center"
-                    >
-                      {HELPER_OPTIONS[helperPick].cta}
-                    </Link>
-                  )}
-                  <button
-                    type="button"
-                    onClick={() => setHelperPick(null)}
-                    className="px-4 py-2.5 rounded-full bg-white/10 hover:bg-white/20 text-xs font-semibold"
-                  >
-                    Ulang
-                  </button>
-                </div>
-              </div>
-            )}
-
-            <button
-              type="button"
-              onClick={() => setHelperOpen(false)}
-              className="mt-4 w-full py-2 rounded-full bg-white/10 hover:bg-white/20 text-xs font-semibold text-white/80 transition-colors"
-            >
-              Tutup
-            </button>
-          </div>
-        </div>
-      )}
-
       {/* Modal Detail Agenda */}
       {selectedEvent && (
         <div
@@ -678,6 +705,7 @@ export default function HomePage() {
             <SmartPosterCarousel
               prefix={selectedEvent.posterPrefix}
               alt={selectedEvent.title}
+              theme={selectedEvent.theme}
             />
 
             <div className="flex items-center justify-between gap-2 mb-3">
