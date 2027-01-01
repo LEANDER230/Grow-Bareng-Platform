@@ -13,38 +13,40 @@ const PROGRAMS = [
     id: "baca-bareng",
     number: "01",
     logo: <BacaBarengLogo size="lg" />,
+    logoBg: "bg-[#E8F6FE]",
     title: "Baca Bareng Club",
     tagline: "Literasi & Kebiasaan Membaca",
     desc: "Ruang nyaman untuk membangun kebiasaan membaca lewat 30 Day Morning Reading Challenge dan sesi Digital Detox: Silent Reading.",
     href: "/baca-bareng",
     cta: "Buka Baca Bareng Club",
-    accent: "text-[#0099EE]",
+    btnClass: "bg-[#0099EE] hover:bg-[#007EC7] text-white",
+    tagColor: "text-[#007EC7]",
   },
   {
     id: "hours-and-miles",
     number: "02",
-    logo: (
-      <div className="bg-[#1F1F1F] px-4 py-2.5 rounded-xl inline-flex items-center">
-        <HoursAndMilesLogo size="lg" />
-      </div>
-    ),
+    logo: <HoursAndMilesLogo size="lg" />,
+    logoBg: "bg-[#1A1D1B]",
     title: "Hours & Miles",
     tagline: "Olahraga Santai & Eksplorasi Alam",
     desc: "10% sport, 10% networking, 80% have fun. Lari santai bareng tanpa mikirin pace dan trip Back to Nature ke berbagai destinasi seru.",
     href: "/hours-and-miles",
     cta: "Buka Hours & Miles",
-    accent: "text-[#FF5C1A]",
+    btnClass: "bg-[#FF5C1A] hover:bg-[#E04A0D] text-white",
+    tagColor: "text-[#FF5C1A]",
   },
   {
     id: "berani-mulai-festival",
     number: "03",
     logo: <BeraniMulaiLogo size="lg" />,
+    logoBg: "bg-[#F4F2FA]",
     title: "Berani Mulai Festival",
     tagline: "Festival Tahunan & Aktivasi",
     desc: "Menutup jarak antara niat dan aksi. Rangkaian booth experience, kolaborasi, dan perayaan keberanian untuk mulai bergerak.",
     href: "/berani-mulai-festival",
     cta: "Buka Berani Mulai Fest",
-    accent: "text-[#1E2146]",
+    btnClass: "bg-[#1E2146] hover:bg-[#131530] text-white",
+    tagColor: "text-[#1E2146]",
   },
 ];
 
@@ -79,83 +81,96 @@ export default function HomePage() {
   const [selectedQuiz, setSelectedQuiz] = useState<number | null>(null);
 
   return (
-    <div className="bg-white text-[#141414]">
-      {/* HERO */}
-      <section className="max-w-5xl mx-auto px-5 sm:px-6 pt-16 pb-16 sm:pt-24 sm:pb-24 border-b border-slate-200">
-        <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#00B37E] mb-6">
+    <div className="min-h-screen bg-gradient-to-b from-[#06291E] via-[#0B3D2E] to-[#EBF7F2] text-[#141414]">
+      {/* HERO — Nuansa Hijau Grow Bareng dengan Gradasi Elegan */}
+      <section className="max-w-5xl mx-auto px-5 sm:px-6 pt-16 pb-20 sm:pt-24 sm:pb-28 text-white">
+        <p className="text-xs font-bold uppercase tracking-[0.22em] text-[#6EE7B7] mb-5">
           Grow Bareng Ecosystem
         </p>
 
-        <h1 className="text-4xl sm:text-6xl font-extrabold tracking-tight leading-[1.08] max-w-3xl text-[#141414]">
+        <h1 className="text-4xl sm:text-6xl font-extrabold tracking-tight leading-[1.08] max-w-3xl">
           Berani mulai,
           <br />
           tumbuh bareng,
           <br />
-          <span className="text-[#00B37E]">berdampak bersama.</span>
+          <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#34D399] to-[#A7F3D0]">
+            berdampak bersama.
+          </span>
         </h1>
 
-        <p className="mt-6 text-base sm:text-lg text-slate-600 leading-relaxed max-w-xl">
-          Satu pintu untuk seluruh ruang tumbuh Grow Bareng. Mulai dari membangun kebiasaan
-          membaca, olahraga santai dan eksplor alam, hingga festival keberanian tahunan.
+        <p className="mt-6 text-base sm:text-lg text-white/80 leading-relaxed max-w-xl">
+          Satu pintu untuk seluruh ruang tumbuh Grow Bareng. Mulai dari membangun
+          kebiasaan membaca, olahraga santai dan eksplor alam, hingga festival
+          keberanian tahunan.
         </p>
 
         <div className="mt-10 flex flex-wrap items-center gap-4">
           <a
             href="#ekosistem"
-            className="px-6 py-3.5 bg-[#00B37E] hover:bg-[#00996B] text-white text-sm font-bold rounded-lg transition"
+            className="px-7 py-3.5 rounded-full bg-[#00B37E] hover:bg-[#00C98D] text-white text-sm font-bold transition-all duration-300 shadow-lg shadow-[#00B37E]/25"
           >
             Jelajahi Program
           </a>
           <Link
             href="/volunteer"
-            className="px-6 py-3.5 border border-[#141414] hover:bg-[#141414] hover:text-white text-[#141414] text-sm font-bold rounded-lg transition"
+            className="px-7 py-3.5 rounded-full border border-white/30 bg-white/10 hover:bg-white/20 backdrop-blur-sm text-white text-sm font-bold transition-all duration-300"
           >
             Gabung Volunteer
           </Link>
         </div>
 
-        <div className="mt-16 pt-8 border-t border-slate-200 grid grid-cols-3 gap-6 max-w-lg">
+        {/* Statistik Ringkas — Menyatu Halus di Atas Gradasi */}
+        <div className="mt-16 pt-8 border-t border-white/15 grid grid-cols-3 gap-6 max-w-lg">
           <div>
-            <p className="text-2xl sm:text-3xl font-extrabold text-[#141414]">15K+</p>
-            <p className="text-xs text-slate-500 mt-1">Followers IG</p>
+            <p className="text-2xl sm:text-3xl font-extrabold text-white">15K+</p>
+            <p className="text-xs text-white/65 mt-1">Followers IG</p>
           </div>
           <div>
-            <p className="text-2xl sm:text-3xl font-extrabold text-[#141414]">4.8/5</p>
-            <p className="text-xs text-slate-500 mt-1">Rating Peserta</p>
+            <p className="text-2xl sm:text-3xl font-extrabold text-white">4.8/5</p>
+            <p className="text-xs text-white/65 mt-1">Rating Peserta</p>
           </div>
           <div>
-            <p className="text-2xl sm:text-3xl font-extrabold text-[#141414]">100+</p>
-            <p className="text-xs text-slate-500 mt-1">Alumni Tim</p>
+            <p className="text-2xl sm:text-3xl font-extrabold text-white">100+</p>
+            <p className="text-xs text-white/65 mt-1">Alumni Tim</p>
           </div>
         </div>
       </section>
 
-      {/* DIREKTORI PROGRAM */}
-      <section id="ekosistem" className="max-w-5xl mx-auto px-5 sm:px-6 py-16 sm:py-24">
-        <div className="mb-12">
-          <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight">
+      {/* DIREKTORI PROGRAM — Transisi ke Hijau Mint Lembut */}
+      <section
+        id="ekosistem"
+        className="max-w-5xl mx-auto px-5 sm:px-6 pb-20 sm:pb-24"
+      >
+        <div className="mb-10">
+          <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
             Tiga Ruang Tumbuh
           </h2>
-          <p className="text-sm sm:text-base text-slate-600 mt-2">
+          <p className="text-sm sm:text-base text-white/75 mt-2">
             Pilih komunitas yang paling sesuai dengan kebutuhanmu saat ini.
           </p>
         </div>
 
-        <div className="divide-y divide-slate-200 border-t border-b border-slate-200">
+        <div className="space-y-5">
           {PROGRAMS.map((item) => (
             <div
               key={item.id}
-              className="py-10 grid grid-cols-1 md:grid-cols-12 gap-6 items-center"
+              className="bg-white/95 backdrop-blur-md rounded-3xl p-6 sm:p-8 border border-white/60 shadow-xl shadow-black/10 grid grid-cols-1 md:grid-cols-12 gap-6 items-center transition-all duration-300 hover:-translate-y-0.5"
             >
-              <div className="md:col-span-4 flex flex-col items-start gap-3">
-                <span className="text-xs font-bold text-slate-400">
+              <div className="md:col-span-4 flex items-center gap-4">
+                <span className="text-xs font-extrabold text-slate-400">
                   {item.number}
                 </span>
-                {item.logo}
+                <div
+                  className={`${item.logoBg} rounded-2xl px-5 py-3 flex items-center justify-center`}
+                >
+                  {item.logo}
+                </div>
               </div>
 
               <div className="md:col-span-5">
-                <p className={`text-xs font-bold uppercase tracking-wider mb-1 ${item.accent}`}>
+                <p
+                  className={`text-xs font-bold uppercase tracking-wider mb-1 ${item.tagColor}`}
+                >
                   {item.tagline}
                 </p>
                 <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
@@ -166,7 +181,7 @@ export default function HomePage() {
               <div className="md:col-span-3 md:text-right">
                 <Link
                   href={item.href}
-                  className="inline-block text-sm font-bold text-[#141414] border-b-2 border-[#141414] pb-1 hover:text-[#00B37E] hover:border-[#00B37E] transition"
+                  className={`inline-block px-6 py-3 rounded-full text-sm font-bold transition-all duration-300 whitespace-nowrap ${item.btnClass}`}
                 >
                   {item.cta} →
                 </Link>
@@ -176,17 +191,17 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* BINGUNG PILIH */}
-      <section id="pilih-mana" className="bg-slate-50 border-t border-slate-200">
-        <div className="max-w-5xl mx-auto px-5 sm:px-6 py-16 sm:py-24">
+      {/* BINGUNG PILIH — Smooth di Atas Gradasi Mint */}
+      <section id="pilih-mana" className="max-w-5xl mx-auto px-5 sm:px-6 pb-24">
+        <div className="bg-gradient-to-br from-[#0B3D2E] to-[#06291E] text-white rounded-3xl p-8 sm:p-12 shadow-xl shadow-[#06291E]/15">
           <div className="max-w-2xl">
-            <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#00B37E] mb-3">
+            <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#6EE7B7] mb-3">
               Panduan Singkat
             </p>
             <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight mb-3">
               Bingung mau mulai dari mana?
             </h2>
-            <p className="text-sm sm:text-base text-slate-600 mb-8">
+            <p className="text-sm sm:text-base text-white/75 mb-8">
               Pilih satu tujuan yang paling dekat denganmu saat ini.
             </p>
 
@@ -198,10 +213,10 @@ export default function HomePage() {
                     key={opt.label}
                     type="button"
                     onClick={() => setSelectedQuiz(idx)}
-                    className={`w-full text-left px-5 py-4 rounded-lg border text-sm font-semibold transition ${
+                    className={`w-full text-left px-6 py-4 rounded-2xl border text-sm font-semibold transition-all duration-300 ${
                       isSelected
-                        ? "border-[#141414] bg-[#141414] text-white"
-                        : "border-slate-300 bg-white text-[#141414] hover:border-[#141414]"
+                        ? "border-[#34D399] bg-[#00B37E] text-white shadow-lg shadow-[#00B37E]/25"
+                        : "border-white/20 bg-white/10 text-white/90 hover:bg-white/20"
                     }`}
                   >
                     {opt.label}
@@ -211,19 +226,19 @@ export default function HomePage() {
             </div>
 
             {selectedQuiz !== null && (
-              <div className="mt-8 pt-6 border-t border-slate-300">
-                <p className="text-xs font-bold uppercase tracking-wider text-[#00B37E] mb-1">
+              <div className="mt-8 pt-6 border-t border-white/15">
+                <p className="text-xs font-bold uppercase tracking-wider text-[#6EE7B7] mb-1">
                   Rekomendasi Untukmu
                 </p>
-                <h3 className="text-xl font-extrabold text-[#141414]">
+                <h3 className="text-xl font-extrabold text-white">
                   {QUIZ_OPTIONS[selectedQuiz].resultTitle}
                 </h3>
-                <p className="text-sm text-slate-600 mt-2 mb-5 leading-relaxed">
+                <p className="text-sm text-white/80 mt-2 mb-6 leading-relaxed">
                   {QUIZ_OPTIONS[selectedQuiz].resultDesc}
                 </p>
                 <Link
                   href={QUIZ_OPTIONS[selectedQuiz].href}
-                  className="inline-block px-5 py-3 bg-[#00B37E] hover:bg-[#00996B] text-white text-sm font-bold rounded-lg transition"
+                  className="inline-block px-7 py-3.5 rounded-full bg-white text-[#06291E] hover:bg-[#D1FAE5] text-sm font-extrabold transition-all duration-300"
                 >
                   {QUIZ_OPTIONS[selectedQuiz].cta} →
                 </Link>
