@@ -198,8 +198,7 @@ function ThematicPosterVisual({
   theme: EventTheme;
   compact?: boolean;
 }) {
-  const iconSize = compact ? "w-10 h-10 mb-1" : "w-16 h-16 mb-2";
-  const labelText = compact ? "Tap untuk lihat poster" : "Poster Feed IG (4:5)";
+  const iconSize = compact ? "w-10 h-10 mb-1.5" : "w-16 h-16 mb-2.5";
 
   if (theme === "health") {
     return (
@@ -207,7 +206,7 @@ function ThematicPosterVisual({
         <div className="absolute w-28 h-28 rounded-full bg-[#34D399]/15 blur-2xl animate-pulse" />
         <svg
           viewBox="0 0 120 60"
-          className={`${compact ? "w-20 h-10 mb-1" : "w-28 h-16 mb-2"} text-[#6EE7B7] relative z-10`}
+          className={`${compact ? "w-20 h-10 mb-1.5" : "w-28 h-16 mb-2.5"} text-[#6EE7B7] relative z-10`}
           fill="none"
           stroke="currentColor"
           strokeWidth="3"
@@ -219,12 +218,9 @@ function ThematicPosterVisual({
             className="animate-pulse"
           />
         </svg>
-        <span className="text-[10px] font-bold uppercase tracking-widest text-[#6EE7B7]">
-          {labelText}
+        <span className="text-[11px] font-semibold tracking-wide text-white/60 relative z-10">
+          Segera hadir
         </span>
-        {!compact && (
-          <span className="text-[10px] text-white/45 mt-0.5">Segera hadir</span>
-        )}
       </div>
     );
   }
@@ -244,12 +240,9 @@ function ThematicPosterVisual({
           <path d="M40 12a20 20 0 1 0 12 36A16 16 0 0 1 40 12z" />
           <path d="M46 16v6M43 19h6" className="animate-pulse" />
         </svg>
-        <span className="text-[10px] font-bold uppercase tracking-widest text-[#6EE7B7]">
-          {labelText}
+        <span className="text-[11px] font-semibold tracking-wide text-white/60 relative z-10">
+          Segera hadir
         </span>
-        {!compact && (
-          <span className="text-[10px] text-white/45 mt-0.5">Segera hadir</span>
-        )}
       </div>
     );
   }
@@ -269,12 +262,9 @@ function ThematicPosterVisual({
           <path d="M32 18c-6-4-14-4-22-2v32c8-2 16-2 22 2 6-4 14-4 22-2V16c-8-2-16-2-22 2z" />
           <path d="M32 18v32" />
         </svg>
-        <span className="text-[10px] font-bold uppercase tracking-widest text-[#6EE7B7]">
-          {labelText}
+        <span className="text-[11px] font-semibold tracking-wide text-white/60 relative z-10">
+          Segera hadir
         </span>
-        {!compact && (
-          <span className="text-[10px] text-white/45 mt-0.5">Segera hadir</span>
-        )}
       </div>
     );
   }
@@ -295,12 +285,9 @@ function ThematicPosterVisual({
           <path d="M42 35h4a5 5 0 0 1 0 10h-4" />
           <path d="M24 24c0-4 3-4 3-8M32 24c0-4 3-4 3-8" className="animate-pulse" />
         </svg>
-        <span className="text-[10px] font-bold uppercase tracking-widest text-[#6EE7B7]">
-          {labelText}
+        <span className="text-[11px] font-semibold tracking-wide text-white/60 relative z-10">
+          Segera hadir
         </span>
-        {!compact && (
-          <span className="text-[10px] text-white/45 mt-0.5">Segera hadir</span>
-        )}
       </div>
     );
   }
@@ -323,12 +310,9 @@ function ThematicPosterVisual({
           <path d="M54 48c0-6.6-5.4-12-12-12-2.8 0-5.4 1-7.4 2.6" />
           <path d="M24 52c0-5.5 3.6-10 8-10s8 4.5 8 10" />
         </svg>
-        <span className="text-[10px] font-bold uppercase tracking-widest text-[#6EE7B7]">
-          {labelText}
+        <span className="text-[11px] font-semibold tracking-wide text-white/60 relative z-10">
+          Segera hadir
         </span>
-        {!compact && (
-          <span className="text-[10px] text-white/45 mt-0.5">Segera hadir</span>
-        )}
       </div>
     );
   }
@@ -347,12 +331,9 @@ function ThematicPosterVisual({
         <path d="M6 48 L22 20 L34 38 L44 26 L58 48 Z" />
         <path d="M10 54 H54" className="animate-pulse" />
       </svg>
-      <span className="text-[10px] font-bold uppercase tracking-widest text-[#6EE7B7]">
-        {labelText}
+      <span className="text-[11px] font-semibold tracking-wide text-white/60 relative z-10">
+        Segera hadir
       </span>
-      {!compact && (
-        <span className="text-[10px] text-white/45 mt-0.5">Segera hadir</span>
-      )}
     </div>
   );
 }
@@ -510,7 +491,7 @@ export default function HomePage() {
                 Agenda &amp; Pendaftaran
               </h2>
               <p className="text-xs sm:text-sm text-white/65 mt-1">
-                Geser ke samping untuk lihat semua acara, lalu tap untuk buka poster lengkap &amp; daftar.
+                Geser ke samping untuk lihat semua acara, lalu tap untuk buka detail &amp; daftar.
               </p>
             </div>
             <span className="text-[11px] font-semibold text-[#6EE7B7] bg-white/[0.06] border border-white/10 px-3 py-1 rounded-full w-fit">
@@ -559,7 +540,7 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* 3. TIGA RUANG TUMBUH — LOGO DIPERBESAR & PROPORSIONAL */}
+        {/* 3. TIGA RUANG TUMBUH — LOGO SAMA TINGGI, SINKRON & RAPI */}
         <section id="program" className="py-8 scroll-mt-20">
           <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight mb-5">
             Tiga Ruang Tumbuh
@@ -571,10 +552,8 @@ export default function HomePage() {
                 className="card-glow border border-white/[0.08] hover:border-[#34D399]/50 group bg-white/[0.07] hover:bg-white/[0.12] backdrop-blur-xl rounded-3xl p-6 flex flex-col justify-between"
               >
                 <div>
-                  <div className="h-20 w-full flex items-center justify-start mb-4 overflow-visible">
-                    <div className="scale-[1.4] origin-left">
-                      {item.logo}
-                    </div>
+                  <div className="h-16 w-full flex items-center justify-start mb-4 [&>*]:h-12 [&>*]:w-auto [&>*]:max-w-[160px] [&>*]:object-contain [&>*]:shrink-0">
+                    {item.logo}
                   </div>
                   <p className="text-[11px] font-bold uppercase tracking-wider text-[#6EE7B7] mb-1">
                     {item.tagline}
@@ -634,7 +613,7 @@ export default function HomePage() {
         </section>
       </div>
 
-      {/* Modal Detail Agenda (Poster 4:5 Lengkap Baru Muncul di Sini) */}
+      {/* Modal Detail Agenda */}
       {selectedEvent && (
         <div
           className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4"
