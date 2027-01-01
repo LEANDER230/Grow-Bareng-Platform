@@ -30,12 +30,19 @@ function InstagramIcon() {
 
 export default function Footer() {
   return (
-    <footer className="relative overflow-hidden bg-gradient-to-b from-transparent via-[#06291E]/90 to-[#03140F] pt-8 pb-6 px-5 sm:px-8">
-      {/* Garis cahaya tipis mengalir lembut di batas atas */}
+    <footer className="relative overflow-hidden bg-gradient-to-b from-transparent via-[#06291E]/90 to-[#03140F] pt-10 pb-6 px-5 sm:px-8">
       <div className="absolute top-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-[#34D399]/60 to-transparent animate-shimmer-text" />
 
-      <div className="relative z-10 max-w-5xl mx-auto flex flex-col items-center gap-4">
-        {/* Baris 1: 4 Akun Instagram Compact dalam 1 baris */}
+      <div className="relative z-10 max-w-5xl mx-auto flex flex-col items-center text-center gap-4">
+        <div className="max-w-lg">
+          <h2 className="text-sm sm:text-base font-extrabold text-white">
+            Ikuti keseharian &amp; jadwal terbaru kami.
+          </h2>
+          <p className="text-[11px] sm:text-xs text-white/60 mt-1">
+            Biar nggak ketinggalan slot program, follow akun Instagram sesuai ruang yang kamu minati.
+          </p>
+        </div>
+
         <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-3">
           {SOCIAL_ACCOUNTS.map((acc) => (
             <a
@@ -53,8 +60,7 @@ export default function Footer() {
           ))}
         </div>
 
-        {/* Baris 2: Copyright tipis rata tengah */}
-        <p className="text-[11px] text-white/45 tracking-wide text-center">
+        <p className="pt-2 text-[11px] text-white/45 tracking-wide">
           © 2027 Grow Bareng. All rights reserved.
         </p>
       </div>
