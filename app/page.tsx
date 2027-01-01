@@ -30,7 +30,7 @@ const METRICS = [
   { value: "100+", label: "Alumni Tim" },
 ];
 
-// Upload poster ke folder public/poster/ sesuai nama file di bawah
+// Upload poster asli ke folder public/poster/ sesuai nama file di bawah
 const AGENDA_EVENTS: EventItem[] = [
   {
     id: "talk-1",
@@ -82,7 +82,7 @@ const AGENDA_EVENTS: EventItem[] = [
     subtitle: "Bangun kebiasaan baca & journaling",
     poster: "/poster/30-day-challenge.jpg",
     details: [
-      "Cocok biar niat baca nggak cuma jadi wacana.",
+      "Biar niat baca nggak cuma jadi wacana, mulai bareng mentor & teman yang suportif.",
       "Bonus Belajar Bareng Talks 1 & 2, Reading Kit, dan 4x Book Review.",
     ],
     href: "https://bit.ly/DaftarBacaBarengClubGB",
@@ -202,9 +202,12 @@ function PosterSlot({ src, alt }: { src?: string; alt: string }) {
 
   if (!src || failed) {
     return (
-      <div className="w-full h-36 rounded-2xl bg-gradient-to-br from-[#00B37E]/25 via-[#0B4A38]/60 to-[#041B14] border border-white/[0.08] flex items-center justify-center mb-4">
-        <span className="text-[11px] font-bold uppercase tracking-widest text-white/50">
-          Poster Segera Hadir
+      <div className="w-full h-36 rounded-2xl bg-gradient-to-br from-[#00B37E]/25 via-[#0B4A38]/60 to-[#041B14] border border-white/[0.08] flex flex-col items-center justify-center gap-1 mb-4">
+        <span className="text-[10px] font-bold uppercase tracking-widest text-[#6EE7B7]">
+          Slot Poster Acara
+        </span>
+        <span className="text-[11px] text-white/45">
+          Segera hadir
         </span>
       </div>
     );
@@ -239,7 +242,7 @@ export default function HomePage() {
       </div>
 
       <div className="relative z-10 max-w-5xl mx-auto px-5 sm:px-8">
-        {/* 1. HERO — Rapat & bersih di bawah navbar */}
+        {/* 1. HERO */}
         <section className="pt-20 pb-8 sm:pt-24 sm:pb-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center animate-pop-in">
           <div className="lg:col-span-7 text-left">
             <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight leading-[1.12]">
@@ -307,7 +310,7 @@ export default function HomePage() {
                   <PosterSlot src={ev.poster} alt={ev.title} />
 
                   <div className="flex items-center justify-between gap-2 mb-2">
-                    <span className="shrink-0 px-2.5 py-1 rounded-full bg-[#00B37E]/25 text-[#6EE7B7] text-[10px] font-bold uppercase tracking-wider">
+                    <span className="shrink-0 whitespace-nowrap px-2.5 py-1 rounded-full bg-[#00B37E]/25 text-[#6EE7B7] text-[10px] font-bold uppercase tracking-wider">
                       {ev.category}
                     </span>
                     <span className="text-[11px] font-medium text-white/60 truncate">
@@ -331,40 +334,47 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* 3. TIGA RUANG TUMBUH — SERASI & RATA KIRI */}
+        {/* 3. TIGA RUANG TUMBUH — BACA BARENG CLUB RATA KIRI PRESISI */}
         <section id="program" className="py-8 scroll-mt-20">
           <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight mb-5">
             Tiga Ruang Tumbuh
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 items-stretch">
-            {PROGRAMS.map((item) => (
-              <div
-                key={item.id}
-                className="card-glow border border-white/[0.08] hover:border-[#34D399]/50 group bg-white/[0.07] hover:bg-white/[0.12] backdrop-blur-xl rounded-3xl p-6 flex flex-col justify-between"
-              >
-                <div>
-                  <div className="h-12 w-full flex items-center justify-start mb-4">
-                    {item.logo}
-                  </div>
-                  <p className="text-[11px] font-bold uppercase tracking-wider text-[#6EE7B7] mb-1">
-                    {item.tagline}
-                  </p>
-                  <h3 className="text-lg font-extrabold text-white">
-                    {item.title}
-                  </h3>
-                  <p className="text-xs sm:text-sm text-white/75 leading-relaxed mt-2">
-                    {item.desc}
-                  </p>
-                </div>
-
-                <Link
-                  href={item.href}
-                  className="btn-shine mt-6 block w-full py-2.5 rounded-full bg-[#00B37E] hover:bg-[#00CA8E] text-white text-xs sm:text-sm font-bold text-center transition-transform duration-200 active:scale-95"
+            {PROGRAMS.map((item) => {
+              const isBacaBareng = item.id === "baca-bareng";
+              return (
+                <div
+                  key={item.id}
+                  className="card-glow border border-white/[0.08] hover:border-[#34D399]/50 group bg-white/[0.07] hover:bg-white/[0.12] backdrop-blur-xl rounded-3xl p-6 flex flex-col justify-between"
                 >
-                  {item.cta}
-                </Link>
-              </div>
-            ))}
+                  <div>
+                    <div
+                      className={`h-14 w-full flex items-center justify-start overflow-hidden mb-4 ${
+                        isBacaBareng ? "-ml-5" : ""
+                      }`}
+                    >
+                      {item.logo}
+                    </div>
+                    <p className="text-[11px] font-bold uppercase tracking-wider text-[#6EE7B7] mb-1">
+                      {item.tagline}
+                    </p>
+                    <h3 className="text-lg font-extrabold text-white">
+                      {item.title}
+                    </h3>
+                    <p className="text-xs sm:text-sm text-white/75 leading-relaxed mt-2">
+                      {item.desc}
+                    </p>
+                  </div>
+
+                  <Link
+                    href={item.href}
+                    className="btn-shine mt-6 block w-full py-2.5 rounded-full bg-[#00B37E] hover:bg-[#00CA8E] text-white text-xs sm:text-sm font-bold text-center transition-transform duration-200 active:scale-95"
+                  >
+                    {item.cta}
+                  </Link>
+                </div>
+              );
+            })}
           </div>
         </section>
 
@@ -514,10 +524,10 @@ export default function HomePage() {
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center justify-between gap-2 mb-3">
-              <span className="px-2.5 py-1 rounded-full bg-[#00B37E]/25 text-[#6EE7B7] text-[10px] font-bold uppercase tracking-wider">
+              <span className="shrink-0 whitespace-nowrap px-3 py-1 rounded-full bg-[#00B37E]/25 text-[#6EE7B7] text-[10px] font-bold uppercase tracking-wider">
                 {selectedEvent.category}
               </span>
-              <span className="text-xs text-white/60">
+              <span className="text-xs text-white/60 text-right">
                 {selectedEvent.date} · {selectedEvent.time}
               </span>
             </div>
@@ -575,3 +585,11 @@ export default function HomePage() {
                 className="px-5 py-2.5 rounded-full bg-white/10 hover:bg-white/20 text-white text-xs sm:text-sm font-semibold transition"
               >
                 Tutup
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
