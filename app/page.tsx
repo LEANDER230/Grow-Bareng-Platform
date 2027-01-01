@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import {
   BacaBarengLogo,
@@ -15,13 +15,17 @@ type EventItem = {
   time: string;
   title: string;
   subtitle: string;
-  poster?: string;
+  // Cukup tulis prefix nama file (tanpa -1.jpg).
+  // Sistem otomatis mengecek -1.jpg s/d -5.jpg di public/poster/
+  posterPrefix: string;
   speakers?: string[];
   details: string[];
   href: string;
   cta: string;
   external?: boolean;
 };
+
+const MAX_POSTER_SLOTS = 5;
 
 const METRICS = [
   { value: "15K+", label: "Followers IG" },
@@ -30,7 +34,10 @@ const METRICS = [
   { value: "100+", label: "Alumni Tim" },
 ];
 
-// Upload poster asli ke folder public/poster/ sesuai nama file di bawah
+// Upload file poster ukuran Feed IG (4:5) ke folder public/poster/
+// Contoh:
+// talk-1-1.jpg, talk-1-2.jpg (kalau cuma upload 2, otomatis tampil 2 slide!)
+// digital-detox-1.jpg, digital-detox-2.jpg, digital-detox-3.jpg (otomatis 3 slide!)
 const AGENDA_EVENTS: EventItem[] = [
   {
     id: "talk-1",
@@ -39,7 +46,7 @@ const AGENDA_EVENTS: EventItem[] = [
     time: "19:30–20:30 WIB",
     title: "Sehat Fisik, Sehat Pikiran.",
     subtitle: "Belajar Bareng Talk #1",
-    poster: "/poster/talk-1.jpg",
+    posterPrefix: "/poster/talk-1",
     speakers: [
       "dr. Faris Annas — Lecturer, Content Creator & Surfers",
       "Salsabila Nur Azizah — Trainer at FITHUB",
@@ -60,7 +67,7 @@ const AGENDA_EVENTS: EventItem[] = [
     time: "19:30–20:30 WIB",
     title: "Menjadi Dewasa saat Puasa",
     subtitle: "Belajar Bareng Talk #2",
-    poster: "/poster/talk-2.jpg",
+    posterPrefix: "/poster/talk-2",
     speakers: [
       "Moh. Rifli Mubarak — Orygen Global Mental Health Fellow",
       "Naurah Nazifah, S.Psi — Founder & Counselor Narajiwa",
@@ -80,7 +87,7 @@ const AGENDA_EVENTS: EventItem[] = [
     time: "05:00 WIB · Zoom",
     title: "30 Day Reading Challenge",
     subtitle: "Bangun kebiasaan baca & journaling",
-    poster: "/poster/30-day-challenge.jpg",
+    posterPrefix: "/poster/30-day-challenge",
     details: [
       "Biar niat baca nggak cuma jadi wacana, mulai bareng mentor & teman yang suportif.",
       "Bonus Belajar Bareng Talks 1 & 2, Reading Kit, dan 4x Book Review.",
@@ -96,7 +103,7 @@ const AGENDA_EVENTS: EventItem[] = [
     time: "Di Taman",
     title: "Digital Detox: Silent Reading",
     subtitle: "Lepas HP sejenak & baca santai",
-    poster: "/poster/digital-detox.jpg",
+    posterPrefix: "/poster/digital-detox",
     details: [
       "Ruang offline buat mengurangi screen time, main games, dan kenalan sama teman baru.",
       "Cek jadwal dan lokasi terbaru di halaman Baca Bareng Club.",
@@ -111,7 +118,7 @@ const AGENDA_EVENTS: EventItem[] = [
     time: "Mingguan & Bulanan",
     title: "Running & Back to Nature",
     subtitle: "10% sport, 10% networking, 80% fun",
-    poster: "/poster/hours-and-miles.jpg",
+    posterPrefix: "/poster/hours-and-miles",
     details: [
       "Lari santai sepulang kerja tanpa tekanan pace sekaligus eksplor alam bareng circle baru.",
     ],
@@ -197,30 +204,142 @@ const COLLABORATORS = [
   "Students CEOs",
 ];
 
-function PosterSlot({ src, alt }: { src?: string; alt: string }) {
-  const [failed, setFailed] = useState(false);
+function MascotIcon({ size = "sm" }: { size?: "sm" | "lg" }) {
+  const box = size === "lg" ? "w-11 h-11" : "w-7 h-7";
+  return (
+    <div
+      className={`${box} rounded-full bg-gradient-to-br from-[#34D399] to-[#008C62] flex items-center justify-center shadow-lg shadow-[#00B37E]/30 animate-orb shrink-0`}
+    >
+      <svg
+        className={size === "lg" ? "w-6 h-6 text-white" : "w-4 h-4 text-white"}
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2.2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        aria-hidden="true"
+      >
+        <path d="M12 20V10" />
+        <path d="M12 14c-3.5 0-6-2.5-6-6 3.5 0 6 2.5 6 6z" />
+        <path d="M12 12c3.5 0 6-2.5 6-6-3.5 0-6 2.5-6 6z" />
+      </svg>
+    </div>
+  );
+}
 
-  if (!src || failed) {
-    return (
-      <div className="w-full h-36 rounded-2xl bg-gradient-to-br from-[#00B37E]/25 via-[#0B4A38]/60 to-[#041B14] border border-white/[0.08] flex flex-col items-center justify-center gap-1 mb-4">
-        <span className="text-[10px] font-bold uppercase tracking-widest text-[#6EE7B7]">
-          Slot Poster Acara
-        </span>
-        <span className="text-[11px] text-white/45">
-          Segera hadir
-        </span>
-      </div>
+/**
+ * Smart Poster Carousel:
+ * Otomatis mengecek -1.jpg sampai -5.jpg di folder public/poster/.
+ * Yang ADA filenya saja yang akan ditampilkan sebagai slide & titik indikator.
+ * Kalau belum ada satupun file, tampil placeholder animasi elegan.
+ */
+function SmartPosterCarousel({
+  prefix,
+  alt,
+}: {
+  prefix: string;
+  alt: string;
+}) {
+  const [validSlides, setValidSlides] = useState<string[]>([]);
+  const [checked, setChecked] = useState(false);
+  const [idx, setIdx] = useState(0);
+
+  useEffect(() => {
+    let active = true;
+    const candidates = Array.from(
+      { length: MAX_POSTER_SLOTS },
+      (_, i) => `${prefix}-${i + 1}.jpg`
     );
-  }
+
+    const checkImage = (src: string) =>
+      new Promise<string | null>((resolve) => {
+        const img = new Image();
+        img.onload = () => resolve(src);
+        img.onerror = () => resolve(null);
+        img.src = src;
+      });
+
+    Promise.all(candidates.map(checkImage)).then((results) => {
+      if (!active) return;
+      const found = results.filter((item): item is string => item !== null);
+      setValidSlides(found);
+      setIdx(0);
+      setChecked(true);
+    });
+
+    return () => {
+      active = false;
+    };
+  }, [prefix]);
+
+  const total = validSlides.length;
+
+  const prev = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    setIdx((prevIdx) => (prevIdx - 1 + total) % total);
+  };
+
+  const next = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    setIdx((prevIdx) => (prevIdx + 1) % total);
+  };
 
   return (
-    <div className="w-full h-36 rounded-2xl overflow-hidden mb-4 bg-[#041B14]">
-      <img
-        src={src}
-        alt={alt}
-        onError={() => setFailed(true)}
-        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-      />
+    <div className="relative w-full aspect-[4/5] rounded-2xl overflow-hidden mb-4 bg-gradient-to-br from-[#00B37E]/20 via-[#0B4A38]/55 to-[#041B14] border border-white/[0.08]">
+      {!checked ? (
+        <div className="w-full h-full animate-pulse bg-white/[0.04]" />
+      ) : total === 0 ? (
+        <div className="w-full h-full flex flex-col items-center justify-center gap-2 px-4 text-center">
+          <div className="w-10 h-10 rounded-full bg-[#00B37E]/20 border border-[#34D399]/30 flex items-center justify-center animate-orb">
+            <span className="w-2.5 h-2.5 rounded-full bg-[#34D399]" />
+          </div>
+          <span className="text-[10px] font-bold uppercase tracking-widest text-[#6EE7B7]">
+            Poster Feed IG (4:5)
+          </span>
+          <span className="text-[11px] text-white/45">Segera hadir</span>
+        </div>
+      ) : (
+        <>
+          <img
+            src={validSlides[idx]}
+            alt={`${alt} - Slide ${idx + 1}`}
+            className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+          />
+
+          {total > 1 && (
+            <>
+              <button
+                type="button"
+                onClick={prev}
+                aria-label="Slide sebelumnya"
+                className="absolute left-2 top-1/2 -translate-y-1/2 w-7 h-7 rounded-full bg-black/55 hover:bg-[#00B37E] text-white text-sm flex items-center justify-center backdrop-blur-sm transition-colors"
+              >
+                &lsaquo;
+              </button>
+              <button
+                type="button"
+                onClick={next}
+                aria-label="Slide berikutnya"
+                className="absolute right-2 top-1/2 -translate-y-1/2 w-7 h-7 rounded-full bg-black/55 hover:bg-[#00B37E] text-white text-sm flex items-center justify-center backdrop-blur-sm transition-colors"
+              >
+                &rsaquo;
+              </button>
+
+              <div className="absolute bottom-2.5 left-1/2 -translate-x-1/2 flex items-center gap-1.5 bg-black/45 px-2.5 py-1 rounded-full backdrop-blur-sm">
+                {validSlides.map((_, dotIdx) => (
+                  <span
+                    key={dotIdx}
+                    className={`h-1.5 rounded-full transition-all duration-300 ${
+                      dotIdx === idx ? "w-4 bg-[#34D399]" : "w-1.5 bg-white/50"
+                    }`}
+                  />
+                ))}
+              </div>
+            </>
+          )}
+        </>
+      )}
     </div>
   );
 }
@@ -229,6 +348,15 @@ export default function HomePage() {
   const [selectedEvent, setSelectedEvent] = useState<EventItem | null>(null);
   const [helperOpen, setHelperOpen] = useState(false);
   const [helperPick, setHelperPick] = useState<number | null>(null);
+  const carouselRef = useRef<HTMLDivElement | null>(null);
+
+  const scrollCarousel = (dir: "left" | "right") => {
+    if (!carouselRef.current) return;
+    carouselRef.current.scrollBy({
+      left: dir === "left" ? -310 : 310,
+      behavior: "smooth",
+    });
+  };
 
   return (
     <div className="relative min-h-screen bg-animated-gradient text-white overflow-x-hidden">
@@ -287,27 +415,53 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* 2. AGENDA & PENDAFTARAN — SWIPE CAROUSEL + SLOT POSTER */}
+        {/* 2. AGENDA & PENDAFTARAN — SMART AUTO-DETECT POSTER (1–5 SLIDE) */}
         <section id="agenda" className="py-8 scroll-mt-20">
-          <div className="mb-4">
-            <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight">
-              Agenda &amp; Pendaftaran
-            </h2>
-            <p className="text-xs sm:text-sm text-white/65 mt-1">
-              Geser ke samping untuk lihat semua acara, lalu tap untuk detail &amp; daftar.
-            </p>
+          <div className="flex items-end justify-between gap-4 mb-4">
+            <div>
+              <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight">
+                Agenda &amp; Pendaftaran
+              </h2>
+              <p className="text-xs sm:text-sm text-white/65 mt-1">
+                Geser poster untuk lihat slide berikutnya, lalu tap kartu untuk detail &amp; daftar.
+              </p>
+            </div>
+
+            <div className="hidden sm:flex items-center gap-2 shrink-0">
+              <button
+                type="button"
+                onClick={() => scrollCarousel("left")}
+                aria-label="Geser kiri"
+                className="w-9 h-9 rounded-full bg-white/10 hover:bg-[#00B37E] text-white flex items-center justify-center transition-colors"
+              >
+                &larr;
+              </button>
+              <button
+                type="button"
+                onClick={() => scrollCarousel("right")}
+                aria-label="Geser kanan"
+                className="w-9 h-9 rounded-full bg-white/10 hover:bg-[#00B37E] text-white flex items-center justify-center transition-colors"
+              >
+                &rarr;
+              </button>
+            </div>
           </div>
 
-          <div className="flex gap-4 overflow-x-auto snap-x snap-mandatory pb-4 -mx-5 px-5 sm:mx-0 sm:px-0 items-stretch">
+          <div
+            ref={carouselRef}
+            className="flex gap-4 overflow-x-auto snap-x snap-mandatory pb-2 -mx-5 px-5 sm:mx-0 sm:px-0 items-stretch [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+          >
             {AGENDA_EVENTS.map((ev) => (
-              <button
+              <div
                 key={ev.id}
-                type="button"
                 onClick={() => setSelectedEvent(ev)}
-                className="group snap-start shrink-0 w-[82vw] sm:w-[300px] text-left card-glow border border-white/[0.08] hover:border-[#34D399]/50 bg-white/[0.07] hover:bg-white/[0.13] backdrop-blur-xl rounded-3xl p-4 flex flex-col justify-between active:scale-[0.98]"
+                className="group cursor-pointer snap-start shrink-0 w-[78vw] sm:w-[270px] text-left card-glow border border-white/[0.08] hover:border-[#34D399]/50 bg-white/[0.07] hover:bg-white/[0.13] backdrop-blur-xl rounded-3xl p-4 flex flex-col justify-between active:scale-[0.98]"
               >
                 <div>
-                  <PosterSlot src={ev.poster} alt={ev.title} />
+                  <SmartPosterCarousel
+                    prefix={ev.posterPrefix}
+                    alt={ev.title}
+                  />
 
                   <div className="flex items-center justify-between gap-2 mb-2">
                     <span className="shrink-0 whitespace-nowrap px-2.5 py-1 rounded-full bg-[#00B37E]/25 text-[#6EE7B7] text-[10px] font-bold uppercase tracking-wider">
@@ -320,7 +474,7 @@ export default function HomePage() {
                   <p className="text-[11px] font-semibold text-[#A7F3D0]">
                     {ev.subtitle}
                   </p>
-                  <h3 className="text-base sm:text-lg font-extrabold text-white mt-0.5 leading-snug">
+                  <h3 className="text-base font-extrabold text-white mt-0.5 leading-snug">
                     {ev.title}
                   </h3>
                 </div>
@@ -329,52 +483,45 @@ export default function HomePage() {
                   <span className="text-white/65 truncate">{ev.time}</span>
                   <span className="shrink-0 text-[#34D399]">Detail &amp; Daftar</span>
                 </div>
-              </button>
+              </div>
             ))}
           </div>
         </section>
 
-        {/* 3. TIGA RUANG TUMBUH — BACA BARENG CLUB RATA KIRI PRESISI */}
+        {/* 3. TIGA RUANG TUMBUH */}
         <section id="program" className="py-8 scroll-mt-20">
           <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight mb-5">
             Tiga Ruang Tumbuh
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 items-stretch">
-            {PROGRAMS.map((item) => {
-              const isBacaBareng = item.id === "baca-bareng";
-              return (
-                <div
-                  key={item.id}
-                  className="card-glow border border-white/[0.08] hover:border-[#34D399]/50 group bg-white/[0.07] hover:bg-white/[0.12] backdrop-blur-xl rounded-3xl p-6 flex flex-col justify-between"
-                >
-                  <div>
-                    <div
-                      className={`h-14 w-full flex items-center justify-start overflow-hidden mb-4 ${
-                        isBacaBareng ? "-ml-5" : ""
-                      }`}
-                    >
-                      {item.logo}
-                    </div>
-                    <p className="text-[11px] font-bold uppercase tracking-wider text-[#6EE7B7] mb-1">
-                      {item.tagline}
-                    </p>
-                    <h3 className="text-lg font-extrabold text-white">
-                      {item.title}
-                    </h3>
-                    <p className="text-xs sm:text-sm text-white/75 leading-relaxed mt-2">
-                      {item.desc}
-                    </p>
+            {PROGRAMS.map((item) => (
+              <div
+                key={item.id}
+                className="card-glow border border-white/[0.08] hover:border-[#34D399]/50 group bg-white/[0.07] hover:bg-white/[0.12] backdrop-blur-xl rounded-3xl p-6 flex flex-col justify-between"
+              >
+                <div>
+                  <div className="h-14 w-full flex items-center justify-start mb-4">
+                    {item.logo}
                   </div>
-
-                  <Link
-                    href={item.href}
-                    className="btn-shine mt-6 block w-full py-2.5 rounded-full bg-[#00B37E] hover:bg-[#00CA8E] text-white text-xs sm:text-sm font-bold text-center transition-transform duration-200 active:scale-95"
-                  >
-                    {item.cta}
-                  </Link>
+                  <p className="text-[11px] font-bold uppercase tracking-wider text-[#6EE7B7] mb-1">
+                    {item.tagline}
+                  </p>
+                  <h3 className="text-lg font-extrabold text-white">
+                    {item.title}
+                  </h3>
+                  <p className="text-xs sm:text-sm text-white/75 leading-relaxed mt-2">
+                    {item.desc}
+                  </p>
                 </div>
-              );
-            })}
+
+                <Link
+                  href={item.href}
+                  className="btn-shine mt-6 block w-full py-2.5 rounded-full bg-[#00B37E] hover:bg-[#00CA8E] text-white text-xs sm:text-sm font-bold text-center transition-transform duration-200 active:scale-95"
+                >
+                  {item.cta}
+                </Link>
+              </div>
+            ))}
           </div>
         </section>
 
@@ -414,61 +561,66 @@ export default function HomePage() {
         </section>
       </div>
 
-      {/* Tombol Melayang Bantu Pilih Program */}
+      {/* Tombol Melayang Maskot — Terkunci di Pojok Kanan Bawah */}
       <button
         type="button"
         onClick={() => {
           setHelperOpen(true);
           setHelperPick(null);
         }}
-        className="fixed bottom-5 right-5 z-40 btn-shine flex items-center gap-2 px-4 py-3 rounded-full bg-[#00B37E] hover:bg-[#00CA8E] text-white text-xs font-extrabold shadow-xl shadow-[#00B37E]/35 transition-transform duration-200 hover:scale-105 active:scale-95"
+        style={{ position: "fixed", bottom: "20px", right: "20px", zIndex: 40 }}
+        className="btn-shine flex items-center gap-2.5 pl-2.5 pr-4 py-2 rounded-full bg-[#06291E]/95 border border-[#34D399]/50 hover:border-[#34D399] text-white text-xs font-extrabold shadow-2xl shadow-[#00B37E]/30 backdrop-blur-md transition-all duration-300 hover:scale-105 active:scale-95"
       >
-        <span className="relative flex h-2.5 w-2.5">
-          <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-white opacity-75" />
-          <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-white" />
-        </span>
-        Bingung pilih?
+        <MascotIcon size="sm" />
+        <span className="whitespace-nowrap">Bingung pilih?</span>
       </button>
 
-      {/* Modal Helper Bantu Pilih */}
+      {/* Modal Helper dengan Maskot Animasi */}
       {helperOpen && (
         <div
           className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4"
           onClick={() => setHelperOpen(false)}
         >
           <div
-            className="animate-modal-in bg-[#06291E] border border-white/15 rounded-3xl p-6 max-w-sm w-full shadow-2xl"
+            className="animate-modal-in relative overflow-hidden bg-gradient-to-b from-[#0B4A38] to-[#052118] border border-[#34D399]/30 rounded-3xl p-6 max-w-sm w-full shadow-2xl shadow-[#00B37E]/20"
             onClick={(e) => e.stopPropagation()}
           >
-            <h3 className="text-lg font-extrabold text-white">
-              Cocoknya ikut yang mana ya?
-            </h3>
-            <p className="text-xs text-white/65 mt-1">
-              Pilih yang paling sesuai sama kebutuhanmu sekarang:
-            </p>
+            <div className="flex items-center gap-3.5 pb-4 border-b border-white/10">
+              <MascotIcon size="lg" />
+              <div>
+                <p className="text-[10px] font-bold uppercase tracking-widest text-[#6EE7B7]">
+                  Teman Pilih Grow Bareng
+                </p>
+                <h3 className="text-base font-extrabold text-white leading-tight">
+                  Cocoknya ikut yang mana ya?
+                </h3>
+              </div>
+            </div>
 
             {helperPick === null ? (
-              <div className="mt-4 space-y-2">
+              <div className="mt-4 space-y-2.5">
                 {HELPER_OPTIONS.map((opt, idx) => (
                   <button
                     key={opt.q}
                     type="button"
                     onClick={() => setHelperPick(idx)}
-                    className="w-full text-left px-4 py-3 rounded-2xl bg-white/[0.07] hover:bg-[#00B37E] text-xs font-semibold text-white transition-colors"
+                    style={{ animationDelay: `${idx * 50}ms` }}
+                    className="animate-pop-in w-full text-left px-4 py-3 rounded-2xl bg-white/[0.08] hover:bg-[#00B37E] border border-white/[0.06] hover:border-[#34D399] text-xs font-semibold text-white transition-all duration-200 hover:translate-x-1 flex items-center justify-between gap-2"
                   >
-                    {opt.q}
+                    <span>{opt.q}</span>
+                    <span className="text-[#6EE7B7] font-bold">&rsaquo;</span>
                   </button>
                 ))}
               </div>
             ) : (
-              <div className="mt-4 bg-white/[0.07] rounded-2xl p-4">
-                <p className="text-[11px] font-bold uppercase tracking-wider text-[#6EE7B7]">
+              <div className="animate-pop-in mt-4 bg-white/[0.08] border border-[#34D399]/30 rounded-2xl p-4">
+                <p className="text-[10px] font-bold uppercase tracking-widest text-[#6EE7B7]">
                   Rekomendasi buat kamu
                 </p>
-                <h4 className="text-base font-extrabold text-white mt-1">
+                <h4 className="text-lg font-extrabold text-white mt-1">
                   {HELPER_OPTIONS[helperPick].title}
                 </h4>
-                <p className="text-xs text-white/75 mt-1 leading-relaxed">
+                <p className="text-xs text-white/80 mt-1.5 leading-relaxed">
                   {HELPER_OPTIONS[helperPick].desc}
                 </p>
 
@@ -478,7 +630,7 @@ export default function HomePage() {
                       href={HELPER_OPTIONS[helperPick].href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex-1 py-2 rounded-full bg-[#00B37E] hover:bg-[#00CA8E] text-white text-xs font-bold text-center"
+                      className="btn-shine flex-1 py-2.5 rounded-full bg-[#00B37E] hover:bg-[#00CA8E] text-white text-xs font-bold text-center"
                     >
                       {HELPER_OPTIONS[helperPick].cta}
                     </a>
@@ -486,7 +638,7 @@ export default function HomePage() {
                     <Link
                       href={HELPER_OPTIONS[helperPick].href}
                       onClick={() => setHelperOpen(false)}
-                      className="flex-1 py-2 rounded-full bg-[#00B37E] hover:bg-[#00CA8E] text-white text-xs font-bold text-center"
+                      className="btn-shine flex-1 py-2.5 rounded-full bg-[#00B37E] hover:bg-[#00CA8E] text-white text-xs font-bold text-center"
                     >
                       {HELPER_OPTIONS[helperPick].cta}
                     </Link>
@@ -494,7 +646,7 @@ export default function HomePage() {
                   <button
                     type="button"
                     onClick={() => setHelperPick(null)}
-                    className="px-4 py-2 rounded-full bg-white/10 text-xs font-semibold"
+                    className="px-4 py-2.5 rounded-full bg-white/10 hover:bg-white/20 text-xs font-semibold"
                   >
                     Ulang
                   </button>
@@ -505,7 +657,7 @@ export default function HomePage() {
             <button
               type="button"
               onClick={() => setHelperOpen(false)}
-              className="mt-4 w-full py-2 rounded-full bg-white/10 hover:bg-white/20 text-xs font-semibold text-white/80"
+              className="mt-4 w-full py-2 rounded-full bg-white/10 hover:bg-white/20 text-xs font-semibold text-white/80 transition-colors"
             >
               Tutup
             </button>
@@ -520,9 +672,14 @@ export default function HomePage() {
           onClick={() => setSelectedEvent(null)}
         >
           <div
-            className="animate-modal-in bg-[#06291E] border border-white/10 rounded-3xl p-6 max-w-md w-full shadow-2xl"
+            className="animate-modal-in bg-[#06291E] border border-white/10 rounded-3xl p-6 max-w-md w-full shadow-2xl max-h-[90vh] overflow-y-auto"
             onClick={(e) => e.stopPropagation()}
           >
+            <SmartPosterCarousel
+              prefix={selectedEvent.posterPrefix}
+              alt={selectedEvent.title}
+            />
+
             <div className="flex items-center justify-between gap-2 mb-3">
               <span className="shrink-0 whitespace-nowrap px-3 py-1 rounded-full bg-[#00B37E]/25 text-[#6EE7B7] text-[10px] font-bold uppercase tracking-wider">
                 {selectedEvent.category}
