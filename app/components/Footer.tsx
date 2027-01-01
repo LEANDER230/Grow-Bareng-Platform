@@ -39,9 +39,9 @@ const FOOTER_CONFIG: Record<
   }
 > = {
   grow: {
-    bg: "bg-[#262323]",
+    bg: "bg-[#141414]",
     border: "border-white/10",
-    accent: "text-[#18B98B]",
+    accent: "text-[#00B37E]",
     title: "Grow Bareng",
     desc: "Ekosistem komunitas pengembangan diri anak muda—dari literasi, olahraga santai, hingga festival keberanian.",
     igHandle: "@grow.bareng",
@@ -53,12 +53,12 @@ const FOOTER_CONFIG: Record<
       { href: "/volunteer", label: "Volunteer & Tim Internal" },
       { href: "/kolaborasi", label: "Kolaborasi Brand" },
     ],
-    copyright: "© 2026 Grow Bareng. All rights reserved.",
+    copyright: "© 2027 Grow Bareng. All rights reserved.",
   },
   baca: {
-    bg: "bg-[#0B2D48]",
+    bg: "bg-[#0A2B4C]",
     border: "border-white/10",
-    accent: "text-[#6FD3FA]",
+    accent: "text-[#38BDF8]",
     title: "Baca Bareng Club",
     desc: "Baca Bareng, Kolaborasi Bareng, Kasih Impact Bareng. Ruang tumbuh yang nyaman untuk membangun kebiasaan membaca.",
     igHandle: "@bacabareng.club",
@@ -69,12 +69,12 @@ const FOOTER_CONFIG: Record<
       { href: "/kolaborasi", label: "Kolaborasi Brand & Media Partner" },
       { href: "/", label: "Kembali ke Grow Bareng" },
     ],
-    copyright: "© 2026 Baca Bareng Club. Part of Grow Bareng.",
+    copyright: "© 2027 Baca Bareng Club. Part of Grow Bareng.",
   },
   hours: {
-    bg: "bg-[#2E2A27]",
-    border: "border-[#FBB040]/20",
-    accent: "text-[#FBB040]",
+    bg: "bg-[#1F1F1F]",
+    border: "border-[#FF5C1A]/20",
+    accent: "text-[#FFA000]",
     title: "Hours & Miles",
     desc: "10% Sport, 10% Networking, 80% Have Fun. Bergerak santai, eksplor alam, dan pulang bawa teman baru.",
     igHandle: "@hoursnmiles",
@@ -85,12 +85,12 @@ const FOOTER_CONFIG: Record<
       { href: "/hours-and-miles#daftar", label: "Daftar & Pembayaran" },
       { href: "/", label: "Kembali ke Grow Bareng" },
     ],
-    copyright: "© 2026 Hours & Miles. Part of Grow Bareng.",
+    copyright: "© 2027 Hours & Miles. Part of Grow Bareng.",
   },
   festival: {
-    bg: "bg-[#1C1E3A]",
+    bg: "bg-[#1E2146]",
     border: "border-white/10",
-    accent: "text-[#FFDE59]",
+    accent: "text-[#FFD600]",
     title: "Berani Mulai Festival",
     desc: "Closing the gap between intention and action. Pantau terus update rangkaian Goes to Festival.",
     igHandle: "@beranimulaifest",
@@ -101,7 +101,7 @@ const FOOTER_CONFIG: Record<
       { href: "/volunteer", label: "Gabung Volunteer" },
       { href: "/", label: "Kembali ke Grow Bareng" },
     ],
-    copyright: "© 2026 Berani Mulai Festival. Part of Grow Bareng.",
+    copyright: "© 2027 Berani Mulai Festival. Part of Grow Bareng.",
   },
 };
 
@@ -122,7 +122,7 @@ export default function Footer() {
             <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-white/50 mb-2">
               Powered By
             </p>
-            <GrowBarengLogo size="sm" dark />
+            <GrowBarengLogo size="sm" />
           </div>
         </div>
 
