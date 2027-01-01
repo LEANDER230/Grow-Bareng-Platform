@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React from "react";
 import Link from "next/link";
 import {
   BacaBarengLogo,
@@ -11,239 +11,174 @@ import {
 const PROGRAMS = [
   {
     id: "baca-bareng",
-    number: "01",
     logo: <BacaBarengLogo size="lg" />,
     logoBg: "bg-[#E8F6FE]",
     title: "Baca Bareng Club",
     tagline: "Literasi & Kebiasaan Membaca",
     desc: "Ruang nyaman untuk membangun kebiasaan membaca lewat 30 Day Morning Reading Challenge dan sesi Digital Detox: Silent Reading.",
     href: "/baca-bareng",
-    cta: "Buka Baca Bareng Club",
-    btnClass: "bg-[#0099EE] hover:bg-[#007EC7] text-white",
-    tagColor: "text-[#007EC7]",
+    cta: "Kunjungi Baca Bareng",
+    btn: "bg-[#0099EE] hover:bg-[#007EC7] text-white",
+    accent: "text-[#007EC7]",
   },
   {
     id: "hours-and-miles",
-    number: "02",
     logo: <HoursAndMilesLogo size="lg" />,
     logoBg: "bg-[#1A1D1B]",
     title: "Hours & Miles",
-    tagline: "Olahraga Santai & Eksplorasi Alam",
-    desc: "10% sport, 10% networking, 80% have fun. Lari santai bareng tanpa mikirin pace dan trip Back to Nature ke berbagai destinasi seru.",
+    tagline: "Olahraga Santai & Back to Nature",
+    desc: "10% sport, 10% networking, 80% have fun. Lari santai bareng tanpa tekanan pace dan trip Back to Nature ke berbagai destinasi alam.",
     href: "/hours-and-miles",
-    cta: "Buka Hours & Miles",
-    btnClass: "bg-[#FF5C1A] hover:bg-[#E04A0D] text-white",
-    tagColor: "text-[#FF5C1A]",
+    cta: "Kunjungi Hours & Miles",
+    btn: "bg-[#FF5C1A] hover:bg-[#E04A0D] text-white",
+    accent: "text-[#FF5C1A]",
   },
   {
     id: "berani-mulai-festival",
-    number: "03",
     logo: <BeraniMulaiLogo size="lg" />,
     logoBg: "bg-[#F4F2FA]",
     title: "Berani Mulai Festival",
     tagline: "Festival Tahunan & Aktivasi",
-    desc: "Menutup jarak antara niat dan aksi. Rangkaian booth experience, kolaborasi, dan perayaan keberanian untuk mulai bergerak.",
+    desc: "Menutup jarak antara niat dan aksi melalui booth experience, kolaborasi komunitas, dan perayaan keberanian untuk mulai bergerak.",
     href: "/berani-mulai-festival",
-    cta: "Buka Berani Mulai Fest",
-    btnClass: "bg-[#1E2146] hover:bg-[#131530] text-white",
-    tagColor: "text-[#1E2146]",
-  },
-];
-
-const QUIZ_OPTIONS = [
-  {
-    label: "Ingin mulai rutin baca buku & kurangi screen time",
-    resultTitle: "Baca Bareng Club",
-    resultDesc:
-      "Cocok untuk kamu yang ingin membangun kebiasaan membaca secara konsisten dalam lingkungan yang suportif.",
-    href: "/baca-bareng",
-    cta: "Lihat Program Baca Bareng",
-  },
-  {
-    label: "Ingin gerak bareng, lari santai, atau liburan ke alam",
-    resultTitle: "Hours & Miles",
-    resultDesc:
-      "Pas untuk kamu yang ingin berolahraga tanpa tekanan pace sekaligus dapat circle baru.",
-    href: "/hours-and-miles",
-    cta: "Lihat Jadwal Hours & Miles",
-  },
-  {
-    label: "Ingin ikut event besar, kolaborasi, atau jadi volunteer",
-    resultTitle: "Berani Mulai Festival & Tim",
-    resultDesc:
-      "Mulai dari bergabung sebagai volunteer atau pantau terus rangkaian Berani Mulai Festival.",
-    href: "/volunteer",
-    cta: "Daftar Jadi Volunteer",
+    cta: "Kunjungi Festival",
+    btn: "bg-[#1E2146] hover:bg-[#131530] text-white",
+    accent: "text-[#1E2146]",
   },
 ];
 
 export default function HomePage() {
-  const [selectedQuiz, setSelectedQuiz] = useState<number | null>(null);
-
   return (
-    <div className="min-h-screen bg-gradient-to-b from-[#06291E] via-[#0B3D2E] to-[#EBF7F2] text-[#141414]">
-      {/* HERO — Nuansa Hijau Grow Bareng dengan Gradasi Elegan */}
-      <section className="max-w-5xl mx-auto px-5 sm:px-6 pt-16 pb-20 sm:pt-24 sm:pb-28 text-white">
-        <p className="text-xs font-bold uppercase tracking-[0.22em] text-[#6EE7B7] mb-5">
-          Grow Bareng Ecosystem
-        </p>
+    <div className="min-h-screen bg-[#F4FAF7] text-[#141414] overflow-x-hidden">
+      {/* HERO BANNER — Membulat di Bawah dengan Pola Lingkaran Halus Ala Korporat */}
+      <section className="relative bg-gradient-to-br from-[#06291E] via-[#0B5A42] to-[#00B37E] text-white rounded-b-[2.5rem] sm:rounded-b-[3.5rem] overflow-hidden shadow-xl shadow-[#06291E]/15">
+        {/* Ornamen pola lingkaran halus di background */}
+        <div
+          className="pointer-events-none absolute inset-0 opacity-20"
+          style={{
+            backgroundImage:
+              "radial-gradient(circle at 20px 20px, rgba(255,255,255,0.45) 18px, transparent 19px)",
+            backgroundSize: "52px 52px",
+          }}
+        />
+        <div className="pointer-events-none absolute -right-24 -bottom-24 w-96 h-96 rounded-full bg-[#34D399]/25 blur-3xl" />
 
-        <h1 className="text-4xl sm:text-6xl font-extrabold tracking-tight leading-[1.08] max-w-3xl">
-          Berani mulai,
-          <br />
-          tumbuh bareng,
-          <br />
-          <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#34D399] to-[#A7F3D0]">
-            berdampak bersama.
-          </span>
-        </h1>
+        <div className="relative max-w-6xl mx-auto px-5 sm:px-8 pt-32 pb-20 sm:pt-36 sm:pb-24 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+          <div className="lg:col-span-7">
+            <p className="text-xs font-bold uppercase tracking-[0.22em] text-[#A7F3D0] mb-4">
+              Ekosistem Komunitas Grow Bareng
+            </p>
+            <h1 className="text-4xl sm:text-6xl font-extrabold tracking-tight leading-[1.08]">
+              Berkarya &amp; Tumbuh Bersama Indonesia.
+            </h1>
+            <p className="mt-5 text-base sm:text-lg text-white/85 leading-relaxed max-w-xl">
+              Satu rumah untuk seluruh ruang tumbuh Grow Bareng — mulai dari
+              literasi, olahraga santai &amp; eksplor alam, hingga festival
+              keberanian tahunan.
+            </p>
 
-        <p className="mt-6 text-base sm:text-lg text-white/80 leading-relaxed max-w-xl">
-          Satu pintu untuk seluruh ruang tumbuh Grow Bareng. Mulai dari membangun
-          kebiasaan membaca, olahraga santai dan eksplor alam, hingga festival
-          keberanian tahunan.
-        </p>
-
-        <div className="mt-10 flex flex-wrap items-center gap-4">
-          <a
-            href="#ekosistem"
-            className="px-7 py-3.5 rounded-full bg-[#00B37E] hover:bg-[#00C98D] text-white text-sm font-bold transition-all duration-300 shadow-lg shadow-[#00B37E]/25"
-          >
-            Jelajahi Program
-          </a>
-          <Link
-            href="/volunteer"
-            className="px-7 py-3.5 rounded-full border border-white/30 bg-white/10 hover:bg-white/20 backdrop-blur-sm text-white text-sm font-bold transition-all duration-300"
-          >
-            Gabung Volunteer
-          </Link>
-        </div>
-
-        {/* Statistik Ringkas — Menyatu Halus di Atas Gradasi */}
-        <div className="mt-16 pt-8 border-t border-white/15 grid grid-cols-3 gap-6 max-w-lg">
-          <div>
-            <p className="text-2xl sm:text-3xl font-extrabold text-white">15K+</p>
-            <p className="text-xs text-white/65 mt-1">Followers IG</p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <a
+                href="#program"
+                className="px-7 py-3.5 rounded-full bg-white text-[#06291E] hover:bg-[#D1FAE5] text-sm font-extrabold transition-all shadow-lg"
+              >
+                Jelajahi Ekosistem
+              </a>
+              <a
+                href="https://wa.me/6285694057352"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="px-7 py-3.5 rounded-full border border-white/40 bg-white/10 hover:bg-white/20 text-white text-sm font-bold transition-all"
+              >
+                Tanya via WhatsApp
+              </a>
+            </div>
           </div>
-          <div>
-            <p className="text-2xl sm:text-3xl font-extrabold text-white">4.8/5</p>
-            <p className="text-xs text-white/65 mt-1">Rating Peserta</p>
-          </div>
-          <div>
-            <p className="text-2xl sm:text-3xl font-extrabold text-white">100+</p>
-            <p className="text-xs text-white/65 mt-1">Alumni Tim</p>
+
+          {/* Highlight Card di Kanan — Rapi & Terstruktur */}
+          <div className="lg:col-span-5">
+            <div className="bg-white/12 backdrop-blur-md border border-white/25 rounded-3xl p-6 sm:p-7 space-y-5">
+              <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#A7F3D0]">
+                Ringkasan Ekosistem
+              </p>
+              <div className="grid grid-cols-3 gap-4 text-center">
+                <div className="bg-white/10 rounded-2xl py-4 px-2">
+                  <p className="text-xl sm:text-2xl font-extrabold">15K+</p>
+                  <p className="text-[11px] text-white/75 mt-1">Followers</p>
+                </div>
+                <div className="bg-white/10 rounded-2xl py-4 px-2">
+                  <p className="text-xl sm:text-2xl font-extrabold">4.8/5</p>
+                  <p className="text-[11px] text-white/75 mt-1">Rating</p>
+                </div>
+                <div className="bg-white/10 rounded-2xl py-4 px-2">
+                  <p className="text-xl sm:text-2xl font-extrabold">100+</p>
+                  <p className="text-[11px] text-white/75 mt-1">Alumni Tim</p>
+                </div>
+              </div>
+              <p className="text-xs text-white/80 leading-relaxed">
+                Mau berkolaborasi, jadi volunteer, atau sekadar tanya jadwal
+                kegiatan terdekat? Langsung klik tombol WhatsApp di atas atau
+                bagian bawah halaman.
+              </p>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* DIREKTORI PROGRAM — Transisi ke Hijau Mint Lembut */}
+      {/* SECTION PROGRAM — Background Pola Halus */}
       <section
-        id="ekosistem"
-        className="max-w-5xl mx-auto px-5 sm:px-6 pb-20 sm:pb-24"
+        id="program"
+        className="relative py-16 sm:py-24"
+        style={{
+          backgroundImage:
+            "radial-gradient(#00B37E18 1.5px, transparent 1.5px)",
+          backgroundSize: "28px 28px",
+        }}
       >
-        <div className="mb-10">
-          <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
-            Tiga Ruang Tumbuh
-          </h2>
-          <p className="text-sm sm:text-base text-white/75 mt-2">
-            Pilih komunitas yang paling sesuai dengan kebutuhanmu saat ini.
-          </p>
-        </div>
+        <div className="max-w-6xl mx-auto px-5 sm:px-8">
+          <div className="max-w-2xl mb-12">
+            <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-[#06291E]">
+              Tiga Ruang Tumbuh
+            </h2>
+            <p className="text-base text-slate-600 mt-3 leading-relaxed">
+              Setiap program punya karakter dan komunitasnya sendiri, semuanya
+              terhubung dalam semangat berani mulai bersama.
+            </p>
+          </div>
 
-        <div className="space-y-5">
-          {PROGRAMS.map((item) => (
-            <div
-              key={item.id}
-              className="bg-white/95 backdrop-blur-md rounded-3xl p-6 sm:p-8 border border-white/60 shadow-xl shadow-black/10 grid grid-cols-1 md:grid-cols-12 gap-6 items-center transition-all duration-300 hover:-translate-y-0.5"
-            >
-              <div className="md:col-span-4 flex items-center gap-4">
-                <span className="text-xs font-extrabold text-slate-400">
-                  {item.number}
-                </span>
-                <div
-                  className={`${item.logoBg} rounded-2xl px-5 py-3 flex items-center justify-center`}
-                >
-                  {item.logo}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {PROGRAMS.map((item) => (
+              <div
+                key={item.id}
+                className="bg-white rounded-3xl p-7 border border-[#00B37E]/15 shadow-lg shadow-[#06291E]/5 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1"
+              >
+                <div>
+                  <div
+                    className={`${item.logoBg} rounded-2xl h-24 px-5 flex items-center justify-center mb-6`}
+                  >
+                    {item.logo}
+                  </div>
+                  <p
+                    className={`text-xs font-bold uppercase tracking-wider mb-1.5 ${item.accent}`}
+                  >
+                    {item.tagline}
+                  </p>
+                  <h3 className="text-xl font-extrabold text-[#141414] mb-2">
+                    {item.title}
+                  </h3>
+                  <p className="text-sm text-slate-600 leading-relaxed">
+                    {item.desc}
+                  </p>
                 </div>
-              </div>
 
-              <div className="md:col-span-5">
-                <p
-                  className={`text-xs font-bold uppercase tracking-wider mb-1 ${item.tagColor}`}
-                >
-                  {item.tagline}
-                </p>
-                <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
-                  {item.desc}
-                </p>
-              </div>
-
-              <div className="md:col-span-3 md:text-right">
                 <Link
                   href={item.href}
-                  className={`inline-block px-6 py-3 rounded-full text-sm font-bold transition-all duration-300 whitespace-nowrap ${item.btnClass}`}
+                  className={`mt-7 block w-full py-3 rounded-full text-sm font-bold text-center transition-all ${item.btn}`}
                 >
                   {item.cta} →
                 </Link>
               </div>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* BINGUNG PILIH — Smooth di Atas Gradasi Mint */}
-      <section id="pilih-mana" className="max-w-5xl mx-auto px-5 sm:px-6 pb-24">
-        <div className="bg-gradient-to-br from-[#0B3D2E] to-[#06291E] text-white rounded-3xl p-8 sm:p-12 shadow-xl shadow-[#06291E]/15">
-          <div className="max-w-2xl">
-            <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#6EE7B7] mb-3">
-              Panduan Singkat
-            </p>
-            <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight mb-3">
-              Bingung mau mulai dari mana?
-            </h2>
-            <p className="text-sm sm:text-base text-white/75 mb-8">
-              Pilih satu tujuan yang paling dekat denganmu saat ini.
-            </p>
-
-            <div className="space-y-3">
-              {QUIZ_OPTIONS.map((opt, idx) => {
-                const isSelected = selectedQuiz === idx;
-                return (
-                  <button
-                    key={opt.label}
-                    type="button"
-                    onClick={() => setSelectedQuiz(idx)}
-                    className={`w-full text-left px-6 py-4 rounded-2xl border text-sm font-semibold transition-all duration-300 ${
-                      isSelected
-                        ? "border-[#34D399] bg-[#00B37E] text-white shadow-lg shadow-[#00B37E]/25"
-                        : "border-white/20 bg-white/10 text-white/90 hover:bg-white/20"
-                    }`}
-                  >
-                    {opt.label}
-                  </button>
-                );
-              })}
-            </div>
-
-            {selectedQuiz !== null && (
-              <div className="mt-8 pt-6 border-t border-white/15">
-                <p className="text-xs font-bold uppercase tracking-wider text-[#6EE7B7] mb-1">
-                  Rekomendasi Untukmu
-                </p>
-                <h3 className="text-xl font-extrabold text-white">
-                  {QUIZ_OPTIONS[selectedQuiz].resultTitle}
-                </h3>
-                <p className="text-sm text-white/80 mt-2 mb-6 leading-relaxed">
-                  {QUIZ_OPTIONS[selectedQuiz].resultDesc}
-                </p>
-                <Link
-                  href={QUIZ_OPTIONS[selectedQuiz].href}
-                  className="inline-block px-7 py-3.5 rounded-full bg-white text-[#06291E] hover:bg-[#D1FAE5] text-sm font-extrabold transition-all duration-300"
-                >
-                  {QUIZ_OPTIONS[selectedQuiz].cta} →
-                </Link>
-              </div>
-            )}
+            ))}
           </div>
         </div>
       </section>
