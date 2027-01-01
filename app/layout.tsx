@@ -39,19 +39,6 @@ export default function RootLayout({
             animation: gradientShift 14s ease infinite;
           }
 
-          @keyframes marquee {
-            0% { transform: translateX(0%); }
-            100% { transform: translateX(-50%); }
-          }
-          .animate-marquee {
-            display: flex;
-            width: max-content;
-            animation: marquee 22s linear infinite;
-          }
-          .animate-marquee:hover {
-            animation-play-state: paused;
-          }
-
           @keyframes shineSweep {
             0% { left: -75%; }
             100% { left: 125%; }
@@ -67,7 +54,7 @@ export default function RootLayout({
             left: -75%;
             width: 50%;
             height: 100%;
-            background: linear-gradient(120deg, transparent, rgba(255,255,255,0.4), transparent);
+            background: linear-gradient(120deg, transparent, rgba(255,255,255,0.42), transparent);
             transform: skewX(-20deg);
             animation: shineSweep 3.2s ease-in-out infinite;
           }
@@ -82,7 +69,7 @@ export default function RootLayout({
 
           @keyframes floatOrb {
             0%, 100% { transform: translate(0px, 0px) scale(1); }
-            50% { transform: translate(24px, -28px) scale(1.1); }
+            50% { transform: translate(26px, -30px) scale(1.1); }
           }
           .animate-orb {
             animation: floatOrb 8s ease-in-out infinite;
@@ -105,7 +92,7 @@ export default function RootLayout({
           }
           .card-glow:hover {
             transform: translateY(-6px) scale(1.01);
-            box-shadow: 0 18px 36px -12px rgba(0, 179, 126, 0.28);
+            box-shadow: 0 20px 40px -14px rgba(0, 179, 126, 0.3);
           }
 
           @keyframes modalIn {
