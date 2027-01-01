@@ -495,11 +495,11 @@ export default function HomePage() {
               </p>
             </div>
             <span className="text-[11px] font-semibold text-[#6EE7B7] bg-white/[0.06] border border-white/10 px-3 py-1 rounded-full w-fit">
-              Geser ke samping &rarr;
+              Geser ke samping
             </span>
           </div>
 
-          <div className="flex gap-4 overflow-x-auto snap-x snap-mandatory pb-4 -mx-5 px-5 sm:mx-0 sm:px-0 items-stretch [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+          <div className="flex gap-4 overflow-x-auto snap-x snap-mandatory pt-3 pb-7 -mt-3 -mb-3 -mx-5 px-5 sm:mx-0 sm:px-0 items-stretch [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
             {AGENDA_EVENTS.map((ev) => (
               <button
                 key={ev.id}
@@ -533,7 +533,7 @@ export default function HomePage() {
 
                 <div className="mt-4 pt-3 border-t border-white/[0.08] flex items-center justify-between gap-2 text-[11px] font-bold">
                   <span className="text-white/65 truncate">{ev.time}</span>
-                  <span className="shrink-0 text-[#34D399]">Detail &rarr;</span>
+                  <span className="shrink-0 text-[#34D399]">Detail</span>
                 </div>
               </button>
             ))}
