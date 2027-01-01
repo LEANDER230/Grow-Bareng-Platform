@@ -3,7 +3,11 @@
 import React from "react";
 import Link from "next/link";
 
-export function GrowBarengLogo({ size = "md" }: { size?: "sm" | "md" | "lg" }) {
+type LogoProps = {
+  size?: "sm" | "md" | "lg";
+};
+
+export function GrowBarengLogo({ size = "md" }: LogoProps) {
   const height = size === "sm" ? "h-6" : size === "lg" ? "h-12" : "h-8";
   return (
     <img
@@ -14,32 +18,35 @@ export function GrowBarengLogo({ size = "md" }: { size?: "sm" | "md" | "lg" }) {
   );
 }
 
-export function BacaBarengLogo() {
+export function BacaBarengLogo({ size = "md" }: LogoProps) {
+  const height = size === "sm" ? "h-8" : size === "lg" ? "h-12" : "h-11";
   return (
     <img
       src="/logo-baca-bareng.png"
       alt="Baca Bareng Club"
-      className="h-12 w-auto max-w-[160px] object-contain object-left"
+      className={`${height} w-auto max-w-[160px] object-contain object-left`}
     />
   );
 }
 
-export function HoursAndMilesLogo() {
+export function HoursAndMilesLogo({ size = "md" }: LogoProps) {
+  const height = size === "sm" ? "h-8" : size === "lg" ? "h-12" : "h-11";
   return (
     <img
       src="/logo-hours-and-miles.png"
       alt="Hours & Miles"
-      className="h-12 w-auto max-w-[160px] object-contain object-left"
+      className={`${height} w-auto max-w-[160px] object-contain object-left`}
     />
   );
 }
 
-export function BeraniMulaiLogo() {
+export function BeraniMulaiLogo({ size = "md" }: LogoProps) {
+  const height = size === "sm" ? "h-8" : size === "lg" ? "h-11" : "h-10";
   return (
     <img
       src="/logo-berani-mulai.png"
       alt="Berani Mulai Festival"
-      className="h-11 w-auto max-w-[170px] object-contain object-left"
+      className={`${height} w-auto max-w-[170px] object-contain object-left`}
     />
   );
 }
