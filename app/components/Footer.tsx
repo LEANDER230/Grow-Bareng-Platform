@@ -11,19 +11,22 @@ const SOCIAL_LINKS = [
 
 export default function Footer() {
   return (
-    <footer className="bg-[#041B14]/80 text-white/60 py-4 px-5 sm:px-8">
-      <div className="max-w-6xl mx-auto flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs">
-        {SOCIAL_LINKS.map((item) => (
-          <a
-            key={item.href}
-            href={item.href}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="hover:text-[#34D399] transition-colors duration-200"
-          >
-            {item.label}
-          </a>
-        ))}
+    <footer className="bg-[#041B14] border-t border-white/[0.06] py-5 px-5 sm:px-8">
+      <div className="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-white/55">
+        <p className="font-semibold text-white/80">Grow Bareng</p>
+        <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
+          {SOCIAL_LINKS.map((item) => (
+            <a
+              key={item.href}
+              href={item.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-[#34D399] transition-colors"
+            >
+              {item.label}
+            </a>
+          ))}
+        </div>
       </div>
     </footer>
   );
