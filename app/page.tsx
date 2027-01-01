@@ -10,7 +10,7 @@ import {
 
 type EventItem = {
   id: string;
-  category: "Baca Bareng" | "Talks" | "Hours & Miles";
+  category: string;
   date: string;
   time: string;
   title: string;
@@ -25,33 +25,33 @@ type EventItem = {
 const AGENDA_EVENTS: EventItem[] = [
   {
     id: "talk-1",
-    category: "Talks",
+    category: "Talk #1",
     date: "28 Jan 2027",
     time: "19:30–20:30 WIB",
-    title: "Belajar Bareng Talk #1",
-    subtitle: "Sehat Fisik, Sehat Pikiran.",
+    title: "Sehat Fisik, Sehat Pikiran.",
+    subtitle: "Belajar Bareng Talk #1",
     speakers: [
-      "dr. Faris Annas (Lecturer, Content Creator & Surfers)",
-      "Salsabila Nur Azizah (Trainer at FITHUB)",
+      "dr. Faris Annas — Lecturer, Content Creator & Surfers",
+      "Salsabila Nur Azizah — Trainer at FITHUB",
     ],
     details: [
       "Memahami hubungan kesehatan fisik dengan fokus dan produktivitas.",
       "Termasuk dalam tiket 30 Day Challenge (Q&A langsung bersama narasumber).",
     ],
     href: "https://bit.ly/DaftarBacaBarengClubGB",
-    cta: "Daftar 30 Day Challenge",
+    cta: "Daftar Sekarang",
     external: true,
   },
   {
     id: "talk-2",
-    category: "Talks",
+    category: "Talk #2",
     date: "29 Jan 2027",
     time: "19:30–20:30 WIB",
-    title: "Belajar Bareng Talk #2",
-    subtitle: "Menjadi Dewasa saat Puasa",
+    title: "Menjadi Dewasa saat Puasa",
+    subtitle: "Belajar Bareng Talk #2",
     speakers: [
-      "Moh. Rifli Mubarak (Orygen Global Mental Health Fellow)",
-      "Naurah Nazifah, S.Psi (Founder & Counselor Narajiwa)",
+      "Moh. Rifli Mubarak — Orygen Global Mental Health Fellow",
+      "Naurah Nazifah, S.Psi — Founder & Counselor Narajiwa",
     ],
     details: [
       "Self-awareness, emotional maturity, dan membangun kebiasaan positif.",
@@ -73,22 +73,22 @@ const AGENDA_EVENTS: EventItem[] = [
       "Bonus Belajar Bareng Talks 1 & 2, Reading Kit, dan 4x Book Review.",
     ],
     href: "https://bit.ly/DaftarBacaBarengClubGB",
-    cta: "Daftar Baca Bareng",
+    cta: "Daftar 30 Day Challenge",
     external: true,
   },
   {
     id: "digital-detox",
-    category: "Baca Bareng",
+    category: "Offline",
     date: "2x / Bulan",
-    time: "Offline di Taman",
+    time: "Di Taman",
     title: "Digital Detox: Silent Reading",
     subtitle: "Lepas HP sejenak, baca santai & main games",
     details: [
       "Ruang santai buat mengurangi screen time dan kenalan sama teman baru.",
-      "Cek jadwal dan lokasi terbaru langsung di halaman Baca Bareng Club.",
+      "Cek jadwal dan lokasi terbaru di halaman Baca Bareng Club.",
     ],
     href: "/baca-bareng",
-    cta: "Lihat Info Detox",
+    cta: "Lihat Jadwal",
   },
   {
     id: "hm-run",
@@ -109,7 +109,7 @@ const AGENDA_EVENTS: EventItem[] = [
 const PROGRAMS = [
   {
     id: "baca-bareng",
-    logo: <BacaBarengLogo size="lg" />,
+    logo: <BacaBarengLogo />,
     title: "Baca Bareng Club",
     tagline: "Literasi & Kenal Diri",
     desc: "Biar membaca nggak cuma jadi wacana. Mulai bareng dari 30 Day Challenge atau santai bareng di Digital Detox.",
@@ -118,7 +118,7 @@ const PROGRAMS = [
   },
   {
     id: "hours-and-miles",
-    logo: <HoursAndMilesLogo size="lg" />,
+    logo: <HoursAndMilesLogo />,
     title: "Hours & Miles",
     tagline: "Fun, Sport & Networking",
     desc: "Lari santai tanpa mikirin kecepatan sekaligus kenalan sama circle baru lewat Running & Back to Nature.",
@@ -127,7 +127,7 @@ const PROGRAMS = [
   },
   {
     id: "berani-mulai-festival",
-    logo: <BeraniMulaiLogo size="lg" />,
+    logo: <BeraniMulaiLogo />,
     title: "Berani Mulai Festival",
     tagline: "Festival Tahunan",
     desc: "Perayaan tahunan buat kamu yang pengin berhenti overthinking dan akhirnya berani ngambil langkah pertama.",
@@ -137,40 +137,26 @@ const PROGRAMS = [
 ];
 
 const COLLABORATORS = [
-  { name: "Gramedia Digital", logo: "/collab/gramedia.png" },
-  { name: "MySkill", logo: "/collab/myskill.png" },
-  { name: "Lemonilo", logo: "/collab/lemonilo.png" },
-  { name: "Ruangguru", logo: "/collab/ruangguru.png" },
-  { name: "English Academy", logo: "/collab/english-academy.png" },
-  { name: "GNFI", logo: "/collab/gnfi.png" },
-  { name: "Finetiks", logo: "/collab/finetiks.png" },
-  { name: "Cressida", logo: "/collab/cressida.png" },
-  { name: "PetaScholar", logo: "/collab/petascholar.png" },
-  { name: "Beauvrys", logo: "/collab/beauvrys.png" },
-  { name: "Kawan", logo: "/collab/kawan.png" },
-  { name: "Students CEOs", logo: "/collab/students-ceos.png" },
-];
-
-const TABS: Array<"Semua" | "Talks" | "Baca Bareng" | "Hours & Miles"> = [
-  "Semua",
-  "Talks",
-  "Baca Bareng",
-  "Hours & Miles",
+  "Gramedia Digital",
+  "MySkill",
+  "Lemonilo",
+  "Ruangguru",
+  "English Academy",
+  "GNFI",
+  "Finetiks",
+  "Cressida",
+  "PetaScholar",
+  "Beauvrys",
+  "Kawan",
+  "Students CEOs",
 ];
 
 export default function HomePage() {
-  const [activeTab, setActiveTab] = useState<
-    "Semua" | "Talks" | "Baca Bareng" | "Hours & Miles"
-  >("Semua");
   const [selectedEvent, setSelectedEvent] = useState<EventItem | null>(null);
-
-  const filteredEvents =
-    activeTab === "Semua"
-      ? AGENDA_EVENTS
-      : AGENDA_EVENTS.filter((e) => e.category === activeTab);
 
   return (
     <div className="relative min-h-screen bg-animated-gradient text-white overflow-x-hidden">
+      {/* Ambient cahaya gradasi */}
       <div className="pointer-events-none fixed inset-0 overflow-hidden">
         <div className="absolute -top-24 -left-24 w-[28rem] h-[28rem] rounded-full bg-[#00B37E]/20 blur-[120px] animate-orb" />
         <div
@@ -181,7 +167,7 @@ export default function HomePage() {
 
       <div className="relative z-10 max-w-5xl mx-auto px-5 sm:px-8">
         {/* 1. HERO */}
-        <section className="pt-10 pb-8 sm:pt-16 sm:pb-10 animate-pop-in">
+        <section className="pt-8 pb-8 sm:pt-14 sm:pb-10 animate-pop-in">
           <div className="max-w-2xl">
             <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight leading-[1.12]">
               Berani mulai,{" "}
@@ -211,50 +197,26 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* 2. AGENDA & PENDAFTARAN */}
+        {/* 2. AGENDA & PENDAFTARAN — SWIPE CAROUSEL */}
         <section id="agenda" className="py-8 scroll-mt-16">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-5">
+          <div className="flex items-end justify-between gap-3 mb-4">
             <div>
               <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight">
                 Agenda &amp; Pendaftaran
               </h2>
               <p className="text-xs sm:text-sm text-white/65 mt-1">
-                Klik kartu untuk lihat detail pembicara dan benefitnya.
+                Geser ke samping untuk lihat semua acara, lalu tap untuk daftar.
               </p>
-            </div>
-
-            <div className="flex flex-wrap gap-2">
-              {TABS.map((tab) => {
-                const isActive = activeTab === tab;
-                return (
-                  <button
-                    key={tab}
-                    type="button"
-                    onClick={() => setActiveTab(tab)}
-                    className={`px-4 py-1.5 rounded-full text-xs font-bold transition-all duration-200 active:scale-95 ${
-                      isActive
-                        ? "bg-[#00B37E] text-white shadow-lg shadow-[#00B37E]/30"
-                        : "bg-white/[0.08] text-white/75 hover:bg-white/[0.15]"
-                    }`}
-                  >
-                    {tab}
-                  </button>
-                );
-              })}
             </div>
           </div>
 
-          <div
-            key={activeTab}
-            className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"
-          >
-            {filteredEvents.map((ev, idx) => (
+          <div className="flex gap-4 overflow-x-auto snap-x snap-mandatory pb-4 -mx-5 px-5 sm:mx-0 sm:px-0">
+            {AGENDA_EVENTS.map((ev) => (
               <button
                 key={ev.id}
                 type="button"
                 onClick={() => setSelectedEvent(ev)}
-                style={{ animationDelay: `${idx * 60}ms` }}
-                className="animate-pop-in card-glow border border-white/[0.08] hover:border-[#34D399]/50 text-left group bg-white/[0.07] hover:bg-white/[0.13] backdrop-blur-xl rounded-3xl p-5 flex flex-col justify-between active:scale-[0.98]"
+                className="snap-start shrink-0 w-[82vw] sm:w-[300px] text-left card-glow border border-white/[0.08] hover:border-[#34D399]/50 bg-white/[0.07] hover:bg-white/[0.13] backdrop-blur-xl rounded-3xl p-5 flex flex-col justify-between active:scale-[0.98]"
               >
                 <div>
                   <div className="flex items-center justify-between gap-2 mb-3">
@@ -265,70 +227,64 @@ export default function HomePage() {
                       {ev.date}
                     </span>
                   </div>
-                  <h3 className="text-lg font-extrabold text-white group-hover:text-[#A7F3D0] transition-colors">
+                  <p className="text-[11px] font-semibold text-[#A7F3D0]">
+                    {ev.subtitle}
+                  </p>
+                  <h3 className="text-lg font-extrabold text-white mt-0.5 leading-snug">
                     {ev.title}
                   </h3>
-                  <p className="text-xs sm:text-sm text-white/75 mt-1">
-                    {ev.subtitle}
+                  <p className="text-xs text-white/70 mt-2 leading-relaxed">
+                    {ev.details[0]}
                   </p>
                 </div>
 
-                <div className="mt-5 flex items-center justify-between text-xs font-bold text-[#6EE7B7]">
-                  <span>{ev.time}</span>
-                  <span className="underline underline-offset-4 group-hover:text-white">
-                    Detail
-                  </span>
+                <div className="mt-5 pt-3 border-t border-white/[0.08] flex items-center justify-between text-xs font-bold">
+                  <span className="text-white/65">{ev.time}</span>
+                  <span className="text-[#34D399]">Detail &amp; Daftar</span>
                 </div>
               </button>
             ))}
           </div>
         </section>
 
-        {/* 3. TIGA RUANG TUMBUH */}
+        {/* 3. TIGA RUANG TUMBUH — KETIGA LOGO SEJAJAR RAPI */}
         <section id="program" className="py-8 scroll-mt-16">
           <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight mb-5">
             Tiga Ruang Tumbuh
           </h2>
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
-            {PROGRAMS.map((item) => {
-              const isBacaBareng = item.id === "baca-bareng";
-              return (
-                <div
-                  key={item.id}
-                  className="card-glow border border-white/[0.08] hover:border-[#34D399]/50 group bg-white/[0.07] hover:bg-white/[0.12] backdrop-blur-xl rounded-3xl p-6 flex flex-col justify-between"
-                >
-                  <div>
-                    <div
-                      className={`h-14 w-full flex items-center justify-start mb-4 ${
-                        isBacaBareng ? "-ml-4" : ""
-                      }`}
-                    >
-                      {item.logo}
-                    </div>
-                    <p className="text-[11px] font-bold uppercase tracking-wider text-[#6EE7B7] mb-1">
-                      {item.tagline}
-                    </p>
-                    <h3 className="text-lg font-extrabold text-white">
-                      {item.title}
-                    </h3>
-                    <p className="text-xs sm:text-sm text-white/75 leading-relaxed mt-2">
-                      {item.desc}
-                    </p>
+            {PROGRAMS.map((item) => (
+              <div
+                key={item.id}
+                className="card-glow border border-white/[0.08] hover:border-[#34D399]/50 group bg-white/[0.07] hover:bg-white/[0.12] backdrop-blur-xl rounded-3xl p-6 flex flex-col justify-between"
+              >
+                <div>
+                  <div className="h-14 w-full flex items-center justify-start mb-4">
+                    {item.logo}
                   </div>
-
-                  <Link
-                    href={item.href}
-                    className="btn-shine mt-6 block w-full py-2.5 rounded-full bg-[#00B37E] hover:bg-[#00CA8E] text-white text-xs sm:text-sm font-bold text-center transition-transform duration-200 active:scale-95"
-                  >
-                    {item.cta}
-                  </Link>
+                  <p className="text-[11px] font-bold uppercase tracking-wider text-[#6EE7B7] mb-1">
+                    {item.tagline}
+                  </p>
+                  <h3 className="text-lg font-extrabold text-white">
+                    {item.title}
+                  </h3>
+                  <p className="text-xs sm:text-sm text-white/75 leading-relaxed mt-2">
+                    {item.desc}
+                  </p>
                 </div>
-              );
-            })}
+
+                <Link
+                  href={item.href}
+                  className="btn-shine mt-6 block w-full py-2.5 rounded-full bg-[#00B37E] hover:bg-[#00CA8E] text-white text-xs sm:text-sm font-bold text-center transition-transform duration-200 active:scale-95"
+                >
+                  {item.cta}
+                </Link>
+              </div>
+            ))}
           </div>
         </section>
 
-        {/* 4. KOLABORASI (LOGO) */}
+        {/* 4. KOLABORASI — RAPI TANPA PERLU UPLOAD SATU-SATU */}
         <section className="pt-6 pb-12">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-5">
             <div>
@@ -349,17 +305,15 @@ export default function HomePage() {
             </a>
           </div>
 
-          <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-3">
+          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3">
             {COLLABORATORS.map((brand) => (
               <div
-                key={brand.name}
-                className="bg-white/[0.06] hover:bg-white/[0.12] rounded-2xl h-20 px-4 flex items-center justify-center transition-all duration-200 hover:scale-105"
+                key={brand}
+                className="bg-white/[0.06] hover:bg-white/[0.12] border border-white/[0.06] rounded-2xl py-4 px-4 flex items-center justify-center text-center transition-all duration-200 hover:-translate-y-0.5"
               >
-                <img
-                  src={brand.logo}
-                  alt={brand.name}
-                  className="max-h-10 max-w-full object-contain opacity-90 hover:opacity-100 transition"
-                />
+                <span className="text-xs sm:text-sm font-bold text-white/85 tracking-tight">
+                  {brand}
+                </span>
               </div>
             ))}
           </div>
@@ -385,12 +339,12 @@ export default function HomePage() {
               </span>
             </div>
 
-            <h3 className="text-xl font-extrabold text-white">
-              {selectedEvent.title}
-            </h3>
-            <p className="text-sm text-[#A7F3D0] mt-1">
+            <p className="text-xs font-semibold text-[#A7F3D0]">
               {selectedEvent.subtitle}
             </p>
+            <h3 className="text-xl font-extrabold text-white mt-0.5">
+              {selectedEvent.title}
+            </h3>
 
             {selectedEvent.speakers && (
               <div className="mt-4 bg-white/[0.06] rounded-2xl p-4">
