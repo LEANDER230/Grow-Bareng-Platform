@@ -26,13 +26,21 @@ type EventItem = {
   external?: boolean;
 };
 
+type MetricItem = {
+  target: number;
+  suffix: string;
+  decimals?: number;
+  label: string;
+  isRating?: boolean;
+};
+
 const MAX_POSTER_SLOTS = 5;
 
-const METRICS = [
-  { value: "15K+", label: "Followers IG" },
-  { value: "6K+", label: "Anggota Telegram" },
-  { value: "4.8/5", label: "Rating Kepuasan" },
-  { value: "100+", label: "Alumni Tim" },
+const METRICS: MetricItem[] = [
+  { target: 15, suffix: "K+", label: "Followers IG" },
+  { target: 6, suffix: "K+", label: "Anggota Telegram" },
+  { target: 4.8, suffix: "/5", decimals: 1, label: "Rating Kepuasan", isRating: true },
+  { target: 100, suffix: "+", label: "Alumni Tim" },
 ];
 
 const AGENDA_EVENTS: EventItem[] = [
@@ -150,6 +158,7 @@ const PROGRAMS = [
   {
     id: "baca-bareng",
     logo: <BacaBarengLogo size="lg" />,
+    logoClass: "[&>*]:h-14 [&>*]:w-auto [&>*]:max-w-[200px]",
     title: "Baca Bareng Club",
     tagline: "Literasi & Kenal Diri",
     desc: "Ruang buat kamu yang pengin konsisten membaca lewat 30 Day Challenge atau rehat dari layar di Digital Detox.",
@@ -159,6 +168,7 @@ const PROGRAMS = [
   {
     id: "hours-and-miles",
     logo: <HoursAndMilesLogo size="lg" />,
+    logoClass: "[&>*]:h-16 sm:[&>*]:h-20 [&>*]:w-auto [&>*]:max-w-[240px]",
     title: "Hours & Miles",
     tagline: "Fun, Sport & Networking",
     desc: "Lari santai tanpa mikirin kecepatan sekaligus kenalan sama circle baru lewat Running & Back to Nature.",
@@ -168,6 +178,7 @@ const PROGRAMS = [
   {
     id: "berani-mulai-festival",
     logo: <BeraniMulaiLogo size="lg" />,
+    logoClass: "[&>*]:h-16 sm:[&>*]:h-20 [&>*]:w-auto [&>*]:max-w-[240px]",
     title: "Berani Mulai Festival",
     tagline: "Festival Tahunan",
     desc: "Perayaan tahunan buat kamu yang pengin berhenti overthinking dan akhirnya berani ngambil langkah pertama.",
@@ -190,6 +201,77 @@ const COLLABORATORS = [
   "Kawan",
   "Students CEOs",
 ];
+
+function AnimatedMetricCard({ stat }: { stat: MetricItem }) {
+  const [displayValue, setDisplayValue] = useState(0);
+
+  useEffect(() => {
+    const duration = 1400; // ms
+    let startTime: number | null = null;
+    let rafId = 0;
+
+    const animate = (timestamp: number) => {
+      if (!startTime) startTime = timestamp;
+      const progress = Math.min((timestamp - startTime) / duration, 1);
+      // easeOutQuart agar melambat halus saat mendekati angka akhir
+      const eased = 1 - Math.pow(1 - progress, 4);
+      setDisplayValue(stat.target * eased);
+
+      if (progress < 1) {
+        rafId = requestAnimationFrame(animate);
+      } else {
+        setDisplayValue(stat.target);
+      }
+    };
+
+    rafId = requestAnimationFrame(animate);
+    return () => cancelAnimationFrame(rafId);
+  }, [stat.target]);
+
+  const formatted =
+    stat.decimals && stat.decimals > 0
+      ? displayValue.toFixed(stat.decimals)
+      : Math.round(displayValue).toString();
+
+  return (
+    <div className="card-glow border border-white/[0.08] hover:border-[#34D399]/40 bg-white/[0.06] backdrop-blur-md rounded-2xl p-4 sm:p-5 text-left flex flex-col justify-between transition-all duration-300">
+      <div>
+        <div className="flex items-baseline gap-0.5">
+          <p className="text-2xl sm:text-3xl font-bold tracking-tight text-white tabular-nums">
+            {formatted}
+          </p>
+          <span className="text-lg sm:text-xl font-bold text-[#34D399]">
+            {stat.suffix}
+          </span>
+        </div>
+
+        {stat.isRating && (
+          <div
+            className="flex items-center gap-0.5 mt-1.5"
+            aria-label="Rating 4.8 dari 5 bintang"
+          >
+            {[0, 1, 2, 3, 4].map((starIdx) => (
+              <svg
+                key={starIdx}
+                viewBox="0 0 20 20"
+                className={`w-3.5 h-3.5 ${
+                  starIdx < 4 ? "text-amber-300" : "text-amber-300/75"
+                }`}
+                fill="currentColor"
+              >
+                <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+              </svg>
+            ))}
+          </div>
+        )}
+      </div>
+
+      <p className="text-xs font-medium text-white/65 mt-1.5">
+        {stat.label}
+      </p>
+    </div>
+  );
+}
 
 function ThematicPosterVisual({
   theme,
@@ -218,7 +300,7 @@ function ThematicPosterVisual({
             className="animate-pulse"
           />
         </svg>
-        <span className="text-[11px] font-semibold tracking-wide text-white/60 relative z-10">
+        <span className="text-[11px] font-medium tracking-wide text-white/60 relative z-10">
           Segera hadir
         </span>
       </div>
@@ -240,7 +322,7 @@ function ThematicPosterVisual({
           <path d="M40 12a20 20 0 1 0 12 36A16 16 0 0 1 40 12z" />
           <path d="M46 16v6M43 19h6" className="animate-pulse" />
         </svg>
-        <span className="text-[11px] font-semibold tracking-wide text-white/60 relative z-10">
+        <span className="text-[11px] font-medium tracking-wide text-white/60 relative z-10">
           Segera hadir
         </span>
       </div>
@@ -262,7 +344,7 @@ function ThematicPosterVisual({
           <path d="M32 18c-6-4-14-4-22-2v32c8-2 16-2 22 2 6-4 14-4 22-2V16c-8-2-16-2-22 2z" />
           <path d="M32 18v32" />
         </svg>
-        <span className="text-[11px] font-semibold tracking-wide text-white/60 relative z-10">
+        <span className="text-[11px] font-medium tracking-wide text-white/60 relative z-10">
           Segera hadir
         </span>
       </div>
@@ -285,7 +367,7 @@ function ThematicPosterVisual({
           <path d="M42 35h4a5 5 0 0 1 0 10h-4" />
           <path d="M24 24c0-4 3-4 3-8M32 24c0-4 3-4 3-8" className="animate-pulse" />
         </svg>
-        <span className="text-[11px] font-semibold tracking-wide text-white/60 relative z-10">
+        <span className="text-[11px] font-medium tracking-wide text-white/60 relative z-10">
           Segera hadir
         </span>
       </div>
@@ -310,7 +392,7 @@ function ThematicPosterVisual({
           <path d="M54 48c0-6.6-5.4-12-12-12-2.8 0-5.4 1-7.4 2.6" />
           <path d="M24 52c0-5.5 3.6-10 8-10s8 4.5 8 10" />
         </svg>
-        <span className="text-[11px] font-semibold tracking-wide text-white/60 relative z-10">
+        <span className="text-[11px] font-medium tracking-wide text-white/60 relative z-10">
           Segera hadir
         </span>
       </div>
@@ -331,7 +413,7 @@ function ThematicPosterVisual({
         <path d="M6 48 L22 20 L34 38 L44 26 L58 48 Z" />
         <path d="M10 54 H54" className="animate-pulse" />
       </svg>
-      <span className="text-[11px] font-semibold tracking-wide text-white/60 relative z-10">
+      <span className="text-[11px] font-medium tracking-wide text-white/60 relative z-10">
         Segera hadir
       </span>
     </div>
@@ -428,7 +510,7 @@ export default function HomePage() {
   const [selectedEvent, setSelectedEvent] = useState<EventItem | null>(null);
 
   return (
-    <div className="relative min-h-screen bg-animated-gradient text-white overflow-x-hidden">
+    <div className="relative min-h-screen bg-animated-gradient text-white antialiased overflow-x-hidden">
       <div className="pointer-events-none fixed inset-0 overflow-hidden">
         <div className="absolute -top-24 -left-24 w-[28rem] h-[28rem] rounded-full bg-[#00B37E]/20 blur-[120px] animate-orb" />
         <div
@@ -437,25 +519,25 @@ export default function HomePage() {
         />
       </div>
 
-      <div className="relative z-10 max-w-5xl mx-auto px-5 sm:px-8 pb-16">
-        {/* 1. HERO */}
-        <section className="pt-20 pb-8 sm:pt-24 sm:pb-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center animate-pop-in">
+      <div className="relative z-10 max-w-5xl mx-auto px-5 sm:px-8 pb-10">
+        {/* 1. HERO + ANIMATED METRICS */}
+        <section className="pt-20 pb-6 sm:pt-24 sm:pb-8 grid grid-cols-1 lg:grid-cols-12 gap-7 items-center animate-pop-in">
           <div className="lg:col-span-7 text-left">
-            <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight leading-[1.12]">
+            <h1 className="text-3xl sm:text-5xl font-bold tracking-[-0.025em] leading-[1.12] text-white">
               Berani mulai,{" "}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#34D399] via-[#A7F3D0] to-[#34D399] animate-shimmer-text">
+              <span className="text-[#34D399]">
                 tumbuh bareng
               </span>
               , bangun masa depan.
             </h1>
-            <p className="mt-4 text-sm sm:text-base text-white/75 leading-relaxed max-w-lg">
+            <p className="mt-4 text-sm sm:text-base text-white/75 leading-relaxed max-w-lg font-normal">
               Pilih agenda yang mau kamu ikuti, daftar langsung tanpa ribet,
               atau gabung jadi bagian dari tim volunteer Grow Bareng.
             </p>
             <div className="mt-6 flex flex-wrap gap-3">
               <a
                 href="#agenda"
-                className="btn-shine px-6 py-2.5 rounded-full bg-[#00B37E] hover:bg-[#00CA8E] text-white text-sm font-bold transition-transform duration-200 active:scale-95"
+                className="btn-shine px-6 py-2.5 rounded-full bg-[#00B37E] hover:bg-[#00CA8E] text-white text-sm font-semibold transition-transform duration-200 active:scale-95"
               >
                 Lihat Agenda &amp; Daftar
               </a>
@@ -470,31 +552,23 @@ export default function HomePage() {
 
           <div className="lg:col-span-5 grid grid-cols-2 gap-3">
             {METRICS.map((stat) => (
-              <div
-                key={stat.label}
-                className="card-glow border border-white/[0.08] hover:border-[#34D399]/40 bg-white/[0.06] backdrop-blur-md rounded-2xl p-4 sm:p-5 text-left"
-              >
-                <p className="text-2xl sm:text-3xl font-extrabold text-white">
-                  {stat.value}
-                </p>
-                <p className="text-xs text-white/65 mt-1">{stat.label}</p>
-              </div>
+              <AnimatedMetricCard key={stat.label} stat={stat} />
             ))}
           </div>
         </section>
 
         {/* 2. AGENDA & PENDAFTARAN — COMPACT HORIZONTAL SWIPE */}
-        <section id="agenda" className="py-8 scroll-mt-20">
+        <section id="agenda" className="py-7 scroll-mt-20">
           <div className="mb-4 flex flex-col sm:flex-row sm:items-end justify-between gap-2">
             <div>
-              <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight">
+              <h2 className="text-2xl sm:text-3xl font-bold tracking-[-0.02em] text-white">
                 Agenda &amp; Pendaftaran
               </h2>
-              <p className="text-xs sm:text-sm text-white/65 mt-1">
+              <p className="text-xs sm:text-sm text-white/70 mt-1">
                 Geser ke samping untuk lihat semua acara, lalu tap untuk buka detail &amp; daftar.
               </p>
             </div>
-            <span className="text-[11px] font-semibold text-[#6EE7B7] bg-white/[0.06] border border-white/10 px-3 py-1 rounded-full w-fit">
+            <span className="text-xs font-medium text-[#6EE7B7] bg-white/[0.06] border border-white/10 px-3.5 py-1 rounded-full w-fit">
               Geser ke samping
             </span>
           </div>
@@ -516,59 +590,65 @@ export default function HomePage() {
                   />
 
                   <div className="flex items-center justify-between gap-2 mb-2">
-                    <span className="shrink-0 whitespace-nowrap px-2.5 py-0.5 rounded-full bg-[#00B37E]/25 text-[#6EE7B7] text-[10px] font-bold uppercase tracking-wider">
+                    <span className="shrink-0 whitespace-nowrap px-2.5 py-0.5 rounded-full bg-[#00B37E]/25 text-[#6EE7B7] text-[10px] font-semibold uppercase tracking-wide">
                       {ev.category}
                     </span>
-                    <span className="text-[11px] font-medium text-white/60 truncate">
+                    <span className="text-[11px] font-medium text-white/65 truncate">
                       {ev.date}
                     </span>
                   </div>
-                  <p className="text-[11px] font-semibold text-[#A7F3D0]">
+                  <p className="text-xs font-medium text-[#A7F3D0]">
                     {ev.subtitle}
                   </p>
-                  <h3 className="text-sm sm:text-base font-extrabold text-white mt-0.5 leading-snug">
+                  <h3 className="text-base font-bold tracking-tight text-white mt-0.5 leading-snug">
                     {ev.title}
                   </h3>
                 </div>
 
-                <div className="mt-4 pt-3 border-t border-white/[0.08] flex items-center justify-between gap-2 text-[11px] font-bold">
-                  <span className="text-white/65 truncate">{ev.time}</span>
-                  <span className="shrink-0 text-[#34D399]">Detail</span>
+                <div className="mt-4 pt-3 border-t border-white/[0.08] flex items-center justify-between gap-2">
+                  <span className="text-[11px] font-medium text-white/65 truncate">
+                    {ev.time}
+                  </span>
+                  <span className="shrink-0 text-[11px] font-semibold text-[#6EE7B7] bg-white/[0.08] group-hover:bg-[#00B37E] group-hover:text-white px-2.5 py-1 rounded-full transition-colors">
+                    Lihat Detail
+                  </span>
                 </div>
               </button>
             ))}
           </div>
         </section>
 
-        {/* 3. TIGA RUANG TUMBUH — LOGO SAMA TINGGI, SINKRON & RAPI */}
-        <section id="program" className="py-8 scroll-mt-20">
-          <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight mb-5">
+        {/* 3. TIGA RUANG TUMBUH — LOGO LEBIH BESAR, PROPORSIONAL & BERSIH */}
+        <section id="program" className="py-7 scroll-mt-20">
+          <h2 className="text-2xl sm:text-3xl font-bold tracking-[-0.02em] text-white mb-5">
             Tiga Ruang Tumbuh
           </h2>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 items-stretch">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5 items-stretch">
             {PROGRAMS.map((item) => (
               <div
                 key={item.id}
                 className="card-glow border border-white/[0.08] hover:border-[#34D399]/50 group bg-white/[0.07] hover:bg-white/[0.12] backdrop-blur-xl rounded-3xl p-6 flex flex-col justify-between"
               >
                 <div>
-                  <div className="h-16 w-full flex items-center justify-start mb-4 [&>*]:h-12 [&>*]:w-auto [&>*]:max-w-[160px] [&>*]:object-contain [&>*]:shrink-0">
+                  <div
+                    className={`h-24 w-full flex items-center justify-start mb-4 [&>*]:object-contain [&>*]:shrink-0 ${item.logoClass}`}
+                  >
                     {item.logo}
                   </div>
-                  <p className="text-[11px] font-bold uppercase tracking-wider text-[#6EE7B7] mb-1">
+                  <p className="text-xs font-medium text-[#6EE7B7] mb-1">
                     {item.tagline}
                   </p>
-                  <h3 className="text-lg font-extrabold text-white">
+                  <h3 className="text-lg font-bold tracking-tight text-white">
                     {item.title}
                   </h3>
-                  <p className="text-xs sm:text-sm text-white/75 leading-relaxed mt-2">
+                  <p className="text-sm text-white/75 leading-relaxed mt-2 font-normal">
                     {item.desc}
                   </p>
                 </div>
 
                 <Link
                   href={item.href}
-                  className="btn-shine mt-6 block w-full py-2.5 rounded-full bg-[#00B37E] hover:bg-[#00CA8E] text-white text-xs sm:text-sm font-bold text-center transition-transform duration-200 active:scale-95"
+                  className="btn-shine mt-6 block w-full py-2.5 rounded-full bg-[#00B37E] hover:bg-[#00CA8E] text-white text-xs sm:text-sm font-semibold text-center transition-transform duration-200 active:scale-95"
                 >
                   {item.cta}
                 </Link>
@@ -577,38 +657,66 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* 4. KOLABORASI */}
-        <section className="pt-6 pb-10">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-5">
+        {/* 4. KOLABORASI — COMPACT & RAPI */}
+        <section className="py-7">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-4">
             <div>
-              <h2 className="text-xl sm:text-2xl font-extrabold tracking-tight">
+              <h2 className="text-xl sm:text-2xl font-bold tracking-[-0.02em] text-white">
                 Kolaborasi Kami
               </h2>
-              <p className="text-xs sm:text-sm text-white/65 mt-1">
+              <p className="text-xs sm:text-sm text-white/70 mt-1">
                 Brand dan komunitas yang pernah jalan bareng Grow Bareng.
               </p>
             </div>
-            <a
-              href="https://wa.me/6285694057352?text=Halo%20Kak%2C%20saya%20GrowMates.%20Saya%20tertarik%20untuk%20berkolaborasi."
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-xs font-bold text-[#6EE7B7] hover:text-white transition-colors"
+            <Link
+              href="/kolaborasi"
+              className="text-xs font-semibold text-[#6EE7B7] hover:text-white transition-colors w-fit"
             >
               Ajak Kolaborasi
-            </a>
+            </Link>
           </div>
 
-          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3">
+          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2.5">
             {COLLABORATORS.map((brand) => (
               <div
                 key={brand}
-                className="bg-white/[0.06] hover:bg-white/[0.12] border border-white/[0.06] rounded-2xl py-4 px-4 flex items-center justify-center text-center transition-all duration-200 hover:-translate-y-0.5"
+                className="bg-white/[0.06] hover:bg-white/[0.12] border border-white/[0.07] hover:border-[#34D399]/35 rounded-2xl py-3.5 px-4 flex items-center justify-center text-center transition-all duration-200 hover:-translate-y-0.5"
               >
-                <span className="text-xs sm:text-sm font-bold text-white/85 tracking-tight">
+                <span className="text-xs sm:text-sm font-semibold text-white/85 tracking-tight">
                   {brand}
                 </span>
               </div>
             ))}
+          </div>
+        </section>
+
+        {/* 5. CTA PENUTUP COMPACT (Menghilangkan space kosong sebelum footer) */}
+        <section className="pt-2 pb-4">
+          <div className="card-glow bg-gradient-to-r from-[#00B37E]/20 via-white/[0.06] to-[#00657F]/20 border border-white/[0.1] backdrop-blur-xl rounded-3xl px-6 py-6 sm:px-8 sm:py-7 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+            <div>
+              <h3 className="text-lg sm:text-xl font-bold tracking-tight text-white">
+                Siap mulai tumbuh bareng kami?
+              </h3>
+              <p className="text-xs sm:text-sm text-white/70 mt-1">
+                Ikuti agenda terdekat atau hubungi tim Grow Bareng untuk kolaborasi brand &amp; komunitas.
+              </p>
+            </div>
+            <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+              <a
+                href="#agenda"
+                className="btn-shine px-5 py-2.5 rounded-full bg-[#00B37E] hover:bg-[#00CA8E] text-white text-xs sm:text-sm font-semibold transition active:scale-95"
+              >
+                Pilih Agenda
+              </a>
+              <a
+                href="https://wa.me/6285694057352?text=Halo%20Kak%2C%20saya%20GrowMates.%20Saya%20tertarik%20untuk%20berkolaborasi."
+                target="_blank"
+                rel="noopener noreferrer"
+                className="px-5 py-2.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/10 text-white text-xs sm:text-sm font-semibold transition active:scale-95"
+              >
+                Hubungi Tim
+              </a>
+            </div>
           </div>
         </section>
       </div>
@@ -630,24 +738,24 @@ export default function HomePage() {
             />
 
             <div className="flex items-center justify-between gap-2 mb-3">
-              <span className="shrink-0 whitespace-nowrap px-3 py-1 rounded-full bg-[#00B37E]/25 text-[#6EE7B7] text-[10px] font-bold uppercase tracking-wider">
+              <span className="shrink-0 whitespace-nowrap px-3 py-1 rounded-full bg-[#00B37E]/25 text-[#6EE7B7] text-[10px] font-semibold uppercase tracking-wide">
                 {selectedEvent.category}
               </span>
-              <span className="text-xs text-white/60 text-right">
+              <span className="text-xs text-white/65 text-right">
                 {selectedEvent.date} · {selectedEvent.time}
               </span>
             </div>
 
-            <p className="text-xs font-semibold text-[#A7F3D0]">
+            <p className="text-xs font-medium text-[#A7F3D0]">
               {selectedEvent.subtitle}
             </p>
-            <h3 className="text-xl font-extrabold text-white mt-0.5">
+            <h3 className="text-xl font-bold tracking-tight text-white mt-0.5">
               {selectedEvent.title}
             </h3>
 
             {selectedEvent.speakers && (
               <div className="mt-4 bg-white/[0.06] rounded-2xl p-4">
-                <p className="text-[11px] font-bold uppercase tracking-wider text-white/55 mb-2">
+                <p className="text-[11px] font-semibold uppercase tracking-wider text-white/55 mb-2">
                   Pembicara
                 </p>
                 <ul className="space-y-1.5 text-xs text-white/85">
@@ -673,14 +781,14 @@ export default function HomePage() {
                   href={selectedEvent.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="btn-shine flex-1 py-2.5 rounded-full bg-[#00B37E] hover:bg-[#00CA8E] text-white text-xs sm:text-sm font-bold text-center transition"
+                  className="btn-shine flex-1 py-2.5 rounded-full bg-[#00B37E] hover:bg-[#00CA8E] text-white text-xs sm:text-sm font-semibold text-center transition"
                 >
                   {selectedEvent.cta}
                 </a>
               ) : (
                 <Link
                   href={selectedEvent.href}
-                  className="btn-shine flex-1 py-2.5 rounded-full bg-[#00B37E] hover:bg-[#00CA8E] text-white text-xs sm:text-sm font-bold text-center transition"
+                  className="btn-shine flex-1 py-2.5 rounded-full bg-[#00B37E] hover:bg-[#00CA8E] text-white text-xs sm:text-sm font-semibold text-center transition"
                 >
                   {selectedEvent.cta}
                 </Link>
