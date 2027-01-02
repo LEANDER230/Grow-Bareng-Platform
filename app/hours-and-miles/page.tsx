@@ -10,65 +10,129 @@ const WA_GROUP_URL = "https://bit.ly/hoursnmiles";
 const EVENT_TARGET_DATE = new Date("2027-01-09T06:30:00+07:00").getTime();
 
 type HmEvent = {
-  id: string;
+  id: "kawah-ratu" | "running-weekly";
+  apiKey: string;
   title: string;
+  shortTitle: string;
   date: string;
-  isOpen: boolean;
+  location: string;
   price: string;
+  rawPrice: string;
+  tag: string;
+  meetingPoint: { title: string; sub: string; url: string };
+  destination: { title: string; sub: string; url: string };
+  trailLabel: string;
+  defaultOpen: boolean;
+  defaultQuota: number;
 };
 
 const EVENT_LIST: HmEvent[] = [
   {
     id: "kawah-ratu",
+    apiKey: "hours-and-miles-kawah-ratu",
     title: "Back to Nature: Explore Kawah Ratu",
+    shortTitle: "Explore Kawah Ratu",
     date: "Sabtu, 9 Januari 2027",
-    isOpen: true,
+    location: "Pamijahan, Bogor",
     price: "Rp190.000",
+    rawPrice: "190000",
+    tag: "Cocok untuk Pemula",
+    meetingPoint: {
+      title: "Gate 8 Grab",
+      sub: "Alun-alun Bogor",
+      url: "https://maps.google.com/?q=Alun-alun+Bogor+Gate+8+Shelter+Grab",
+    },
+    destination: {
+      title: "Kawah Ratu",
+      sub: "Pamijahan",
+      url: "https://maps.google.com/?q=Kawah+Ratu+Pamijahan+Bogor",
+    },
+    trailLabel: "Jalur Tracking",
+    defaultOpen: true,
+    defaultQuota: 20,
   },
   {
     id: "running-weekly",
+    apiKey: "hours-and-miles-running",
     title: "Running & Networking (Mingguan)",
-    date: "Segera diumumkan",
-    isOpen: false,
-    price: "-",
+    shortTitle: "Running & Networking",
+    date: "Setiap Akhir Pekan",
+    location: "Area Bogor / Sekitarnya",
+    price: "Gratis",
+    rawPrice: "0",
+    tag: "All Pace Welcome",
+    meetingPoint: {
+      title: "Titik Kumpul",
+      sub: "Info di Grup WA",
+      url: "https://maps.google.com/?q=Alun-alun+Bogor",
+    },
+    destination: {
+      title: "Finish & Ngopi",
+      sub: "Sesi Networking",
+      url: "https://maps.google.com/?q=Alun-alun+Bogor",
+    },
+    trailLabel: "Rute Santai",
+    defaultOpen: false,
+    defaultQuota: 0,
   },
-  {
-    id: "sari-ater",
-    title: "Back to Nature: Sari Ater Hot Spring",
-    date: "Segera diumumkan",
-    isOpen: false,
-    price: "-",
-  },
 ];
 
-const BENEFITS = [
-  { label: "Transport Pulang Pergi", icon: "bus" },
-  { label: "Tiket Masuk Kawah Ratu", icon: "ticket" },
-  { label: "Sunscreen Somethinc", icon: "sun" },
-  { label: "Snack & Air Mineral", icon: "drink" },
-  { label: "Dokumentasi", icon: "camera" },
-];
+const BENEFITS_BY_EVENT = {
+  "kawah-ratu": [
+    { label: "Transport Pulang Pergi", icon: "bus" },
+    { label: "Tiket Masuk Kawah Ratu", icon: "ticket" },
+    { label: "Sunscreen Somethinc", icon: "sun" },
+    { label: "Snack & Air Mineral", icon: "drink" },
+    { label: "Dokumentasi", icon: "camera" },
+  ],
+  "running-weekly": [
+    { label: "Pacer Santai All-Pace", icon: "sun" },
+    { label: "Sesi Networking Seru", icon: "drink" },
+    { label: "Dokumentasi Bareng", icon: "camera" },
+    { label: "Circle & Teman Baru", icon: "ticket" },
+    { label: "Rute Aman & Nyaman", icon: "bus" },
+  ],
+};
 
-const STARTER_PACK = [
-  "Botol Minum",
-  "Sepatu Hiking",
-  "Baju Ganti",
-  "Obat Pribadi",
-  "Jas Hujan",
-  "Tas / Daypack",
-];
+const STARTER_PACK_BY_EVENT = {
+  "kawah-ratu": [
+    "Botol Minum",
+    "Sepatu Hiking",
+    "Baju Ganti",
+    "Obat Pribadi",
+    "Jas Hujan",
+    "Tas / Daypack",
+  ],
+  "running-weekly": [
+    "Sepatu Lari",
+    "Botol Minum",
+    "Baju Olahraga",
+    "Handuk Kecil",
+    "Obat Pribadi",
+    "Semangat Positif",
+  ],
+};
 
-const RUNDOWN = [
-  { time: "06.30 - 07.00", activity: "Meeting Point Alun-alun Bogor Gate 8 Shelter Grab" },
-  { time: "07.00 - 09.00", activity: "Perjalanan Menuju Destinasi" },
-  { time: "09.00 - 09.15", activity: "Sampai di Basecamp" },
-  { time: "09.15 - 10.00", activity: "Mulai Tracking menuju Kawah Ratu" },
-  { time: "11.30 - 12.00", activity: "Foto-foto di Kawah Ratu" },
-  { time: "12.00 - 12.30", activity: "Isoma dan Prepare Pulang" },
-  { time: "12.30 - 15.00", activity: "Tracking menuju Basecamp" },
-  { time: "15.00 - 15.30", activity: "Prepare Pulang" },
-  { time: "15.30 - 17.30", activity: "Perjalanan Kembali ke Stasiun Bogor" },
-];
+const RUNDOWN_BY_EVENT = {
+  "kawah-ratu": [
+    { time: "06.30 - 07.00", activity: "Meeting Point Alun-alun Bogor Gate 8 Shelter Grab" },
+    { time: "07.00 - 09.00", activity: "Perjalanan Menuju Destinasi" },
+    { time: "09.00 - 09.15", activity: "Sampai di Basecamp" },
+    { time: "09.15 - 10.00", activity: "Mulai Tracking menuju Kawah Ratu" },
+    { time: "11.30 - 12.00", activity: "Foto-foto di Kawah Ratu" },
+    { time: "12.00 - 12.30", activity: "Isoma dan Prepare Pulang" },
+    { time: "12.30 - 15.00", activity: "Tracking menuju Basecamp" },
+    { time: "15.00 - 15.30", activity: "Prepare Pulang" },
+    { time: "15.30 - 17.30", activity: "Perjalanan Kembali ke Stasiun Bogor" },
+  ],
+  "running-weekly": [
+    { time: "06.00 - 06.15", activity: "Kumpul & Registrasi Peserta" },
+    { time: "06.15 - 06.30", activity: "Pemanasan & Briefing Rute" },
+    { time: "06.30 - 07.30", activity: "Lari Santai Bareng (All Pace)" },
+    { time: "07.30 - 07.45", activity: "Pendinginan & Foto Bareng" },
+    { time: "07.45 - 09.00", activity: "Sesi Ngopi & Networking" },
+  ],
+};
 
 type QuotaInfo = {
   total: number;
@@ -132,8 +196,9 @@ export default function HoursAndMilesPage() {
   const [selectedEvent, setSelectedEvent] = useState<HmEvent>(EVENT_LIST[0]);
   const [closedNotice, setClosedNotice] = useState("");
   const [copiedPrice, setCopiedPrice] = useState(false);
+  const [scrollProgress, setScrollProgress] = useState(0);
 
-  const [quota, setQuota] = useState<QuotaInfo | null>(null);
+  const [quotasMap, setQuotasMap] = useState<Record<string, QuotaInfo>>({});
   const [countdown, setCountdown] = useState<Countdown>({ days: 0, hours: 0, minutes: 0 });
 
   const [fullName, setFullName] = useState("");
@@ -148,6 +213,19 @@ export default function HoursAndMilesPage() {
   const [submitted, setSubmitted] = useState(false);
   const [errorMsg, setErrorMsg] = useState("");
 
+  // Indikator progress scroll super ringan
+  useEffect(() => {
+    const onScroll = () => {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+      setScrollProgress(progress);
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  // Countdown menuju Hari H
   useEffect(() => {
     const updateCountdown = () => {
       const diff = Math.max(0, EVENT_TARGET_DATE - Date.now());
@@ -161,6 +239,7 @@ export default function HoursAndMilesPage() {
     return () => clearInterval(timer);
   }, []);
 
+  // Fetch kuota live kedua event dari Google Apps Script
   useEffect(() => {
     const endpoint = process.env.NEXT_PUBLIC_APPS_SCRIPT_URL;
     if (!endpoint) return;
@@ -169,9 +248,17 @@ export default function HoursAndMilesPage() {
       fetch(endpoint, { cache: "no-store" })
         .then((res) => res.json())
         .then((data) => {
-          if (data && data.hoursAndMiles) {
-            setQuota(data.hoursAndMiles);
+          if (!data) return;
+          const nextMap: Record<string, QuotaInfo> = {};
+          if (data["hours-and-miles-kawah-ratu"]) {
+            nextMap["kawah-ratu"] = data["hours-and-miles-kawah-ratu"];
+          } else if (data.hoursAndMiles) {
+            nextMap["kawah-ratu"] = data.hoursAndMiles;
           }
+          if (data["hours-and-miles-running"]) {
+            nextMap["running-weekly"] = data["hours-and-miles-running"];
+          }
+          setQuotasMap(nextMap);
         })
         .catch(() => {});
     };
@@ -181,18 +268,38 @@ export default function HoursAndMilesPage() {
     return () => clearInterval(interval);
   }, []);
 
+  function getEventQuota(ev: HmEvent): QuotaInfo {
+    if (quotasMap[ev.id]) return quotasMap[ev.id];
+    return {
+      total: ev.defaultQuota,
+      remaining: ev.defaultQuota,
+      isFull: !ev.defaultOpen || ev.defaultQuota <= 0,
+    };
+  }
+
+  const activeQuota = getEventQuota(selectedEvent);
+  const isClosed = activeQuota.isFull;
+  const totalQuota = activeQuota.total;
+  const remainingQuota = activeQuota.remaining;
+  const filledCount = Math.max(0, totalQuota - remainingQuota);
+  const filledPercent =
+    totalQuota > 0 ? Math.min(100, Math.round((filledCount / totalQuota) * 100)) : 100;
+
   function handleSelectEvent(ev: HmEvent) {
-    if (!ev.isOpen) {
+    const q = getEventQuota(ev);
+    if (q.isFull) {
       setClosedNotice(`"${ev.title}" sedang tidak dibuka saat ini.`);
-      setTimeout(() => setClosedNotice(""), 3000);
+      setTimeout(() => setClosedNotice(""), 3500);
       return;
     }
     setClosedNotice("");
     setSelectedEvent(ev);
+    setStep(1);
+    setErrorMsg("");
   }
 
   function handleCopyNominal() {
-    navigator.clipboard?.writeText("190000").catch(() => {});
+    navigator.clipboard?.writeText(selectedEvent.rawPrice).catch(() => {});
     setCopiedPrice(true);
     setTimeout(() => setCopiedPrice(false), 2000);
   }
@@ -206,7 +313,7 @@ export default function HoursAndMilesPage() {
   function goToStep2(e: React.FormEvent) {
     e.preventDefault();
     setErrorMsg("");
-    if (quota && quota.isFull) {
+    if (isClosed) {
       setErrorMsg("Kuota pendaftaran event ini sudah penuh atau sedang ditutup.");
       return;
     }
@@ -255,14 +362,20 @@ export default function HoursAndMilesPage() {
     }
   }
 
-  const isClosed = quota ? quota.isFull : false;
-  const totalQuota = quota ? quota.total : 20;
-  const remainingQuota = quota ? quota.remaining : 20;
-  const filledCount = Math.max(0, totalQuota - remainingQuota);
-  const filledPercent = Math.min(100, Math.round((filledCount / Math.max(1, totalQuota)) * 100));
+  const currentBenefits = BENEFITS_BY_EVENT[selectedEvent.id];
+  const currentPack = STARTER_PACK_BY_EVENT[selectedEvent.id];
+  const currentRundown = RUNDOWN_BY_EVENT[selectedEvent.id];
 
   return (
     <div className="relative min-h-screen bg-[#02140e] text-white antialiased overflow-x-hidden pb-20">
+      {/* Scroll Progress Bar Halus di Paling Atas Layar */}
+      <div className="fixed top-0 inset-x-0 h-[3px] z-50 bg-transparent pointer-events-none">
+        <div
+          className="h-full bg-gradient-to-r from-[#00B37E] via-[#6EE7B7] to-[#34D399] transition-[width] duration-75"
+          style={{ width: `${scrollProgress}%` }}
+        />
+      </div>
+
       <style jsx>{`
         @keyframes hikeStep {
           0%, 100% {
@@ -272,32 +385,34 @@ export default function HoursAndMilesPage() {
             transform: translateY(-2px) rotate(2deg);
           }
         }
-        @keyframes floatSlow {
+        @keyframes softGlowScale {
           0%, 100% {
-            transform: translateY(0px);
+            transform: scale(1);
+            opacity: 0.9;
           }
           50% {
-            transform: translateY(-3px);
+            transform: scale(1.08);
+            opacity: 1;
           }
         }
-        @keyframes mistDrift {
-          0%, 100% {
-            transform: translate3d(-4%, 0, 0);
-            opacity: 0.2;
+        @keyframes pinPulseRing {
+          0% {
+            transform: scale(0.75);
+            opacity: 0.65;
           }
-          50% {
-            transform: translate3d(4%, 0, 0);
-            opacity: 0.36;
+          100% {
+            transform: scale(1.35);
+            opacity: 0;
           }
         }
-        @keyframes sunrisePulse {
+        @keyframes mistSlide {
           0%, 100% {
-            opacity: 0.35;
-            transform: translate(-50%, 0) scale(1);
+            transform: translate3d(-3%, 0, 0);
+            opacity: 0.25;
           }
           50% {
-            opacity: 0.5;
-            transform: translate(-50%, 0) scale(1.06);
+            transform: translate3d(3%, 0, 0);
+            opacity: 0.42;
           }
         }
         @keyframes tabReveal {
@@ -330,14 +445,14 @@ export default function HoursAndMilesPage() {
           animation: hikeStep 0.5s ease-in-out infinite;
           transform-origin: center;
         }
-        .animate-float-slow {
-          animation: floatSlow 2.6s ease-in-out infinite;
+        .animate-soft-scale {
+          animation: softGlowScale 2.4s ease-in-out infinite;
+        }
+        .animate-pin-ring {
+          animation: pinPulseRing 2s ease-out infinite;
         }
         .animate-mist {
-          animation: mistDrift 22s ease-in-out infinite;
-        }
-        .animate-sunrise {
-          animation: sunrisePulse 12s ease-in-out infinite;
+          animation: mistSlide 24s ease-in-out infinite;
         }
         .animate-tab-in {
           animation: tabReveal 0.22s ease-out both;
@@ -351,73 +466,73 @@ export default function HoursAndMilesPage() {
         }
       `}</style>
 
-      {/* LATAR BELAKANG: PEGUNUNGAN 4 LAPIS MEGAH & FIXED (SMOOTH SAAT SCROLL CEPAT) */}
+      {/* LATAR BELAKANG: PEGUNUNGAN 4 LAPIS RINGAN (SUPER SMOOTH 60FPS SAAT SCROLL CEPAT) */}
       <div
-        className="pointer-events-none fixed inset-0 overflow-hidden z-0 transform-gpu"
+        className="pointer-events-none fixed inset-0 overflow-hidden z-0 transform-gpu will-change-transform"
         style={{
           contain: "strict",
           background:
-            "linear-gradient(180deg, #031c14 0%, #063123 38%, #0a4230 68%, #031811 100%)",
+            "radial-gradient(ellipse 80% 45% at 50% 62%, rgba(52,211,153,0.18) 0%, rgba(10,66,48,0.12) 45%, transparent 72%), linear-gradient(180deg, #031c14 0%, #063123 42%, #0a4230 70%, #031811 100%)",
         }}
       >
-        {/* Cahaya matahari terbit lembut di balik puncak gunung */}
-        <div
-          className="animate-sunrise absolute bottom-[26%] left-1/2 w-[620px] sm:w-[900px] h-[340px] rounded-full blur-[90px] will-change-transform"
-          style={{
-            background:
-              "radial-gradient(ellipse at center, rgba(110,231,183,0.34) 0%, rgba(52,211,153,0.12) 48%, transparent 72%)",
-          }}
-        />
-
-        {/* Puncak Gunung 4 Lapis dengan Efek Kedalaman Kabut */}
         <svg
-          className="absolute inset-x-0 bottom-0 w-full h-[58vh] min-h-[340px]"
+          className="absolute inset-x-0 bottom-0 w-full h-[56vh] min-h-[320px] transform-gpu"
           viewBox="0 0 1440 420"
           preserveAspectRatio="xMidYMax slice"
           aria-hidden="true"
         >
           <defs>
             <linearGradient id="mtnBack" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor="#176148" stopOpacity="0.6" />
-              <stop offset="100%" stopColor="#083022" stopOpacity="0.95" />
+              <stop offset="0%" stopColor="#1b6b50" stopOpacity="0.62" />
+              <stop offset="100%" stopColor="#083022" stopOpacity="0.96" />
             </linearGradient>
             <linearGradient id="mtnMid" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor="#0f4734" stopOpacity="0.88" />
+              <stop offset="0%" stopColor="#104a36" stopOpacity="0.9" />
               <stop offset="100%" stopColor="#052118" stopOpacity="1" />
             </linearGradient>
             <linearGradient id="mtnNear" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor="#082e21" stopOpacity="0.96" />
+              <stop offset="0%" stopColor="#082e21" stopOpacity="0.97" />
               <stop offset="100%" stopColor="#02140e" stopOpacity="1" />
+            </linearGradient>
+            <linearGradient id="valleyMist" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stopColor="#6EE7B7" stopOpacity="0" />
+              <stop offset="50%" stopColor="#6EE7B7" stopOpacity="0.09" />
+              <stop offset="100%" stopColor="#6EE7B7" stopOpacity="0" />
             </linearGradient>
           </defs>
 
-          {/* Lapis 1: Puncak Terjauh (Berkabut) */}
           <path
             fill="url(#mtnBack)"
             d="M0,295 L140,210 L260,255 L440,145 L610,225 L790,118 L960,210 L1140,132 L1300,205 L1440,165 L1440,420 L0,420 Z"
           />
-
-          {/* Lapis 2: Punggung Gunung Tengah */}
+          <path
+            fill="none"
+            stroke="#A7F3D0"
+            strokeOpacity="0.18"
+            strokeWidth="1.2"
+            d="M0,295 L140,210 L260,255 L440,145 L610,225 L790,118 L960,210 L1140,132 L1300,205 L1440,165"
+          />
+          <rect
+            className="animate-mist will-change-transform"
+            x="-60"
+            y="185"
+            width="1560"
+            height="110"
+            fill="url(#valleyMist)"
+          />
           <path
             fill="url(#mtnMid)"
             d="M0,315 L190,238 L370,290 L555,192 L740,275 L940,180 L1120,258 L1285,208 L1440,250 L1440,420 L0,420 Z"
           />
-
-          {/* Lapis 3: Lereng Hijau Gelap */}
           <path
             fill="url(#mtnNear)"
             d="M0,348 C220,278 440,342 690,282 C930,224 1180,322 1440,276 L1440,420 L0,420 Z"
           />
-
-          {/* Lapis 4: Lembah Depan Menyatu dengan Dasar */}
           <path
             fill="#02140e"
             d="M0,378 C290,330 560,392 860,348 C1130,308 1310,360 1440,338 L1440,420 L0,420 Z"
           />
         </svg>
-
-        {/* Kabut Tipis Mengalir di Lembah Gunung */}
-        <div className="animate-mist absolute bottom-12 -left-16 -right-16 h-28 rounded-full bg-[#6EE7B7]/10 blur-[60px] will-change-transform" />
       </div>
 
       {/* Loading Overlay */}
@@ -432,7 +547,7 @@ export default function HoursAndMilesPage() {
       )}
 
       <div className="relative z-10 max-w-4xl mx-auto px-5 sm:px-6 pt-24 sm:pt-28 animate-pop-in">
-        {/* Tombol Kembali */}
+        {/* Tombol Kembali & Countdown */}
         <div className="flex items-center justify-between gap-2 mb-6">
           <Link
             href="/"
@@ -450,8 +565,7 @@ export default function HoursAndMilesPage() {
             <span>Kembali ke Beranda</span>
           </Link>
 
-          {/* Countdown Mini menuju Hari H */}
-          <div className="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#041d15]/70 border border-white/10 backdrop-blur-md text-[11px] font-medium text-white/75 tabular-nums">
+          <div className="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#041d15]/80 border border-white/10 text-[11px] font-medium text-white/80 tabular-nums">
             <span className="h-1.5 w-1.5 rounded-full bg-[#34D399]" />
             <span>
               Trip dalam{" "}
@@ -462,7 +576,7 @@ export default function HoursAndMilesPage() {
           </div>
         </div>
 
-        {/* Header dengan Logo Lebih Besar */}
+        {/* Header */}
         <header className="mb-6">
           <div className="min-h-[76px] sm:min-h-[96px] flex items-center mb-2 [&>*]:h-20 sm:[&>*]:h-24 [&>*]:w-auto [&>*]:max-w-[280px] [&>*]:object-contain [&>*]:shrink-0 [&>*]:scale-110 [&>*]:origin-left">
             <HoursAndMilesLogo size="lg" />
@@ -471,69 +585,80 @@ export default function HoursAndMilesPage() {
             Lari santai dan trip alam bareng circle baru. Tidak peduli pace, yang penting bergerak dan have fun.
           </p>
 
-          {/* Ringkasan Cepat Event */}
           <div className="mt-4 flex flex-wrap gap-2">
-            <span className="text-[11px] font-medium text-white/85 bg-[#041d15]/60 border border-white/10 px-3 py-1.5 rounded-lg backdrop-blur-md">
+            <span className="text-[11px] font-medium text-[#A7F3D0] bg-[#00B37E]/15 border border-[#34D399]/30 px-3 py-1.5 rounded-lg">
               Cocok untuk Pemula
             </span>
-            <span className="text-[11px] font-medium text-white/85 bg-[#041d15]/60 border border-white/10 px-3 py-1.5 rounded-lg backdrop-blur-md tabular-nums">
+            <span className="text-[11px] font-medium text-white/85 bg-[#041d15]/75 border border-white/10 px-3 py-1.5 rounded-lg tabular-nums">
               06.30 - 17.30 WIB
             </span>
-            <span className="text-[11px] font-medium text-white/85 bg-[#041d15]/60 border border-white/10 px-3 py-1.5 rounded-lg backdrop-blur-md">
+            <span className="text-[11px] font-medium text-white/85 bg-[#041d15]/75 border border-white/10 px-3 py-1.5 rounded-lg">
               All-in PP dari Bogor
             </span>
           </div>
         </header>
 
-        {/* Pilihan 3 Event */}
+        {/* Pilihan 2 Event (Keduanya Dikontrol Penuh oleh Spreadsheet) */}
         <section className="mb-5">
           <div className="flex items-center justify-between mb-2.5">
             <h2 className="text-xs font-semibold uppercase tracking-wider text-white/65">
               Pilih Event
             </h2>
-            {quota && (
+            <span
+              className={`inline-flex items-center gap-1.5 text-[11px] font-semibold px-2.5 py-0.5 rounded-md border tabular-nums ${
+                isClosed
+                  ? "bg-rose-500/15 border-rose-400/35 text-rose-200"
+                  : "bg-[#00B37E]/15 border-[#34D399]/35 text-[#6EE7B7]"
+              }`}
+            >
               <span
-                className={`text-[11px] font-semibold px-2.5 py-0.5 rounded-md border tabular-nums ${
-                  quota.isFull
-                    ? "bg-rose-500/15 border-rose-400/30 text-rose-200"
-                    : "bg-[#00B37E]/15 border-[#34D399]/30 text-[#6EE7B7]"
+                className={`h-1.5 w-1.5 rounded-full ${
+                  isClosed ? "bg-rose-400 animate-pulse" : "bg-[#34D399]"
                 }`}
-              >
-                {quota.isFull
-                  ? "Kuota Penuh / Ditutup"
-                  : `Sisa ${quota.remaining} / ${quota.total} Slot`}
-              </span>
-            )}
+              />
+              {isClosed
+                ? "Kuota Penuh · Ditutup"
+                : `Sisa ${remainingQuota} / ${totalQuota} Slot`}
+            </span>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             {EVENT_LIST.map((ev) => {
-              const active = selectedEvent.id === ev.id && ev.isOpen;
+              const q = getEventQuota(ev);
+              const isOpen = !q.isFull;
+              const active = selectedEvent.id === ev.id;
               return (
                 <button
                   key={ev.id}
                   type="button"
                   onClick={() => handleSelectEvent(ev)}
-                  className={`text-left rounded-2xl p-4 border backdrop-blur-md transition-all duration-200 ${
+                  className={`text-left rounded-2xl p-4 border transition-all duration-200 ${
                     active
-                      ? "bg-[#00B37E]/18 border-[#34D399]/75 shadow-[0_0_22px_rgba(0,179,126,0.2)]"
-                      : ev.isOpen
-                      ? "bg-[#041d15]/65 border-white/12 hover:bg-white/[0.08] hover:-translate-y-0.5"
-                      : "bg-[#041d15]/45 border-white/[0.07] opacity-60 hover:opacity-85 cursor-not-allowed"
+                      ? "bg-[#063123]/85 border-[#34D399]/75 shadow-[0_0_20px_rgba(0,179,126,0.18)]"
+                      : isOpen
+                      ? "bg-[#041d15]/80 border-white/12 hover:bg-[#062e21]/90 hover:-translate-y-0.5"
+                      : "bg-[#041d15]/60 border-white/[0.08] opacity-75 hover:opacity-100 hover:border-white/20"
                   } active:scale-[0.98]`}
                 >
                   <div className="flex items-center justify-between gap-2 mb-2">
-                    <span
-                      className={`text-[10px] font-semibold uppercase tracking-wide px-2 py-0.5 rounded-md ${
-                        ev.isOpen
-                          ? "bg-[#00B37E]/25 text-[#6EE7B7]"
-                          : "bg-white/[0.08] text-white/60"
-                      }`}
-                    >
-                      {ev.isOpen ? "Tersedia" : "Belum Dibuka"}
-                    </span>
-                    {ev.isOpen && (
-                      <span className="text-xs font-semibold text-white tabular-nums">{ev.price}</span>
+                    <div className="flex items-center gap-1.5 flex-wrap">
+                      <span
+                        className={`text-[10px] font-semibold uppercase tracking-wide px-2 py-0.5 rounded-md ${
+                          isOpen
+                            ? "bg-[#00B37E]/25 text-[#6EE7B7]"
+                            : "bg-white/[0.09] text-white/65"
+                        }`}
+                      >
+                        {isOpen ? "Tersedia" : "Belum Dibuka"}
+                      </span>
+                      <span className="text-[10px] font-medium px-2 py-0.5 rounded-md bg-white/[0.08] text-white/85">
+                        {ev.tag}
+                      </span>
+                    </div>
+                    {isOpen && (
+                      <span className="text-xs font-semibold text-white tabular-nums shrink-0">
+                        {ev.price}
+                      </span>
                     )}
                   </div>
                   <p className="text-sm font-semibold text-white leading-snug">{ev.title}</p>
@@ -544,7 +669,7 @@ export default function HoursAndMilesPage() {
           </div>
 
           {closedNotice && (
-            <div className="mt-2.5 animate-pop-in rounded-xl bg-amber-400/15 border border-amber-300/30 px-3.5 py-2 text-xs font-medium text-amber-100">
+            <div className="mt-2.5 animate-pop-in rounded-xl bg-amber-400/15 border border-amber-300/35 px-3.5 py-2 text-xs font-medium text-amber-100">
               {closedNotice}
             </div>
           )}
@@ -552,41 +677,45 @@ export default function HoursAndMilesPage() {
 
         {/* Layout 2 Kolom Compact */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
-          {/* KOLOM KIRI: INFO EXPLORE KAWAH RATU */}
+          {/* KOLOM KIRI: INFO EVENT DINAMIS */}
           <aside className="lg:col-span-5 space-y-4">
-            <div className="bg-[#041d15]/70 border border-white/[0.12] backdrop-blur-xl rounded-2xl p-5">
-              {/* Header Trip & Bar Sisa Kuota */}
+            <div className="bg-[#041d15]/88 border border-white/[0.12] rounded-2xl p-5 shadow-xl">
               <div className="pb-4 border-b border-white/10">
                 <div className="flex items-center justify-between gap-2 mb-2">
                   <span className="inline-block text-[10px] font-semibold uppercase tracking-wider text-amber-200 border border-amber-300/35 px-2.5 py-0.5 rounded-md tabular-nums">
                     Max {totalQuota} Orang
                   </span>
                   <span className="text-sm font-semibold text-[#6EE7B7] border border-[#34D399]/35 px-2.5 py-0.5 rounded-md tabular-nums">
-                    Rp190.000
+                    {selectedEvent.price}
                   </span>
                 </div>
                 <h2 className="text-lg font-bold text-white leading-snug">
-                  Explore Kawah Ratu
+                  {selectedEvent.shortTitle}
                 </h2>
                 <p className="text-xs text-white/65 mt-0.5">
-                  Sabtu, 9 Januari 2027 · Pamijahan, Bogor
+                  {selectedEvent.date} · {selectedEvent.location}
                 </p>
 
-                <div className="mt-3.5 rounded-xl bg-black/25 border border-white/[0.08] p-2.5">
-                  <div className="flex items-center justify-between text-[11px] font-medium mb-1.5">
-                    <span className={isClosed ? "text-rose-200" : "text-[#A7F3D0]"}>
+                <div className="mt-3.5 rounded-xl bg-black/30 border border-white/[0.08] p-3">
+                  <div className="flex items-center justify-between text-[11px] font-medium mb-2">
+                    <span className={`inline-flex items-center gap-1.5 ${isClosed ? "text-rose-200" : "text-[#A7F3D0]"}`}>
+                      <span
+                        className={`h-1.5 w-1.5 rounded-full ${
+                          isClosed ? "bg-rose-400 animate-pulse" : "bg-[#34D399]"
+                        }`}
+                      />
                       {isClosed ? "Pendaftaran Ditutup" : "Sisa Kuota"}
                     </span>
                     <span className="text-white/95 font-semibold tabular-nums">
-                      {remainingQuota} / {totalQuota}
+                      {isClosed ? "Penuh" : `${remainingQuota} / ${totalQuota}`}
                     </span>
                   </div>
                   <div className="h-2 w-full rounded-full bg-white/10 overflow-hidden">
                     <div
-                      className={`h-full rounded-full transition-all duration-700 animate-quota-bar ${
+                      className={`h-full rounded-full transition-all duration-700 ${
                         isClosed
-                          ? "bg-gradient-to-r from-rose-500 via-rose-400 to-rose-500"
-                          : "bg-gradient-to-r from-[#00B37E] via-[#6EE7B7] to-[#00B37E]"
+                          ? "bg-rose-500/85"
+                          : "bg-gradient-to-r from-[#00B37E] via-[#6EE7B7] to-[#00B37E] animate-quota-bar"
                       }`}
                       style={{ width: `${isClosed ? 100 : Math.max(8, filledPercent)}%` }}
                     />
@@ -594,49 +723,47 @@ export default function HoursAndMilesPage() {
                 </div>
               </div>
 
-              {/* Rute Pendakian: Pendaki Berjalan Tepat di Atas Garis dari Start ke Finish */}
+              {/* Rute Pendakian / Lari: Pendaki Tepat di Atas Garis */}
               <div className="py-4 border-b border-white/10">
                 <div className="flex items-center justify-between text-[10px] font-semibold uppercase tracking-wider mb-1 px-1">
                   <span className="text-[#6EE7B7]">Start</span>
-                  <span className="text-white/50 font-medium normal-case">Jalur Tracking</span>
+                  <span className="text-white/50 font-medium normal-case">{selectedEvent.trailLabel}</span>
                   <span className="text-amber-200">Finish</span>
                 </div>
 
-                <div className="w-full h-16 mb-1.5 flex items-center justify-center">
+                <div className="w-full h-16 mb-4 flex items-center justify-center">
                   <svg
-                    viewBox="0 0 240 56"
+                    viewBox="0 0 240 60"
                     className="w-full h-full overflow-visible"
                     preserveAspectRatio="xMidYMid meet"
                     fill="none"
                   >
                     <path
                       id="kawahRatuTrail"
-                      d="M 14 44 C 60 44, 76 24, 120 32 C 164 40, 184 18, 224 22"
+                      d="M 16 48 C 60 48, 76 28, 120 36 C 164 44, 184 22, 224 26"
                       stroke="none"
                     />
                     <path
-                      d="M 14 44 C 60 44, 76 24, 120 32 C 164 40, 184 18, 224 22"
+                      d="M 16 48 C 60 48, 76 28, 120 36 C 164 44, 184 22, 224 26"
                       stroke="rgba(52, 211, 153, 0.16)"
                       strokeWidth="5"
                       strokeLinecap="round"
                     />
                     <path
-                      d="M 14 44 C 60 44, 76 24, 120 32 C 164 40, 184 18, 224 22"
+                      d="M 16 48 C 60 48, 76 28, 120 36 C 164 44, 184 22, 224 26"
                       stroke="#6EE7B7"
                       strokeWidth="1.8"
                       strokeDasharray="4 4"
                       strokeLinecap="round"
                     />
-                    <circle cx="14" cy="44" r="3.5" fill="#34D399" />
+                    <circle cx="16" cy="48" r="3.5" fill="#34D399" />
                     <path
-                      d="M 224 22 V 9 M 224 9.5 L 233 13 L 224 16.5"
+                      d="M 224 26 V 11 M 224 11.5 L 233 15 L 224 18.5"
                       stroke="#FCD34D"
                       strokeWidth="1.7"
                       strokeLinecap="round"
                       strokeLinejoin="round"
                     />
-
-                    {/* Pendaki Bergerak Tepat di Atas Garis */}
                     <g>
                       <animateMotion
                         dur="5s"
@@ -648,7 +775,7 @@ export default function HoursAndMilesPage() {
                       >
                         <mpath href="#kawahRatuTrail" />
                       </animateMotion>
-                      <g transform="translate(-10, -23)" className="animate-hike-step">
+                      <g transform="translate(-10, -25)" className="animate-hike-step">
                         <circle cx="11" cy="4" r="1.9" fill="#A7F3D0" />
                         <rect x="6" y="7.5" width="3.5" height="6" rx="1" fill="#6EE7B7" opacity="0.95" />
                         <path
@@ -669,14 +796,16 @@ export default function HoursAndMilesPage() {
                   </svg>
                 </div>
 
+                {/* Meeting Point & Destinasi dengan Animasi Rapi di Dalam Kotak */}
                 <div className="grid grid-cols-2 gap-2.5 text-xs">
                   <a
-                    href="https://maps.google.com/?q=Alun-alun+Bogor+Gate+8+Shelter+Grab"
+                    href={selectedEvent.meetingPoint.url}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="group flex items-start gap-2.5 p-2.5 rounded-xl bg-white/[0.04] hover:bg-white/[0.09] border border-white/[0.09] hover:border-[#34D399]/40 transition-all duration-200 hover:-translate-y-0.5 active:scale-[0.98]"
                   >
-                    <div className="relative mt-0.5 flex h-6 w-6 items-center justify-center rounded-lg border border-[#34D399]/35 text-[#6EE7B7] shrink-0">
+                    <div className="relative mt-0.5 flex h-7 w-7 items-center justify-center rounded-lg border border-[#34D399]/35 text-[#6EE7B7] shrink-0 overflow-hidden">
+                      <span className="animate-pin-ring absolute h-4 w-4 rounded-full border border-[#34D399]" />
                       <svg className="relative w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor">
                         <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 0 1 0-5 2.5 2.5 0 0 1 0 5z" />
                       </svg>
@@ -684,29 +813,29 @@ export default function HoursAndMilesPage() {
                     <div className="min-w-0">
                       <p className="text-white/55 text-[10px]">Meeting Point</p>
                       <p className="font-semibold text-white group-hover:text-[#6EE7B7] transition leading-tight mt-0.5">
-                        Gate 8 Grab
+                        {selectedEvent.meetingPoint.title}
                       </p>
-                      <p className="text-white/55 text-[10px]">Alun-alun Bogor</p>
+                      <p className="text-white/55 text-[10px]">{selectedEvent.meetingPoint.sub}</p>
                     </div>
                   </a>
 
                   <a
-                    href="https://maps.google.com/?q=Kawah+Ratu+Pamijahan+Bogor"
+                    href={selectedEvent.destination.url}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="group flex items-start gap-2.5 p-2.5 rounded-xl bg-white/[0.04] hover:bg-white/[0.09] border border-white/[0.09] hover:border-amber-300/40 transition-all duration-200 hover:-translate-y-0.5 active:scale-[0.98]"
                   >
-                    <div className="relative mt-0.5 flex h-6 w-6 items-center justify-center rounded-lg border border-amber-300/35 text-amber-200 shrink-0">
-                      <svg className="w-3.5 h-3.5 animate-float-slow" viewBox="0 0 24 24" fill="currentColor">
+                    <div className="relative mt-0.5 flex h-7 w-7 items-center justify-center rounded-lg border border-amber-300/35 text-amber-200 shrink-0 overflow-hidden">
+                      <svg className="w-3.5 h-3.5 animate-soft-scale" viewBox="0 0 24 24" fill="currentColor">
                         <path d="M12 2L2 19h20L12 2zm0 4.5l6.2 10.5H5.8L12 6.5z" />
                       </svg>
                     </div>
                     <div className="min-w-0">
                       <p className="text-white/55 text-[10px]">Destinasi</p>
                       <p className="font-semibold text-white group-hover:text-amber-200 transition leading-tight mt-0.5">
-                        Kawah Ratu
+                        {selectedEvent.destination.title}
                       </p>
-                      <p className="text-white/55 text-[10px]">Pamijahan</p>
+                      <p className="text-white/55 text-[10px]">{selectedEvent.destination.sub}</p>
                     </div>
                   </a>
                 </div>
@@ -737,11 +866,11 @@ export default function HoursAndMilesPage() {
                 })}
               </div>
 
-              <div key={infoTab} className="mt-3.5 animate-tab-in">
+              <div key={`${selectedEvent.id}-${infoTab}`} className="mt-3.5 animate-tab-in">
                 {infoTab === "benefit" && (
                   <div className="grid grid-cols-2 gap-2">
-                    {BENEFITS.map((item, idx) => {
-                      const isLast = idx === BENEFITS.length - 1;
+                    {currentBenefits.map((item, idx) => {
+                      const isLast = idx === currentBenefits.length - 1;
                       return (
                         <div
                           key={item.label}
@@ -759,7 +888,7 @@ export default function HoursAndMilesPage() {
 
                 {infoTab === "rundown" && (
                   <div className="space-y-2 max-h-[205px] overflow-y-auto pr-1">
-                    {RUNDOWN.map((item) => (
+                    {currentRundown.map((item) => (
                       <div
                         key={item.time}
                         className="flex gap-2.5 text-[11px] pb-1.5 border-b border-white/[0.06] last:border-0"
@@ -776,7 +905,7 @@ export default function HoursAndMilesPage() {
                 {infoTab === "pack" && (
                   <div>
                     <div className="grid grid-cols-2 gap-2">
-                      {STARTER_PACK.map((item) => (
+                      {currentPack.map((item) => (
                         <div
                           key={item}
                           className="text-[11px] font-medium bg-transparent border border-white/10 text-white/90 px-2.5 py-2 rounded-xl text-center hover:border-[#34D399]/35 transition-colors"
@@ -804,7 +933,7 @@ export default function HoursAndMilesPage() {
               href={getFikriWhatsAppUrl()}
               target="_blank"
               rel="noopener noreferrer"
-              className="group flex items-center justify-between gap-3 bg-[#041d15]/70 hover:bg-[#00B37E]/15 border border-white/[0.12] hover:border-[#34D399]/50 backdrop-blur-xl rounded-2xl p-4 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_0_20px_rgba(52,211,153,0.2)] active:scale-[0.98]"
+              className="group flex items-center justify-between gap-3 bg-[#041d15]/88 hover:bg-[#063123] border border-white/[0.12] hover:border-[#34D399]/50 rounded-2xl p-4 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_0_20px_rgba(52,211,153,0.18)] active:scale-[0.98]"
             >
               <div className="flex items-center gap-3">
                 <div className="relative flex h-10 w-10 items-center justify-center rounded-xl bg-[#00B37E]/20 border border-[#34D399]/35 text-[#6EE7B7] shrink-0">
@@ -829,7 +958,7 @@ export default function HoursAndMilesPage() {
           </aside>
 
           {/* KOLOM KANAN: FORMULIR PENDAFTARAN 2 LANGKAH */}
-          <section className="lg:col-span-7 bg-[#041d15]/70 border border-white/[0.12] backdrop-blur-xl rounded-2xl p-5 sm:p-7">
+          <section className="lg:col-span-7 bg-[#041d15]/88 border border-white/[0.12] rounded-2xl p-5 sm:p-7 shadow-xl">
             {submitted ? (
               <div className="text-center py-6 animate-pop-in">
                 <div className="w-14 h-14 rounded-2xl bg-[#00B37E]/20 border border-[#34D399]/50 text-[#6EE7B7] flex items-center justify-center mx-auto mb-4 shadow-[0_0_25px_rgba(0,179,126,0.28)]">
@@ -918,7 +1047,7 @@ export default function HoursAndMilesPage() {
                           value={fullName}
                           onChange={(e) => setFullName(e.target.value)}
                           placeholder="Nama lengkap kamu"
-                          className="w-full rounded-xl border border-white/15 bg-black/25 px-3.5 py-2.5 text-sm text-white placeholder:text-white/40 focus:border-[#34D399] focus:bg-black/35 focus:outline-none transition"
+                          className="w-full rounded-xl border border-white/15 bg-black/30 px-3.5 py-2.5 text-sm text-white placeholder:text-white/40 focus:border-[#34D399] focus:bg-black/40 focus:outline-none transition"
                         />
                       </div>
                       <div>
@@ -931,7 +1060,7 @@ export default function HoursAndMilesPage() {
                           value={email}
                           onChange={(e) => setEmail(e.target.value)}
                           placeholder="nama@email.com"
-                          className="w-full rounded-xl border border-white/15 bg-black/25 px-3.5 py-2.5 text-sm text-white placeholder:text-white/40 focus:border-[#34D399] focus:bg-black/35 focus:outline-none transition"
+                          className="w-full rounded-xl border border-white/15 bg-black/30 px-3.5 py-2.5 text-sm text-white placeholder:text-white/40 focus:border-[#34D399] focus:bg-black/40 focus:outline-none transition"
                         />
                       </div>
                     </div>
@@ -947,7 +1076,7 @@ export default function HoursAndMilesPage() {
                           value={whatsapp}
                           onChange={(e) => setWhatsapp(e.target.value)}
                           placeholder="08xxxxxxxxxx"
-                          className="w-full rounded-xl border border-white/15 bg-black/25 px-3.5 py-2.5 text-sm text-white placeholder:text-white/40 focus:border-[#34D399] focus:bg-black/35 focus:outline-none transition"
+                          className="w-full rounded-xl border border-white/15 bg-black/30 px-3.5 py-2.5 text-sm text-white placeholder:text-white/40 focus:border-[#34D399] focus:bg-black/40 focus:outline-none transition"
                         />
                       </div>
                       <div>
@@ -959,7 +1088,7 @@ export default function HoursAndMilesPage() {
                           value={instagram}
                           onChange={(e) => setInstagram(e.target.value)}
                           placeholder="@username"
-                          className="w-full rounded-xl border border-white/15 bg-black/25 px-3.5 py-2.5 text-sm text-white placeholder:text-white/40 focus:border-[#34D399] focus:bg-black/35 focus:outline-none transition"
+                          className="w-full rounded-xl border border-white/15 bg-black/30 px-3.5 py-2.5 text-sm text-white placeholder:text-white/40 focus:border-[#34D399] focus:bg-black/40 focus:outline-none transition"
                         />
                       </div>
                     </div>
@@ -973,7 +1102,7 @@ export default function HoursAndMilesPage() {
                         value={emergencyContact}
                         onChange={(e) => setEmergencyContact(e.target.value)}
                         placeholder="Nama & No. WA keluarga"
-                        className="w-full rounded-xl border border-white/15 bg-black/25 px-3.5 py-2.5 text-sm text-white placeholder:text-white/40 focus:border-[#34D399] focus:bg-black/35 focus:outline-none transition"
+                        className="w-full rounded-xl border border-white/15 bg-black/30 px-3.5 py-2.5 text-sm text-white placeholder:text-white/40 focus:border-[#34D399] focus:bg-black/40 focus:outline-none transition"
                       />
                     </div>
 
@@ -983,7 +1112,7 @@ export default function HoursAndMilesPage() {
                       className={`w-full text-left flex items-start gap-3 p-3.5 rounded-xl border transition-all duration-200 active:scale-[0.99] ${
                         readyStarterPack
                           ? "bg-[#00B37E]/15 border-[#34D399]/50"
-                          : "bg-black/20 border-white/10 hover:bg-white/[0.06]"
+                          : "bg-black/25 border-white/10 hover:bg-white/[0.06]"
                       }`}
                     >
                       <span
@@ -1023,12 +1152,12 @@ export default function HoursAndMilesPage() {
                       disabled={isClosed}
                       className={`group w-full font-semibold text-sm py-3.5 rounded-xl border flex items-center justify-center gap-2 transition-all duration-300 ${
                         isClosed
-                          ? "bg-white/5 border-white/10 text-white/40 cursor-not-allowed"
-                          : "animate-cta-glow bg-[#00B37E]/[0.1] hover:bg-[#00B37E]/[0.22] border-[#34D399]/60 hover:border-[#6EE7B7] text-[#A7F3D0] hover:text-white backdrop-blur-md hover:-translate-y-0.5 active:scale-[0.97]"
+                          ? "bg-white/5 border-white/10 text-white/45 cursor-not-allowed"
+                          : "animate-cta-glow bg-[#00B37E]/[0.1] hover:bg-[#00B37E]/[0.22] border-[#34D399]/60 hover:border-[#6EE7B7] text-[#A7F3D0] hover:text-white hover:-translate-y-0.5 active:scale-[0.97]"
                       }`}
                     >
                       <span>
-                        {isClosed ? "Pendaftaran Ditutup (Kuota Penuh)" : "Lanjut ke Pembayaran"}
+                        {isClosed ? "Pendaftaran Ditutup" : "Lanjut ke Pembayaran"}
                       </span>
                       {!isClosed && (
                         <svg
@@ -1049,18 +1178,20 @@ export default function HoursAndMilesPage() {
 
                 {step === 2 && (
                   <div className="space-y-4 animate-tab-in">
-                    <div className="bg-black/25 border border-white/10 rounded-xl p-4 text-center">
+                    <div className="bg-black/30 border border-white/10 rounded-xl p-4 text-center">
                       <div className="inline-flex items-center gap-2 mb-1">
                         <p className="text-xs font-semibold text-[#6EE7B7] tabular-nums">
                           Total Biaya: {selectedEvent.price}
                         </p>
-                        <button
-                          type="button"
-                          onClick={handleCopyNominal}
-                          className="text-[10px] font-semibold px-2 py-0.5 rounded-md bg-white/[0.08] hover:bg-white/[0.16] border border-white/15 text-white/90 transition"
-                        >
-                          {copiedPrice ? "Tersalin" : "Salin"}
-                        </button>
+                        {selectedEvent.rawPrice !== "0" && (
+                          <button
+                            type="button"
+                            onClick={handleCopyNominal}
+                            className="text-[10px] font-semibold px-2 py-0.5 rounded-md bg-white/[0.08] hover:bg-white/[0.16] border border-white/15 text-white/90 transition"
+                          >
+                            {copiedPrice ? "Tersalin" : "Salin"}
+                          </button>
+                        )}
                       </div>
                       <p className="text-xs text-white/70 max-w-sm mx-auto">
                         Scan QRIS resmi Grow Bareng Payments di bawah ini lalu unggah bukti transfernya.
@@ -1081,7 +1212,7 @@ export default function HoursAndMilesPage() {
                       </a>
                     </div>
 
-                    <label className="block w-full rounded-xl border border-dashed border-[#34D399]/40 bg-black/20 hover:bg-white/[0.07] p-4 text-center cursor-pointer transition-all duration-200 hover:-translate-y-0.5">
+                    <label className="block w-full rounded-xl border border-dashed border-[#34D399]/40 bg-black/25 hover:bg-white/[0.07] p-4 text-center cursor-pointer transition-all duration-200 hover:-translate-y-0.5">
                       {paymentFile ? (
                         <div>
                           <p className="text-xs font-semibold text-[#6EE7B7]">File Terpilih</p>
@@ -1123,7 +1254,7 @@ export default function HoursAndMilesPage() {
                       <button
                         type="button"
                         onClick={handleFinalSubmit}
-                        className="group col-span-2 animate-cta-glow bg-[#00B37E]/[0.1] hover:bg-[#00B37E]/[0.22] border border-[#34D399]/60 hover:border-[#6EE7B7] text-[#A7F3D0] hover:text-white text-sm font-semibold py-3.5 rounded-xl backdrop-blur-md flex items-center justify-center gap-2 transition-all duration-300 hover:-translate-y-0.5 active:scale-[0.97]"
+                        className="group col-span-2 animate-cta-glow bg-[#00B37E]/[0.1] hover:bg-[#00B37E]/[0.22] border border-[#34D399]/60 hover:border-[#6EE7B7] text-[#A7F3D0] hover:text-white text-sm font-semibold py-3.5 rounded-xl flex items-center justify-center gap-2 transition-all duration-300 hover:-translate-y-0.5 active:scale-[0.97]"
                       >
                         <span>Selesaikan Pendaftaran</span>
                         <svg
