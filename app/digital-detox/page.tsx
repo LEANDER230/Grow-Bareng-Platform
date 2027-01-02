@@ -511,7 +511,7 @@ export default function DigitalDetoxPage() {
             </p>
           </div>
           <a
-            href="https://wa.me/628569057352?text=Halo%20Kak%2C%20saya%20ingin%20tanya%20info%20Donasi%20Buku%20Baca%20Bareng%20Club."
+            href="https://wa.me/6285694057352?text=Halo%20Kak%2C%20saya%20ingin%20tanya%20info%20Donasi%20Buku%20Baca%20Bareng%20Club."
             target="_blank"
             rel="noopener noreferrer"
             className="shrink-0 inline-flex items-center justify-center rounded-2xl bg-gradient-to-r from-[#0284C7] to-[#0369A1] hover:from-[#0369A1] hover:to-[#0C4A6E] text-white px-6 py-3.5 text-xs sm:text-sm font-extrabold shadow-sm transition-all hover:-translate-y-0.5 active:scale-95"
