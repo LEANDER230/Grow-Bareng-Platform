@@ -207,7 +207,7 @@ const TRACTION_STATS: TractionItem[] = [
     label: "Followers",
     sub: "Aktif di seluruh kanal",
     chip: "Tumbuh Organik",
-    gradient: "from-[#065F46] via-[#047857] to-[#0D9488]",
+    gradient: "from-[#10B981] via-[#059669] to-[#14B8A6]",
     watermark: "45K",
   },
   {
@@ -218,7 +218,7 @@ const TRACTION_STATS: TractionItem[] = [
     label: "Active Members",
     sub: "Telegram & WhatsApp",
     chip: "Komunitas Aktif",
-    gradient: "from-[#0284C7] via-[#0369A1] to-[#0F766E]",
+    gradient: "from-[#0EA5E9] via-[#0284C7] to-[#14B8A6]",
     watermark: "8K",
   },
   {
@@ -229,7 +229,7 @@ const TRACTION_STATS: TractionItem[] = [
     label: "Posts",
     sub: "Konten konsisten",
     chip: "Edukasi Rutin",
-    gradient: "from-[#059669] via-[#0F766E] to-[#047857]",
+    gradient: "from-[#10B981] via-[#14B8A6] to-[#059669]",
     watermark: "1K",
   },
   {
@@ -239,7 +239,7 @@ const TRACTION_STATS: TractionItem[] = [
     label: "Volunteer Alumni",
     sub: "Tim berdedikasi",
     chip: "Lintas Kota",
-    gradient: "from-[#064E3B] via-[#065F46] to-[#0D9488]",
+    gradient: "from-[#059669] via-[#10B981] to-[#0D9488]",
     watermark: "100+",
   },
   {
@@ -250,7 +250,7 @@ const TRACTION_STATS: TractionItem[] = [
     label: "Satisfaction",
     sub: "Rating peserta",
     chip: "Sangat Puas",
-    gradient: "from-[#EA580C] via-[#F97316] to-[#F59E0B]",
+    gradient: "from-[#F97316] via-[#FB923C] to-[#F59E0B]",
     watermark: "4.8",
   },
 ];
@@ -261,8 +261,8 @@ const JOURNEY_ITEMS = [
     title: "TikTok Personal Account",
     desc: "Langkah awal berbagi cerita & insight self-development secara konsisten.",
     tint: "from-[#E1F7EB] to-[#EFFCF6] border-emerald-300",
-    activeBorder: "border-[#059669] shadow-[0_12px_26px_rgba(5,150,105,0.18)]",
-    badge: "bg-[#065F46] text-white",
+    activeBorder: "border-[#10B981] shadow-[0_12px_26px_rgba(16,185,129,0.18)]",
+    badge: "bg-[#059669] text-white",
   },
   {
     year: "Jan 2022",
@@ -270,7 +270,7 @@ const JOURNEY_ITEMS = [
     desc: "Ruang kumpul pertama bagi anak muda yang ingin bertumbuh bareng.",
     tint: "from-[#E6F4FE] to-[#F0F9FF] border-sky-300",
     activeBorder: "border-[#0284C7] shadow-[0_12px_26px_rgba(2,132,199,0.18)]",
-    badge: "bg-[#075985] text-white",
+    badge: "bg-[#0284C7] text-white",
   },
   {
     year: "Mar 2022",
@@ -286,7 +286,7 @@ const JOURNEY_ITEMS = [
     desc: "Ekosistem berkembang pesat secara organik melalui konten yang relate.",
     tint: "from-[#E0F7F4] to-[#ECFDF5] border-teal-300",
     activeBorder: "border-[#0D9488] shadow-[0_12px_26px_rgba(13,148,136,0.18)]",
-    badge: "bg-[#0F766E] text-white",
+    badge: "bg-[#0D9488] text-white",
   },
   {
     year: "Des 2025",
@@ -301,16 +301,16 @@ const JOURNEY_ITEMS = [
     title: "Ekosistem & Subscription",
     desc: "30 Days Challenge bulanan, 100+ alumni volunteer, rating kepuasan 4.8/5.",
     tint: "from-[#D7F5E5] to-[#ECFDF5] border-emerald-400",
-    activeBorder: "border-[#047857] shadow-[0_12px_26px_rgba(4,120,87,0.2)]",
-    badge: "bg-[#064E3B] text-white",
+    activeBorder: "border-[#059669] shadow-[0_12px_26px_rgba(5,150,105,0.2)]",
+    badge: "bg-[#059669] text-white",
   },
   {
     year: "2027",
     title: "Ekspansi & Festival",
     desc: "Hadir di Bandung & Yogyakarta, menyelenggarakan festival sendiri, dan berkembang menjadi social media agency.",
     tint: "from-[#FDEFC7] to-[#FFFBEB] border-amber-400",
-    activeBorder: "border-[#B45309] shadow-[0_12px_26px_rgba(180,83,9,0.18)]",
-    badge: "bg-[#92400E] text-white",
+    activeBorder: "border-[#D97706] shadow-[0_12px_26px_rgba(217,119,6,0.18)]",
+    badge: "bg-[#B45309] text-white",
   },
 ];
 
@@ -429,7 +429,7 @@ function PosterPlaceholderVisual({
         {label && (
           <p
             className={`text-[11px] mt-1.5 font-semibold ${
-              isHM ? "text-white/95" : "text-[#064E3B]/75"
+              isHM ? "text-white/95" : "text-[#065F46]/75"
             }`}
           >
             {label}
@@ -555,7 +555,7 @@ export default function HomePage() {
 
   return (
     <div
-      className="relative min-h-screen text-[#062C22] antialiased overflow-x-hidden"
+      className="relative min-h-screen text-[#065F46] antialiased overflow-x-hidden"
       style={{
         fontFamily: "'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif",
       }}
@@ -589,6 +589,17 @@ export default function HomePage() {
           0%, 100% { transform: translateY(0px); }
           50% { transform: translateY(-5px); }
         }
+        @keyframes iconWiggle {
+          0%, 100% { transform: rotate(0deg) scale(1); }
+          15% { transform: rotate(-12deg) scale(1.08); }
+          30% { transform: rotate(10deg) scale(1.08); }
+          45% { transform: rotate(-6deg) scale(1.03); }
+          60% { transform: rotate(0deg) scale(1); }
+        }
+        @keyframes iconBob {
+          0%, 100% { transform: translateY(0px) rotate(0deg); }
+          50% { transform: translateY(-3px) rotate(6deg); }
+        }
         @keyframes fadeUp {
           from { opacity: 0; transform: translateY(14px); }
           to { opacity: 1; transform: translateY(0); }
@@ -597,13 +608,12 @@ export default function HomePage() {
         .bg-grow-animated {
           background: linear-gradient(
             125deg,
-            #d4f5e4 0%,
-            #a7ebd0 28%,
-            #bceef2 56%,
-            #e2f8ec 82%,
-            #c2f2de 100%
+            #f0fdf7 0%,
+            #dcfce7 32%,
+            #d1fae5 62%,
+            #ecfeff 100%
           );
-          background-size: 260% 260%;
+          background-size: 240% 240%;
           animation: gradientShift 11s ease-in-out infinite;
         }
         .btn-grad-flow {
@@ -614,6 +624,8 @@ export default function HomePage() {
         .animate-wave-drift-rev { animation: waveDriftRev 16s ease-in-out infinite; }
         .animate-spin-slow { animation: spinSlow 28s linear infinite; }
         .animate-float-gentle { animation: floatGentle 5.5s ease-in-out infinite; }
+        .animate-icon-wiggle { animation: iconWiggle 2.8s ease-in-out infinite; }
+        .animate-icon-bob { animation: iconBob 2.4s ease-in-out infinite; }
         .animate-fade-up { animation: fadeUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) both; }
         .no-scrollbar::-webkit-scrollbar { display: none; }
         .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
@@ -622,15 +634,15 @@ export default function HomePage() {
       {/* Scroll Progress Bar */}
       <div className="fixed top-0 inset-x-0 h-[3px] z-50 bg-transparent pointer-events-none">
         <div
-          className="h-full bg-gradient-to-r from-[#047857] via-[#0D9488] to-[#0284C7] transition-[width] duration-75"
+          className="h-full bg-gradient-to-r from-[#10B981] via-[#14B8A6] to-[#0EA5E9] transition-[width] duration-75"
           style={{ width: `${scrollPct}%` }}
         />
       </div>
 
-      {/* Latar Belakang Hijau Terang Grow Bareng + Ornamen Garis Gelombang Elegan */}
+      {/* Latar Belakang Hijau Cerah Segar Sesuai Logo Grow Bareng (Tanpa Hijau Gelap) */}
       <div className="bg-grow-animated pointer-events-none fixed inset-0 z-0 overflow-hidden">
         <svg
-          className="animate-wave-drift absolute -top-10 -left-16 w-[130%] h-72 text-[#059669]/15"
+          className="animate-wave-drift absolute -top-10 -left-16 w-[130%] h-72 text-[#10B981]/20"
           viewBox="0 0 1440 320"
           fill="none"
           preserveAspectRatio="none"
@@ -638,17 +650,17 @@ export default function HomePage() {
           <path
             d="M0,128 C240,220 480,40 720,130 C960,220 1200,50 1440,140"
             stroke="currentColor"
-            strokeWidth="2"
+            strokeWidth="2.2"
           />
           <path
             d="M0,180 C300,90 540,260 840,150 C1140,40 1320,200 1440,110"
             stroke="currentColor"
-            strokeWidth="1.2"
+            strokeWidth="1.4"
           />
         </svg>
 
         <svg
-          className="animate-wave-drift-rev absolute bottom-0 -right-16 w-[130%] h-80 text-[#0D9488]/12"
+          className="animate-wave-drift-rev absolute bottom-0 -right-16 w-[130%] h-80 text-[#34D399]/18"
           viewBox="0 0 1440 320"
           fill="none"
           preserveAspectRatio="none"
@@ -660,14 +672,14 @@ export default function HomePage() {
         </svg>
 
         <svg
-          className="animate-float-gentle absolute top-[22%] right-[8%] w-7 h-7 text-[#047857]/25"
+          className="animate-float-gentle absolute top-[22%] right-[8%] w-7 h-7 text-[#10B981]/30"
           viewBox="0 0 24 24"
           fill="currentColor"
         >
           <path d="M12 2L14.2 9.8L22 12L14.2 14.2L12 22L9.8 14.2L2 12L9.8 9.8L12 2Z" />
         </svg>
         <svg
-          className="animate-float-gentle absolute top-[58%] left-[5%] w-6 h-6 text-[#0D9488]/25"
+          className="animate-float-gentle absolute top-[58%] left-[5%] w-6 h-6 text-[#14B8A6]/30"
           style={{ animationDelay: "1.8s" }}
           viewBox="0 0 24 24"
           fill="currentColor"
@@ -677,23 +689,23 @@ export default function HomePage() {
       </div>
 
       <main className="relative z-10 max-w-6xl mx-auto px-5 sm:px-8 pt-24 sm:pt-28 pb-10">
-        {/* HERO + AKSES CEPAT VOLUNTEER & PARTNERSHIP (Tanpa Mengkilap) */}
+        {/* HERO + AKSES CEPAT VOLUNTEER & PARTNERSHIP (Ikon Beranimasi Goyang/Floating) */}
         <section className="animate-fade-up mb-8">
           <div className="max-w-2xl">
-            <h1 className="text-3xl sm:text-5xl font-extrabold tracking-[-0.03em] text-[#053326] leading-[1.08]">
+            <h1 className="text-3xl sm:text-5xl font-extrabold tracking-[-0.03em] text-[#059669] leading-[1.08]">
               Tiga Ruang Tumbuh
             </h1>
-            <p className="text-sm sm:text-base text-[#134E3A]/85 mt-2 leading-relaxed font-medium">
+            <p className="text-sm sm:text-base text-[#047857]/90 mt-2 leading-relaxed font-medium">
               Pilih ruang bertumbuhmu hari ini bersama GrowMates. Mulai dari membangun kebiasaan baik, bergerak bersama, hingga berani mengambil langkah pertama.
             </p>
 
             <div className="mt-4 flex flex-wrap gap-2.5">
               <Link
                 href="/volunteer"
-                className="btn-grad-flow inline-flex items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-[#059669] via-[#0D9488] to-[#0284C7] text-white px-5 py-2.5 text-xs sm:text-sm font-extrabold shadow-[0_8px_18px_rgba(4,120,87,0.22)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_12px_24px_rgba(4,120,87,0.3)] active:scale-95"
+                className="btn-grad-flow inline-flex items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-[#10B981] via-[#14B8A6] to-[#0EA5E9] text-white px-5 py-2.5 text-xs sm:text-sm font-extrabold shadow-[0_8px_18px_rgba(16,185,129,0.25)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_12px_24px_rgba(16,185,129,0.34)] active:scale-95"
               >
                 <svg
-                  className="w-4 h-4"
+                  className="w-4 h-4 animate-icon-wiggle"
                   fill="none"
                   viewBox="0 0 24 24"
                   stroke="currentColor"
@@ -710,10 +722,10 @@ export default function HomePage() {
 
               <Link
                 href="/kolaborasi"
-                className="btn-grad-flow inline-flex items-center justify-center gap-2 rounded-2xl border-2 border-[#059669]/35 bg-gradient-to-r from-[#ECFDF5] via-[#E0F2FE] to-[#F0FDF4] text-[#053326] px-5 py-2.5 text-xs sm:text-sm font-extrabold shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-[#059669]/65 active:scale-95"
+                className="btn-grad-flow inline-flex items-center justify-center gap-2 rounded-2xl border-2 border-[#10B981]/40 bg-gradient-to-r from-[#ECFDF5] via-[#E0F2FE] to-[#F0FDF4] text-[#047857] px-5 py-2.5 text-xs sm:text-sm font-extrabold shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-[#10B981]/70 active:scale-95"
               >
                 <svg
-                  className="w-4 h-4 text-[#047857]"
+                  className="w-4 h-4 text-[#059669] animate-icon-bob"
                   fill="none"
                   viewBox="0 0 24 24"
                   stroke="currentColor"
@@ -849,14 +861,14 @@ export default function HomePage() {
         <section id="poster" className="mb-10">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-1 mb-3.5">
             <div>
-              <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#047857] mb-0.5">
+              <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#059669] mb-0.5">
                 Poster &amp; Program
               </p>
-              <h2 className="text-xl sm:text-2xl font-extrabold tracking-[-0.02em] text-[#053326]">
+              <h2 className="text-xl sm:text-2xl font-extrabold tracking-[-0.02em] text-[#059669]">
                 Galeri Poster Kegiatan
               </h2>
             </div>
-            <p className="text-[11px] font-medium text-[#134E3A]/75">
+            <p className="text-[11px] font-medium text-[#047857]/80">
               Klik poster untuk melihat detail program
             </p>
           </div>
@@ -875,19 +887,19 @@ export default function HomePage() {
                   key={col.id}
                   type="button"
                   onClick={() => setActiveCollection(col)}
-                  className={`group text-left flex flex-col rounded-3xl border bg-gradient-to-br ${cardBg} overflow-hidden shadow-[0_6px_18px_rgba(6,78,59,0.08)] transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_14px_28px_rgba(6,78,59,0.14)] active:scale-[0.985] cursor-pointer`}
+                  className={`group text-left flex flex-col rounded-3xl border bg-gradient-to-br ${cardBg} overflow-hidden shadow-[0_6px_18px_rgba(16,185,129,0.08)] transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_14px_28px_rgba(16,185,129,0.14)] active:scale-[0.985] cursor-pointer`}
                 >
                   <div className="relative aspect-[4/5] w-full overflow-hidden">
                     <PosterPlaceholderVisual ip={col.ip} accent={col.accent} />
                   </div>
                   <div className="p-3.5">
-                    <p className="text-[10px] font-bold uppercase tracking-wider text-[#047857]">
+                    <p className="text-[10px] font-bold uppercase tracking-wider text-[#059669]">
                       {col.tag}
                     </p>
-                    <h3 className="text-sm font-extrabold text-[#053326] mt-0.5 line-clamp-1">
+                    <h3 className="text-sm font-extrabold text-[#065F46] mt-0.5 line-clamp-1">
                       {col.title}
                     </h3>
-                    <p className="text-[11px] text-[#134E3A]/80 mt-0.5 line-clamp-2 leading-snug font-medium">
+                    <p className="text-[11px] text-[#047857]/80 mt-0.5 line-clamp-2 leading-snug font-medium">
                       {col.summary}
                     </p>
                   </div>
@@ -900,10 +912,10 @@ export default function HomePage() {
         {/* TRACTION / DAMPAK */}
         <section ref={statsRef} className="mb-10">
           <div className="mb-3.5">
-            <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#047857] mb-0.5">
+            <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#059669] mb-0.5">
               Dampak &amp; Pertumbuhan
             </p>
-            <h2 className="text-xl sm:text-2xl font-extrabold tracking-[-0.02em] text-[#053326]">
+            <h2 className="text-xl sm:text-2xl font-extrabold tracking-[-0.02em] text-[#059669]">
               Bertumbuh Bersama Komunitas
             </h2>
           </div>
@@ -913,7 +925,7 @@ export default function HomePage() {
               <div
                 key={stat.id}
                 style={{ animationDelay: `${i * 0.35}s` }}
-                className={`animate-float-gentle group relative overflow-hidden rounded-3xl bg-gradient-to-br ${stat.gradient} p-4 text-white shadow-[0_10px_24px_rgba(6,78,59,0.18)] transition-all duration-300 hover:-translate-y-1.5`}
+                className={`animate-float-gentle group relative overflow-hidden rounded-3xl bg-gradient-to-br ${stat.gradient} p-4 text-white shadow-[0_10px_24px_rgba(16,185,129,0.18)] transition-all duration-300 hover:-translate-y-1.5`}
               >
                 <span className="pointer-events-none select-none absolute -bottom-2 -right-1 text-4xl font-extrabold text-white/12 leading-none">
                   {stat.watermark}
@@ -954,10 +966,10 @@ export default function HomePage() {
         <section id="sejarah" className="mb-10">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-3.5">
             <div>
-              <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#047857] mb-0.5">
+              <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#059669] mb-0.5">
                 Perjalanan Kami
               </p>
-              <h2 className="text-xl sm:text-2xl font-extrabold tracking-[-0.02em] text-[#053326]">
+              <h2 className="text-xl sm:text-2xl font-extrabold tracking-[-0.02em] text-[#059669]">
                 Jejak Grow Bareng (2021–2027)
               </h2>
             </div>
@@ -965,14 +977,14 @@ export default function HomePage() {
               <button
                 type="button"
                 onClick={() => slideJourney("prev")}
-                className="px-3.5 py-1.5 rounded-full bg-[#047857] hover:bg-[#065F46] text-[11px] font-bold text-white shadow-sm cursor-pointer"
+                className="px-3.5 py-1.5 rounded-full bg-[#10B981] hover:bg-[#059669] text-[11px] font-bold text-white shadow-sm cursor-pointer"
               >
                 Sebelumnya
               </button>
               <button
                 type="button"
                 onClick={() => slideJourney("next")}
-                className="px-3.5 py-1.5 rounded-full bg-[#047857] hover:bg-[#065F46] text-[11px] font-bold text-white shadow-sm cursor-pointer"
+                className="px-3.5 py-1.5 rounded-full bg-[#10B981] hover:bg-[#059669] text-[11px] font-bold text-white shadow-sm cursor-pointer"
               >
                 Berikutnya
               </button>
@@ -996,10 +1008,10 @@ export default function HomePage() {
                 >
                   {item.year}
                 </span>
-                <h3 className="text-sm sm:text-base font-extrabold text-[#053326] mt-2.5 leading-snug">
+                <h3 className="text-sm sm:text-base font-extrabold text-[#065F46] mt-2.5 leading-snug">
                   {item.title}
                 </h3>
-                <p className="text-[11px] sm:text-xs text-[#134E3A]/85 mt-1 leading-relaxed font-medium">
+                <p className="text-[11px] sm:text-xs text-[#047857]/85 mt-1 leading-relaxed font-medium">
                   {item.desc}
                 </p>
               </article>
@@ -1010,10 +1022,10 @@ export default function HomePage() {
         {/* KOLABORASI */}
         <section id="kolaborasi">
           <div className="mb-3.5">
-            <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#047857] mb-0.5">
+            <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#059669] mb-0.5">
               Kolaborasi
             </p>
-            <h2 className="text-xl sm:text-2xl font-extrabold tracking-[-0.02em] text-[#053326]">
+            <h2 className="text-xl sm:text-2xl font-extrabold tracking-[-0.02em] text-[#059669]">
               Kolaborasi Kami
             </h2>
           </div>
@@ -1022,7 +1034,7 @@ export default function HomePage() {
             {KOLABORASI_PARTNERS.map((partner) => (
               <div
                 key={partner}
-                className="flex items-center justify-center text-center rounded-2xl border border-emerald-200/90 bg-white/85 px-3 py-3 text-xs sm:text-sm font-bold text-[#064E3B] shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-emerald-400"
+                className="flex items-center justify-center text-center rounded-2xl border border-emerald-200/90 bg-white/85 px-3 py-3 text-xs sm:text-sm font-bold text-[#059669] shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-emerald-400"
               >
                 {partner}
               </div>
@@ -1034,7 +1046,7 @@ export default function HomePage() {
       {/* MODAL DETAIL POSTER */}
       {activeCollection && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-[#053326]/50 backdrop-blur-sm p-4"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#065F46]/45 backdrop-blur-sm p-4"
           onClick={() => setActiveCollection(null)}
         >
           <div
@@ -1054,37 +1066,37 @@ export default function HomePage() {
               <div className="md:col-span-7 p-6 sm:p-8 flex flex-col justify-between">
                 <div>
                   <div className="flex items-start justify-between gap-3 mb-4">
-                    <span className="text-[11px] font-bold uppercase tracking-[0.12em] bg-[#047857] text-white px-3 py-1 rounded-full">
+                    <span className="text-[11px] font-bold uppercase tracking-[0.12em] bg-[#10B981] text-white px-3 py-1 rounded-full">
                       {activeCollection.tag}
                     </span>
                     <button
                       type="button"
                       onClick={() => setActiveCollection(null)}
-                      className="text-xs font-bold px-3.5 py-1.5 rounded-full bg-white border border-emerald-200 text-[#064E3B] cursor-pointer"
+                      className="text-xs font-bold px-3.5 py-1.5 rounded-full bg-white border border-emerald-200 text-[#059669] cursor-pointer"
                     >
                       Tutup
                     </button>
                   </div>
-                  <h3 className="text-2xl font-extrabold text-[#053326]">
+                  <h3 className="text-2xl font-extrabold text-[#065F46]">
                     {activeCollection.title}
                   </h3>
-                  <p className="text-sm text-[#134E3A]/90 leading-relaxed mt-3 font-medium">
+                  <p className="text-sm text-[#047857]/90 leading-relaxed mt-3 font-medium">
                     {activeCollection.fullDescription}
                   </p>
                   <div className="mt-5 space-y-2 text-xs border-t border-emerald-200/80 pt-4">
                     <div className="flex justify-between">
-                      <span className="text-[#134E3A]/70 font-medium">
+                      <span className="text-[#047857]/75 font-medium">
                         Jadwal
                       </span>
-                      <span className="font-bold text-[#053326]">
+                      <span className="font-bold text-[#065F46]">
                         {activeCollection.date}
                       </span>
                     </div>
                     <div className="flex justify-between">
-                      <span className="text-[#134E3A]/70 font-medium">
+                      <span className="text-[#047857]/75 font-medium">
                         Lokasi
                       </span>
-                      <span className="font-bold text-[#053326]">
+                      <span className="font-bold text-[#065F46]">
                         {activeCollection.location}
                       </span>
                     </div>
