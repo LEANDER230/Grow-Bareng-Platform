@@ -12,7 +12,7 @@ const plusJakartaSans = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "Grow Bareng | Ekosistem Komunitas & Pertumbuhan Anak Muda",
+  title: "Grow Bareng | Self Development Community",
   description:
     "Berani mulai, tumbuh bareng, bangun masa depan. Temukan ruang tumbuhmu di Baca Bareng Club, Hours & Miles, dan Berani Mulai Festival.",
 };
