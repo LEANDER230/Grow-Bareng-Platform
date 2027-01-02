@@ -331,7 +331,7 @@ export default function DigitalDetoxPage() {
             Salurkan lewat program Donasi Buku Baca Bareng Club untuk sesi baca bersama dan apresiasi peserta di acara berikutnya.
           </p>
           <a
-            href="https://wa.me/628569057352?text=Halo%20Kak%2C%20saya%20ingin%20tanya%20info%20Donasi%20Buku%20Baca%20Bareng%20Club."
+            href="https://wa.me/6285694057352?text=Halo%20Kak%2C%20saya%20ingin%20tanya%20info%20Donasi%20Buku%20Baca%20Bareng%20Club."
             target="_blank"
             rel="noopener noreferrer"
             className="mt-5 inline-flex items-center justify-center rounded-2xl bg-white hover:bg-sky-50 text-[#0369A1] px-6 py-3 text-xs sm:text-sm font-extrabold shadow-sm transition-all hover:-translate-y-0.5 active:scale-95"
