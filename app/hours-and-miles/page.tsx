@@ -464,22 +464,28 @@ export default function HoursAndMilesPage() {
             opacity: 0;
           }
         }
-        @keyframes mistSlide {
-          0%, 100% {
-            transform: translate3d(-3%, 0, 0);
-            opacity: 0.25;
-          }
-          50% {
-            transform: translate3d(3%, 0, 0);
-            opacity: 0.42;
-          }
-        }
         @keyframes trackDashMove {
           0% {
             stroke-dashoffset: 0;
           }
           100% {
             stroke-dashoffset: -120;
+          }
+        }
+        @keyframes ridgeDashFlow {
+          0% {
+            stroke-dashoffset: 0;
+          }
+          100% {
+            stroke-dashoffset: -160;
+          }
+        }
+        @keyframes starTwinkle {
+          0%, 100% {
+            opacity: 0.25;
+          }
+          50% {
+            opacity: 0.9;
           }
         }
         @keyframes tabReveal {
@@ -532,11 +538,14 @@ export default function HoursAndMilesPage() {
         .animate-pin-ring {
           animation: pinPulseRing 1.9s ease-out infinite;
         }
-        .animate-mist {
-          animation: mistSlide 24s ease-in-out infinite;
-        }
         .animate-track-dash {
           animation: trackDashMove 9s linear infinite;
+        }
+        .animate-ridge-dash {
+          animation: ridgeDashFlow 12s linear infinite;
+        }
+        .animate-star-twinkle {
+          animation: starTwinkle 3.8s ease-in-out infinite;
         }
         .animate-tab-in {
           animation: tabReveal 0.25s ease-out both;
@@ -553,7 +562,7 @@ export default function HoursAndMilesPage() {
         }
       `}</style>
 
-      {/* ==================== 3 LATAR BELAKANG DINAMIS (SMOOTH 60FPS) ==================== */}
+      {/* ==================== 3 LATAR BELAKANG DINAMIS (SUPER SMOOTH 60FPS) ==================== */}
       <div
         className="pointer-events-none fixed inset-0 overflow-hidden z-0 transform-gpu"
         style={{ contain: "strict" }}
@@ -593,72 +602,74 @@ export default function HoursAndMilesPage() {
           </svg>
         </div>
 
-        {/* TEMA 2: BACK TO NATURE */}
+        {/* TEMA 2: BACK TO NATURE (SUPER SMOOTH 60FPS + GARIS PUNGGUNGAN BERGERAK ALA RUNNING) */}
         <div
-          className={`absolute inset-0 transition-opacity duration-700 ${
+          className={`absolute inset-0 transition-opacity duration-700 will-change-[opacity] ${
             isNature ? "opacity-100" : "opacity-0"
           }`}
           style={{
             background:
-              "radial-gradient(ellipse 80% 45% at 50% 62%, rgba(52,211,153,0.2) 0%, rgba(10,66,48,0.12) 45%, transparent 72%), linear-gradient(180deg, #031c14 0%, #063123 42%, #0a4230 70%, #031811 100%)",
+              "radial-gradient(ellipse 75% 45% at 50% 28%, rgba(52,211,153,0.16) 0%, transparent 65%), linear-gradient(180deg, #031c14 0%, #052b1f 52%, #02140e 100%)",
           }}
         >
           <svg
-            className="absolute inset-x-0 bottom-0 w-full h-[58vh] min-h-[340px] transform-gpu"
-            viewBox="0 0 1440 420"
+            className="absolute inset-0 w-full h-full opacity-90 transform-gpu"
+            viewBox="0 0 1440 900"
             preserveAspectRatio="xMidYMax slice"
             aria-hidden="true"
           >
-            <defs>
-              <linearGradient id="mtnBack" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stopColor="#1b6b50" stopOpacity="0.65" />
-                <stop offset="100%" stopColor="#083022" stopOpacity="0.96" />
-              </linearGradient>
-              <linearGradient id="mtnMid" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stopColor="#104a36" stopOpacity="0.9" />
-                <stop offset="100%" stopColor="#052118" stopOpacity="1" />
-              </linearGradient>
-              <linearGradient id="mtnNear" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stopColor="#082e21" stopOpacity="0.97" />
-                <stop offset="100%" stopColor="#02140e" stopOpacity="1" />
-              </linearGradient>
-              <linearGradient id="valleyMist" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stopColor="#6EE7B7" stopOpacity="0" />
-                <stop offset="50%" stopColor="#6EE7B7" stopOpacity="0.1" />
-                <stop offset="100%" stopColor="#6EE7B7" stopOpacity="0" />
-              </linearGradient>
-            </defs>
+            {/* Bintang / titik embun langit tipis */}
+            <circle cx="180" cy="140" r="1.5" fill="#A7F3D0" className="animate-star-twinkle" />
+            <circle cx="420" cy="210" r="1.2" fill="#6EE7B7" className="animate-star-twinkle" style={{ animationDelay: "1.1s" }} />
+            <circle cx="760" cy="110" r="1.6" fill="#A7F3D0" className="animate-star-twinkle" style={{ animationDelay: "0.5s" }} />
+            <circle cx="1050" cy="190" r="1.3" fill="#6EE7B7" className="animate-star-twinkle" style={{ animationDelay: "1.9s" }} />
+            <circle cx="1280" cy="125" r="1.5" fill="#A7F3D0" className="animate-star-twinkle" style={{ animationDelay: "0.8s" }} />
 
+            {/* Siluet Gunung Belakang (Flat solid ultra-ringan 60fps) */}
             <path
-              fill="url(#mtnBack)"
-              d="M0,295 L140,210 L260,255 L440,145 L610,225 L790,118 L960,210 L1140,132 L1300,205 L1440,165 L1440,420 L0,420 Z"
+              fill="#0c3d2d"
+              fillOpacity="0.55"
+              d="M0,740 L160,600 L310,670 L490,510 L690,635 L880,475 L1080,610 L1270,505 L1440,590 L1440,900 L0,900 Z"
+            />
+            {/* Garis punggungan bergerak halus (seperti Running & Networking) */}
+            <path
+              d="M0,740 L160,600 L310,670 L490,510 L690,635 L880,475 L1080,610 L1270,505 L1440,590"
+              fill="none"
+              stroke="#6EE7B7"
+              strokeOpacity="0.42"
+              strokeWidth="1.8"
+              strokeDasharray="10 14"
+              className="animate-ridge-dash"
+            />
+
+            {/* Siluet Gunung Tengah */}
+            <path
+              fill="#072c20"
+              fillOpacity="0.88"
+              d="M0,780 L210,655 L410,735 L630,585 L850,705 L1070,565 L1290,685 L1440,625 L1440,900 L0,900 Z"
+            />
+            {/* Garis kontur mengalir di lapis tengah */}
+            <path
+              d="M0,780 L210,655 L410,735 L630,585 L850,705 L1070,565 L1290,685 L1440,625"
+              fill="none"
+              stroke="#34D399"
+              strokeOpacity="0.32"
+              strokeWidth="1.5"
+              strokeDasharray="7 12"
+              className="animate-track-dash"
+            />
+
+            {/* Siluet Depan */}
+            <path
+              fill="#031a12"
+              d="M0,825 C280,740 540,835 840,750 C1120,675 1300,775 1440,735 L1440,900 L0,900 Z"
             />
             <path
+              d="M0,825 C280,740 540,835 840,750 C1120,675 1300,775 1440,735"
               fill="none"
               stroke="#A7F3D0"
-              strokeOpacity="0.2"
+              strokeOpacity="0.18"
               strokeWidth="1.2"
-              d="M0,295 L140,210 L260,255 L440,145 L610,225 L790,118 L960,210 L1140,132 L1300,205 L1440,165"
-            />
-            <rect
-              className="animate-mist will-change-transform"
-              x="-60"
-              y="185"
-              width="1560"
-              height="110"
-              fill="url(#valleyMist)"
-            />
-            <path
-              fill="url(#mtnMid)"
-              d="M0,315 L190,238 L370,290 L555,192 L740,275 L940,180 L1120,258 L1285,208 L1440,250 L1440,420 L0,420 Z"
-            />
-            <path
-              fill="url(#mtnNear)"
-              d="M0,348 C220,278 440,342 690,282 C930,224 1180,322 1440,276 L1440,420 L0,420 Z"
-            />
-            <path
-              fill="#02140e"
-              d="M0,378 C290,330 560,392 860,348 C1130,308 1310,360 1440,338 L1440,420 L0,420 Z"
             />
           </svg>
         </div>
@@ -987,25 +998,16 @@ export default function HoursAndMilesPage() {
                         </animateMotion>
 
                         {isRunning ? (
-                          /* Siluet Pelari (Sprinter Pose Proporsional) */
                           <g transform="translate(-14, -24)" className="animate-run-bounce">
-                            {/* Speed lines */}
                             <path d="M1 8 H5 M0 12 H4" stroke="#F472B6" strokeWidth="1.2" strokeLinecap="round" opacity="0.85" />
-                            {/* Kepala */}
                             <circle cx="16.5" cy="4" r="2.1" fill="#FDE68A" />
-                            {/* Tubuh condong ke depan */}
                             <path d="M14.5 7 L10.5 13.5" stroke="#FBBF24" strokeWidth="2.4" strokeLinecap="round" />
-                            {/* Lengan depan terangkat */}
                             <path d="M13.8 8 L17.5 10.5 L19.5 8" stroke="#FDE68A" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
-                            {/* Lengan belakang mengayun */}
                             <path d="M13.8 8 L9.5 9.5 L7.5 12" stroke="#FDE68A" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
-                            {/* Kaki depan menekuk */}
                             <path d="M10.5 13.5 L15 15.5 L16 20.5" stroke="#FBBF24" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-                            {/* Kaki belakang mendorong lurus */}
                             <path d="M10.5 13.5 L7 17 L4 19.5" stroke="#FBBF24" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
                           </g>
                         ) : (
-                          /* Siluet Pendaki dengan Daypack & Trekking Pole */
                           <g transform="translate(-10, -25)" className="animate-hike-step">
                             <circle cx="11" cy="4" r="1.9" fill="#A7F3D0" />
                             <rect x="6" y="7.5" width="3.5" height="6" rx="1" fill="#6EE7B7" opacity="0.95" />
@@ -1028,7 +1030,7 @@ export default function HoursAndMilesPage() {
                     </svg>
                   </div>
 
-                  {/* Meeting Point & Destinasi dengan Animasi Rapi di Dalam Kotak */}
+                  {/* Meeting Point & Destinasi */}
                   <div className="grid grid-cols-2 gap-2.5 text-xs">
                     <a
                       href={selectedEvent.meetingPoint.url}
@@ -1163,7 +1165,7 @@ export default function HoursAndMilesPage() {
                 </div>
               </div>
 
-              {/* Kartu Tanya CP Fikri dengan Animasi Online Pulse & Hover Glow */}
+              {/* Kartu Tanya CP Fikri */}
               <a
                 href={getFikriWhatsAppUrl()}
                 target="_blank"
