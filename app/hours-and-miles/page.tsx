@@ -7,12 +7,7 @@ import { fileToPayload, submitToSheet } from "../lib/submitRegistration";
 
 const CP_FIKRI_WA = "6289638689825";
 const WA_GROUP_URL = "https://bit.ly/hoursnmiles";
-
-const EVENT_OPTIONS = [
-  "Back to Nature: Explore Kawah Ratu (9 Jan 2027)",
-  "Running & Networking (Mingguan)",
-  "Back to Nature: Sari Ater Hot Spring",
-];
+const ACTIVE_EVENT = "Back to Nature: Explore Kawah Ratu (9 Jan 2027)";
 
 const BENEFITS = [
   "Transport Pulang Pergi",
@@ -47,7 +42,6 @@ export default function HoursAndMilesPage() {
   const [infoTab, setInfoTab] = useState<"benefit" | "rundown" | "pack">("benefit");
   const [step, setStep] = useState<1 | 2>(1);
 
-  const [eventChoice, setEventChoice] = useState(EVENT_OPTIONS[0]);
   const [fullName, setFullName] = useState("");
   const [email, setEmail] = useState("");
   const [whatsapp, setWhatsapp] = useState("");
@@ -60,11 +54,9 @@ export default function HoursAndMilesPage() {
   const [submitted, setSubmitted] = useState(false);
   const [errorMsg, setErrorMsg] = useState("");
 
-  const isKawahRatu = eventChoice.includes("Kawah Ratu");
-
   function getFikriWhatsAppUrl() {
     const participantName = fullName.trim() || "Calon Peserta";
-    const message = `Halo Kak Fikri (Hours & Miles), saya ${participantName}. Saya sudah mendaftar ${eventChoice}, mau konfirmasi pendaftaran saya.`;
+    const message = `Halo Kak Fikri (Hours & Miles), saya ${participantName}. Saya sudah mendaftar ${ACTIVE_EVENT}, mau konfirmasi pendaftaran saya.`;
     return `https://wa.me/${CP_FIKRI_WA}?text=${encodeURIComponent(message)}`;
   }
 
@@ -99,7 +91,7 @@ export default function HoursAndMilesPage() {
         email,
         whatsapp,
         sumberInfo: instagram || "-",
-        harapan: eventChoice,
+        harapan: ACTIVE_EVENT,
         detailBuku: emergencyContact ? `Kontak Darurat: ${emergencyContact}` : "-",
         paymentFile: paymentPayload,
       });
@@ -124,7 +116,7 @@ export default function HoursAndMilesPage() {
         <div className="absolute top-[50%] -right-24 w-[26rem] h-[26rem] rounded-full bg-[#00657F]/20 blur-[120px]" />
       </div>
 
-      {/* Loading Overlay Simple */}
+      {/* Loading Overlay */}
       {loading && (
         <div className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
           <div className="bg-[#06291E] border border-white/15 rounded-3xl p-7 max-w-xs w-full text-center shadow-2xl">
@@ -139,14 +131,14 @@ export default function HoursAndMilesPage() {
         {/* Kembali */}
         <Link
           href="/"
-          className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#6EE7B7] hover:text-white transition-colors mb-5"
+          className="inline-flex items-center text-xs font-semibold text-[#6EE7B7] hover:text-white transition-colors mb-5"
         >
-          <span>Kembali ke Beranda</span>
+          Kembali ke Beranda
         </Link>
 
-        {/* Header Compact */}
+        {/* Header dengan Logo Besar & Proporsional */}
         <header className="mb-7">
-          <div className="h-12 flex items-center mb-3 [&>*]:h-10 [&>*]:w-auto [&>*]:object-contain">
+          <div className="min-h-[64px] sm:min-h-[80px] flex items-center mb-3 [&>*]:h-16 sm:[&>*]:h-20 [&>*]:w-auto [&>*]:max-w-[260px] [&>*]:object-contain [&>*]:shrink-0">
             <HoursAndMilesLogo size="lg" />
           </div>
           <h1 className="text-2xl sm:text-4xl font-bold tracking-tight text-white">
@@ -157,14 +149,14 @@ export default function HoursAndMilesPage() {
           </p>
         </header>
 
-        {/* Layout 2 Kolom Compact di Desktop, 1 Kolom di HP */}
+        {/* Layout 2 Kolom Compact */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
-          {/* KOLOM KIRI: INFO RINGKAS EXPLORE KAWAH RATU (DENGAN TAB) */}
+          {/* KOLOM KIRI: INFO RINGKAS EXPLORE KAWAH RATU */}
           <aside className="lg:col-span-5 bg-white/[0.06] border border-white/[0.1] backdrop-blur-xl rounded-3xl p-5 sm:p-6">
             <div className="flex items-start justify-between gap-3 pb-4 border-b border-white/10">
               <div>
                 <span className="inline-block text-[10px] font-bold uppercase tracking-wider text-amber-200 bg-amber-400/15 border border-amber-300/30 px-2.5 py-0.5 rounded-full mb-2">
-                  Open Trip Max 20 Orang
+                  Back to Nature • Max 20 Orang
                 </span>
                 <h2 className="text-lg font-bold text-white leading-snug">
                   Explore Kawah Ratu
@@ -179,7 +171,7 @@ export default function HoursAndMilesPage() {
               </div>
             </div>
 
-            <div className="grid grid-cols-2 gap-2.5 py-4 border-b border-white/10 text-xs">
+            <div className="grid grid-cols-2 gap-2.5 py-3.5 border-b border-white/10 text-xs">
               <div>
                 <p className="text-white/50 text-[11px]">Meeting Point</p>
                 <p className="font-semibold text-white mt-0.5">Shelter Grab Gate 8</p>
@@ -192,8 +184,8 @@ export default function HoursAndMilesPage() {
               </div>
             </div>
 
-            {/* Tab Info biar tidak kepanjangan */}
-            <div className="mt-4 flex gap-1.5 bg-black/20 p-1 rounded-xl">
+            {/* Tab Info */}
+            <div className="mt-3.5 flex gap-1.5 bg-black/20 p-1 rounded-xl">
               {[
                 { id: "benefit", label: "Benefit" },
                 { id: "rundown", label: "Rundown" },
@@ -214,16 +206,20 @@ export default function HoursAndMilesPage() {
               ))}
             </div>
 
-            <div className="mt-4 min-h-[150px]">
+            {/* Isi Tab — Tanpa min-h agar compact & pas */}
+            <div className="mt-3.5">
               {infoTab === "benefit" && (
-                <ul className="space-y-2 text-xs text-white/85">
+                <div className="flex flex-wrap gap-1.5">
                   {BENEFITS.map((item) => (
-                    <li key={item} className="flex items-center gap-2.5">
+                    <span
+                      key={item}
+                      className="inline-flex items-center gap-1.5 text-xs font-medium bg-white/[0.06] border border-white/10 text-white/90 px-3 py-1.5 rounded-full"
+                    >
                       <span className="w-1.5 h-1.5 rounded-full bg-[#34D399] shrink-0" />
                       <span>{item}</span>
-                    </li>
+                    </span>
                   ))}
-                </ul>
+                </div>
               )}
 
               {infoTab === "rundown" && (
@@ -248,20 +244,20 @@ export default function HoursAndMilesPage() {
                     {STARTER_PACK.map((item) => (
                       <span
                         key={item}
-                        className="text-[11px] font-medium bg-white/[0.07] border border-white/10 text-white/85 px-2.5 py-1 rounded-full"
+                        className="text-xs font-medium bg-white/[0.06] border border-white/10 text-white/90 px-3 py-1.5 rounded-full"
                       >
                         {item}
                       </span>
                     ))}
                   </div>
-                  <p className="text-[11px] text-white/50 mt-3 leading-relaxed">
+                  <p className="text-[11px] text-white/50 mt-2.5 leading-relaxed">
                     Obat-obatan sederhana dan starter pack di atas menjadi tanggung jawab masing-masing peserta.
                   </p>
                 </div>
               )}
             </div>
 
-            <div className="mt-5 pt-4 border-t border-white/10 flex flex-col gap-2">
+            <div className="mt-4 pt-3.5 border-t border-white/10 flex flex-col gap-2">
               <a
                 href={WA_GROUP_URL}
                 target="_blank"
@@ -274,7 +270,7 @@ export default function HoursAndMilesPage() {
                 href={getFikriWhatsAppUrl()}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full py-2 text-center text-[11px] font-medium text-[#6EE7B7] hover:text-white transition"
+                className="w-full py-1.5 text-center text-[11px] font-medium text-[#6EE7B7] hover:text-white transition"
               >
                 Tanya CP Fikri (+62 896-3868-9825)
               </a>
@@ -300,7 +296,7 @@ export default function HoursAndMilesPage() {
                   Pendaftaran Berhasil, {fullName}!
                 </h2>
                 <p className="text-xs sm:text-sm text-white/70 mt-2 max-w-sm mx-auto leading-relaxed">
-                  Data dan bukti transfer untuk <strong className="text-white">{eventChoice}</strong> sudah masuk ke sistem. Silakan gabung ke grup WhatsApp untuk info selanjutnya.
+                  Data dan bukti transfer untuk <strong className="text-white">{ACTIVE_EVENT}</strong> sudah masuk ke sistem. Silakan gabung ke grup WhatsApp untuk info selanjutnya.
                 </p>
 
                 <div className="mt-6 flex flex-col gap-2.5 max-w-xs mx-auto">
@@ -340,21 +336,11 @@ export default function HoursAndMilesPage() {
 
                 {step === 1 && (
                   <form onSubmit={goToStep2} className="space-y-3.5">
-                    <div>
-                      <label className="block text-xs font-semibold text-white/90 mb-1.5">
-                        Pilih Event
-                      </label>
-                      <select
-                        value={eventChoice}
-                        onChange={(e) => setEventChoice(e.target.value)}
-                        className="w-full rounded-xl border border-white/15 bg-[#082E23] px-3.5 py-2.5 text-sm text-white focus:border-[#34D399] focus:outline-none"
-                      >
-                        {EVENT_OPTIONS.map((opt) => (
-                          <option key={opt} value={opt} className="bg-[#06291E]">
-                            {opt}
-                          </option>
-                        ))}
-                      </select>
+                    <div className="rounded-xl bg-[#00B37E]/15 border border-[#34D399]/30 px-3.5 py-2.5">
+                      <p className="text-[11px] text-[#6EE7B7] font-medium">Event Terdaftar</p>
+                      <p className="text-xs sm:text-sm font-bold text-white mt-0.5">
+                        {ACTIVE_EVENT}
+                      </p>
                     </div>
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
@@ -458,7 +444,7 @@ export default function HoursAndMilesPage() {
                   <div className="space-y-4">
                     <div className="bg-white/[0.05] border border-white/10 rounded-2xl p-4 text-center">
                       <p className="text-xs font-bold text-[#6EE7B7] mb-1">
-                        {isKawahRatu ? "Total Biaya: Rp190.000" : "Pembayaran QRIS"}
+                        Total Biaya: Rp190.000
                       </p>
                       <p className="text-xs text-white/70 max-w-sm mx-auto">
                         Scan QRIS resmi Grow Bareng Payments di bawah ini lalu unggah bukti transfernya.
@@ -488,7 +474,7 @@ export default function HoursAndMilesPage() {
                       ) : (
                         <div>
                           <p className="text-xs font-bold text-white">
-                            {isKawahRatu ? "Unggah Bukti Transfer Rp190.000" : "Unggah Bukti Transfer"}
+                            Unggah Bukti Transfer Rp190.000
                           </p>
                           <p className="text-[11px] text-white/50 mt-0.5">JPG, PNG, atau PDF</p>
                         </div>
