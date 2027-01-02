@@ -46,7 +46,7 @@ const EVENT_LIST: HmEvent[] = [
     price: "Rp190.000",
     rawPrice: "190000",
     isFree: false,
-    tag: "Cocok untuk Pemula",
+    tag: "",
     meetingPoint: {
       title: "Gate 8 Grab",
       sub: "Alun-alun Bogor",
@@ -438,10 +438,10 @@ export default function HoursAndMilesPage() {
         }
         @keyframes runBounce {
           0%, 100% {
-            transform: translateY(0px) rotate(12deg);
+            transform: translateY(0px);
           }
           50% {
-            transform: translateY(-3px) rotate(16deg);
+            transform: translateY(-3px);
           }
         }
         @keyframes softGlowScale {
@@ -450,17 +450,17 @@ export default function HoursAndMilesPage() {
             opacity: 0.9;
           }
           50% {
-            transform: scale(1.08);
+            transform: scale(1.1);
             opacity: 1;
           }
         }
         @keyframes pinPulseRing {
           0% {
             transform: scale(0.75);
-            opacity: 0.65;
+            opacity: 0.7;
           }
           100% {
-            transform: scale(1.35);
+            transform: scale(1.4);
             opacity: 0;
           }
         }
@@ -508,19 +508,29 @@ export default function HoursAndMilesPage() {
             background-position: 200% 50%;
           }
         }
+        @keyframes cpOnlinePulse {
+          0%, 100% {
+            transform: scale(1);
+            opacity: 1;
+          }
+          50% {
+            transform: scale(1.25);
+            opacity: 0.7;
+          }
+        }
         .animate-hike-step {
           animation: hikeStep 0.5s ease-in-out infinite;
           transform-origin: center;
         }
         .animate-run-bounce {
-          animation: runBounce 0.36s ease-in-out infinite;
+          animation: runBounce 0.34s ease-in-out infinite;
           transform-origin: center;
         }
         .animate-soft-scale {
-          animation: softGlowScale 2.4s ease-in-out infinite;
+          animation: softGlowScale 2.2s ease-in-out infinite;
         }
         .animate-pin-ring {
-          animation: pinPulseRing 2s ease-out infinite;
+          animation: pinPulseRing 1.9s ease-out infinite;
         }
         .animate-mist {
           animation: mistSlide 24s ease-in-out infinite;
@@ -537,6 +547,9 @@ export default function HoursAndMilesPage() {
         .animate-quota-bar {
           background-size: 200% 100%;
           animation: quotaBarFlow 3.5s linear infinite;
+        }
+        .animate-cp-pulse {
+          animation: cpOnlinePulse 2s ease-in-out infinite;
         }
       `}</style>
 
@@ -749,15 +762,15 @@ export default function HoursAndMilesPage() {
             <HoursAndMilesLogo size="lg" />
           </div>
           <p className="text-sm text-white/80 max-w-xl leading-relaxed mt-1">
-            Dua pilihan aktivitas seru bareng circle baru. Pilih pengalaman yang kamu mau di bawah ini—latar belakang dan info langsung menyesuaikan.
+            Dua pilihan aktivitas seru bareng circle baru. Pilih yang kamu mau untuk melihat detail info dan mendaftar.
           </p>
         </header>
 
-        {/* 2 PILIHAN PILAR UTAMA */}
+        {/* 2 PILIHAN AKTIVITAS */}
         <section className="mb-6">
           <div className="flex items-center justify-between mb-2.5">
             <h2 className="text-xs font-semibold uppercase tracking-wider text-white/65">
-              Pilih Pilar Aktivitas
+              Pilih Aktivitas
             </h2>
             {activePillar !== null && (
               <button
@@ -806,9 +819,11 @@ export default function HoursAndMilesPage() {
                       >
                         {isOpen ? "Tersedia" : "Belum Dibuka"}
                       </span>
-                      <span className="text-[10px] font-medium px-2 py-0.5 rounded-md bg-white/[0.08] text-white/85">
-                        {ev.tag}
-                      </span>
+                      {ev.tag && (
+                        <span className="text-[10px] font-medium px-2 py-0.5 rounded-md bg-white/[0.08] text-white/85">
+                          {ev.tag}
+                        </span>
+                      )}
                     </div>
                     <span className="text-xs font-semibold text-white tabular-nums shrink-0">
                       {ev.price}
@@ -839,11 +854,11 @@ export default function HoursAndMilesPage() {
           )}
         </section>
 
-        {/* TAMPILAN SAAT BELUM MEMILIH PILAR */}
+        {/* TAMPILAN SAAT BELUM MEMILIH */}
         {activePillar === null && (
           <div className="animate-tab-in rounded-2xl border border-white/10 bg-black/25 p-8 text-center">
             <p className="text-sm font-semibold text-white/90">
-              Pilih salah satu pilar di atas untuk mulai
+              Pilih salah satu aktivitas di atas untuk mulai
             </p>
             <p className="text-xs text-white/55 mt-1 max-w-md mx-auto leading-relaxed">
               Pilih <strong className="text-[#6EE7B7]">Back to Nature</strong> untuk trip alam pegunungan atau <strong className="text-amber-300">Running &amp; Networking</strong> untuk sesi lari santai di GBK.
@@ -918,7 +933,7 @@ export default function HoursAndMilesPage() {
                   </div>
                 </div>
 
-                {/* Rute Pendakian / Lari dengan Karakter Sesuai Tema */}
+                {/* Rute Pendakian / Lari */}
                 <div className="py-4 border-b border-white/10">
                   <div className="flex items-center justify-between text-[10px] font-semibold uppercase tracking-wider mb-1 px-1">
                     <span className={isRunning ? "text-amber-300" : "text-[#6EE7B7]"}>Start</span>
@@ -961,7 +976,7 @@ export default function HoursAndMilesPage() {
                       />
                       <g>
                         <animateMotion
-                          dur={isRunning ? "3.8s" : "5s"}
+                          dur={isRunning ? "3.4s" : "5s"}
                           repeatCount="indefinite"
                           rotate="0"
                           keyPoints="0;1"
@@ -972,17 +987,22 @@ export default function HoursAndMilesPage() {
                         </animateMotion>
 
                         {isRunning ? (
-                          /* Siluet Pelari (Runner) tanpa ransel & tanpa tongkat */
-                          <g transform="translate(-10, -23)" className="animate-run-bounce">
-                            <circle cx="12" cy="4" r="2.1" fill="#FDE68A" />
-                            <path
-                              d="M11 7 L9.5 13 M9.5 13 L14.5 15 L15.5 20 M9.5 13 L5.5 15.5 L3.5 19 M10.5 8.5 L14.5 10.5 L16 8.5 M10.5 8.5 L7 10.5 L5.5 9"
-                              stroke="#FBBF24"
-                              strokeWidth="1.9"
-                              strokeLinecap="round"
-                              strokeLinejoin="round"
-                            />
-                            <path d="M2 10 H4.5 M1 13 H3.5" stroke="#F472B6" strokeWidth="1.2" strokeLinecap="round" opacity="0.8" />
+                          /* Siluet Pelari (Sprinter Pose Proporsional) */
+                          <g transform="translate(-14, -24)" className="animate-run-bounce">
+                            {/* Speed lines */}
+                            <path d="M1 8 H5 M0 12 H4" stroke="#F472B6" strokeWidth="1.2" strokeLinecap="round" opacity="0.85" />
+                            {/* Kepala */}
+                            <circle cx="16.5" cy="4" r="2.1" fill="#FDE68A" />
+                            {/* Tubuh condong ke depan */}
+                            <path d="M14.5 7 L10.5 13.5" stroke="#FBBF24" strokeWidth="2.4" strokeLinecap="round" />
+                            {/* Lengan depan terangkat */}
+                            <path d="M13.8 8 L17.5 10.5 L19.5 8" stroke="#FDE68A" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
+                            {/* Lengan belakang mengayun */}
+                            <path d="M13.8 8 L9.5 9.5 L7.5 12" stroke="#FDE68A" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
+                            {/* Kaki depan menekuk */}
+                            <path d="M10.5 13.5 L15 15.5 L16 20.5" stroke="#FBBF24" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                            {/* Kaki belakang mendorong lurus */}
+                            <path d="M10.5 13.5 L7 17 L4 19.5" stroke="#FBBF24" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
                           </g>
                         ) : (
                           /* Siluet Pendaki dengan Daypack & Trekking Pole */
@@ -1008,17 +1028,17 @@ export default function HoursAndMilesPage() {
                     </svg>
                   </div>
 
-                  {/* Meeting Point & Destinasi */}
+                  {/* Meeting Point & Destinasi dengan Animasi Rapi di Dalam Kotak */}
                   <div className="grid grid-cols-2 gap-2.5 text-xs">
                     <a
                       href={selectedEvent.meetingPoint.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="group flex items-start gap-2.5 p-2.5 rounded-xl bg-white/[0.04] hover:bg-white/[0.09] border border-white/[0.09] transition-all duration-200 hover:-translate-y-0.5 active:scale-[0.98]"
+                      className="group flex items-start gap-2.5 p-2.5 rounded-xl bg-white/[0.04] hover:bg-white/[0.09] border border-white/[0.09] hover:border-white/25 transition-all duration-200 hover:-translate-y-0.5 active:scale-[0.98]"
                     >
-                      <div className={`relative mt-0.5 flex h-7 w-7 items-center justify-center rounded-lg border shrink-0 overflow-hidden ${isRunning ? "border-amber-300/35 text-amber-300" : "border-[#34D399]/35 text-[#6EE7B7]"}`}>
+                      <div className={`relative mt-0.5 flex h-7 w-7 items-center justify-center rounded-lg border shrink-0 overflow-hidden ${isRunning ? "border-amber-300/40 text-amber-300" : "border-[#34D399]/40 text-[#6EE7B7]"}`}>
                         <span className={`animate-pin-ring absolute h-4 w-4 rounded-full border ${isRunning ? "border-amber-300" : "border-[#34D399]"}`} />
-                        <svg className="relative w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor">
+                        <svg className="relative w-3.5 h-3.5 animate-soft-scale" viewBox="0 0 24 24" fill="currentColor">
                           <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 0 1 0-5 2.5 2.5 0 0 1 0 5z" />
                         </svg>
                       </div>
@@ -1035,10 +1055,11 @@ export default function HoursAndMilesPage() {
                       href={selectedEvent.destination.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="group flex items-start gap-2.5 p-2.5 rounded-xl bg-white/[0.04] hover:bg-white/[0.09] border border-white/[0.09] transition-all duration-200 hover:-translate-y-0.5 active:scale-[0.98]"
+                      className="group flex items-start gap-2.5 p-2.5 rounded-xl bg-white/[0.04] hover:bg-white/[0.09] border border-white/[0.09] hover:border-white/25 transition-all duration-200 hover:-translate-y-0.5 active:scale-[0.98]"
                     >
-                      <div className={`relative mt-0.5 flex h-7 w-7 items-center justify-center rounded-lg border shrink-0 overflow-hidden ${isRunning ? "border-pink-300/35 text-pink-200" : "border-amber-300/35 text-amber-200"}`}>
-                        <svg className="w-3.5 h-3.5 animate-soft-scale" viewBox="0 0 24 24" fill="currentColor">
+                      <div className={`relative mt-0.5 flex h-7 w-7 items-center justify-center rounded-lg border shrink-0 overflow-hidden ${isRunning ? "border-pink-300/40 text-pink-200" : "border-amber-300/40 text-amber-200"}`}>
+                        <span className={`animate-pin-ring absolute h-4 w-4 rounded-full border ${isRunning ? "border-pink-300" : "border-amber-300"}`} />
+                        <svg className="relative w-3.5 h-3.5 animate-soft-scale" viewBox="0 0 24 24" fill="currentColor">
                           <path d="M12 2L2 19h20L12 2zm0 4.5l6.2 10.5H5.8L12 6.5z" />
                         </svg>
                       </div>
@@ -1142,28 +1163,30 @@ export default function HoursAndMilesPage() {
                 </div>
               </div>
 
-              {/* Kartu Tanya CP Fikri */}
+              {/* Kartu Tanya CP Fikri dengan Animasi Online Pulse & Hover Glow */}
               <a
                 href={getFikriWhatsAppUrl()}
                 target="_blank"
                 rel="noopener noreferrer"
                 className={`group flex items-center justify-between gap-3 border border-white/[0.12] rounded-2xl p-4 transition-all duration-200 hover:-translate-y-0.5 active:scale-[0.98] ${
-                  isRunning ? "bg-[#1a110e]/90 hover:border-amber-300/50" : "bg-[#041d15]/88 hover:border-[#34D399]/50"
+                  isRunning
+                    ? "bg-[#1a110e]/90 hover:border-amber-300/60 hover:shadow-[0_0_20px_rgba(251,191,36,0.18)]"
+                    : "bg-[#041d15]/88 hover:border-[#34D399]/60 hover:shadow-[0_0_20px_rgba(52,211,153,0.18)]"
                 }`}
               >
                 <div className="flex items-center gap-3">
                   <div className={`relative flex h-10 w-10 items-center justify-center rounded-xl border shrink-0 ${isRunning ? "bg-amber-400/15 border-amber-300/35 text-amber-300" : "bg-[#00B37E]/20 border-[#34D399]/35 text-[#6EE7B7]"}`}>
-                    <svg className="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+                    <svg className="w-5 h-5 transition-transform duration-300 group-hover:scale-110" viewBox="0 0 24 24" fill="currentColor">
                       <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.82 14.01c-.24.68-1.42 1.3-1.95 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.17-4.94-4.37-.15-.2-1.18-1.57-1.18-2.99 0-1.42.74-2.12 1.01-2.41.26-.29.58-.36.77-.36.19 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.82 2 .89 2.15.07.15.12.32.02.52-.1.2-.15.32-.29.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.29.76 1.25 1.63 2.02 1.12 1 2.06 1.31 2.35 1.46.29.15.46.12.63-.07.17-.2.73-.85.92-1.14.19-.29.39-.24.65-.15.27.1 1.69.8 1.98.94.29.15.48.22.55.34.07.12.07.7-.17 1.38z" />
                     </svg>
-                    <span className={`absolute -top-0.5 -right-0.5 flex h-2.5 w-2.5 rounded-full border-2 border-[#06291E] ${isRunning ? "bg-amber-300" : "bg-[#34D399]"}`} />
+                    <span className={`animate-cp-pulse absolute -top-0.5 -right-0.5 flex h-2.5 w-2.5 rounded-full border-2 border-[#06291E] ${isRunning ? "bg-amber-300" : "bg-[#34D399]"}`} />
                   </div>
                   <div>
                     <p className="text-xs font-semibold text-white">Tanya CP Fikri</p>
                     <p className="text-[11px] text-white/60">Fast response via WhatsApp</p>
                   </div>
                 </div>
-                <span className={`text-[11px] font-semibold border px-3 py-1.5 rounded-lg transition-colors ${isRunning ? "text-amber-200 border-amber-300/30" : "text-[#6EE7B7] border-[#34D399]/30"}`}>
+                <span className={`text-[11px] font-semibold border px-3 py-1.5 rounded-lg transition-colors ${isRunning ? "text-amber-200 border-amber-300/35 group-hover:bg-amber-400 group-hover:text-black" : "text-[#6EE7B7] border-[#34D399]/35 group-hover:bg-[#00B37E] group-hover:text-white"}`}>
                   Chat
                 </span>
               </a>
