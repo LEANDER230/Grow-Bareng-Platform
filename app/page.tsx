@@ -371,7 +371,7 @@ function PosterPlaceholderVisual({
     : "border-emerald-700/25";
 
   const bgGradient = isHM
-    ? "from-[#0E7466] via-[#0F766E] to-[#EA580C]/80"
+    ? "from-[#065F46] via-[#059669] to-[#0D9488]"
     : accent === "sky"
     ? "from-[#CBEAFE] via-[#E6F4FE] to-[#D1FAE5]"
     : accent === "amber"
@@ -618,22 +618,25 @@ export default function HomePage() {
           50% { background-position: 100% 50%; }
           100% { background-position: 0% 50%; }
         }
-        @keyframes ribbonDriftA {
-          0%, 100% { transform: translate3d(-4%, -2%, 0) rotate(-6deg); }
-          50% { transform: translate3d(5%, 4%, 0) rotate(-2deg); }
+        @keyframes auroraMove1 {
+          0% { transform: translate3d(-8%, -6%, 0) scale(1); }
+          50% { transform: translate3d(10%, 8%, 0) scale(1.12); }
+          100% { transform: translate3d(-8%, -6%, 0) scale(1); }
         }
-        @keyframes ribbonDriftB {
-          0%, 100% { transform: translate3d(4%, 2%, 0) rotate(5deg); }
-          50% { transform: translate3d(-5%, -4%, 0) rotate(1deg); }
+        @keyframes auroraMove2 {
+          0% { transform: translate3d(8%, 4%, 0) scale(1.05); }
+          50% { transform: translate3d(-10%, -8%, 0) scale(1.15); }
+          100% { transform: translate3d(8%, 4%, 0) scale(1.05); }
+        }
+        @keyframes auroraMove3 {
+          0% { transform: translate3d(0%, 10%, 0) scale(1); }
+          50% { transform: translate3d(6%, -10%, 0) scale(1.1); }
+          100% { transform: translate3d(0%, 10%, 0) scale(1); }
         }
         @keyframes borderFlow {
           0% { background-position: 0% 50%; }
           50% { background-position: 100% 50%; }
           100% { background-position: 0% 50%; }
-        }
-        @keyframes gridDrift {
-          0% { background-position: 0px 0px; }
-          100% { background-position: 56px 56px; }
         }
         @keyframes spinSlow {
           from { transform: rotate(0deg); }
@@ -652,33 +655,22 @@ export default function HomePage() {
           50% { transform: translate3d(-6px, 3px, 0) rotate(-3deg); }
         }
 
-        /* Latar belakang utama terang & hijau segar bergerak — menembus ke Navbar & Footer yang transparan */
+        /* Latar belakang utama: animasi aurora mesh gradient hijau Grow Bareng yang halus & profesional */
         .bg-grow-animated {
           background: linear-gradient(
-            135deg,
-            #dff7ea 0%,
-            #c6edd9 28%,
-            #d4f0f5 62%,
-            #e6f8ec 100%
+            130deg,
+            #dcf7ea 0%,
+            #c5eed9 28%,
+            #d4f0ee 58%,
+            #e9f9f0 100%
           );
           background-size: 240% 240%;
-          animation: gradientShift 16s ease-in-out infinite;
+          animation: gradientShift 14s ease-in-out infinite;
         }
-        .bg-grid-subtle {
-          background-image:
-            linear-gradient(to right, rgba(6, 95, 70, 0.055) 1px, transparent 1px),
-            linear-gradient(to bottom, rgba(6, 95, 70, 0.055) 1px, transparent 1px);
-          background-size: 56px 56px;
-          animation: gridDrift 26s linear infinite;
-        }
-        .animate-ribbon-a {
-          animation: ribbonDriftA 18s ease-in-out infinite;
-        }
-        .animate-ribbon-b {
-          animation: ribbonDriftB 22s ease-in-out infinite;
-        }
+        .animate-aurora-1 { animation: auroraMove1 16s ease-in-out infinite; }
+        .animate-aurora-2 { animation: auroraMove2 20s ease-in-out infinite; }
+        .animate-aurora-3 { animation: auroraMove3 24s ease-in-out infinite; }
 
-        /* Animated gradient border wrapper — tanpa efek kelap-kelip/cahaya silau */
         .btn-border-sky {
           padding: 2px;
           background: linear-gradient(90deg, #0284c7, #38bdf8, #0d9488, #0284c7);
@@ -687,7 +679,7 @@ export default function HomePage() {
         }
         .btn-border-hm {
           padding: 2px;
-          background: linear-gradient(90deg, #34d399, #fb923c, #2dd4bf, #34d399);
+          background: linear-gradient(90deg, #34d399, #10b981, #2dd4bf, #34d399);
           background-size: 260% 260%;
           animation: borderFlow 4.5s ease infinite;
         }
@@ -714,23 +706,30 @@ export default function HomePage() {
         />
       </div>
 
-      {/* Latar Belakang Utama: Gradasi Hijau Terang Bergerak + Grid Halus + Elemen Sapuan Warna Lembut */}
+      {/* Latar Belakang Aurora Mesh Gradient Profesional (Tanpa Grid & Tanpa Bulat Kaku) */}
       <div className="bg-grow-animated pointer-events-none fixed inset-0 z-0 overflow-hidden">
-        <div className="bg-grid-subtle absolute inset-0" />
         <div
-          className="animate-ribbon-a absolute -top-24 -left-16 h-80 w-[68vw] rounded-full opacity-55"
+          className="animate-aurora-1 absolute -top-[18%] -left-[12%] h-[62vh] w-[62vw] rounded-full opacity-60"
           style={{
             background:
-              "linear-gradient(90deg, rgba(16,185,129,0.22), rgba(52,211,153,0.12), rgba(56,189,248,0.16))",
-            filter: "blur(56px)",
+              "radial-gradient(circle, rgba(16,185,129,0.28) 0%, rgba(52,211,153,0.12) 45%, transparent 72%)",
+            filter: "blur(68px)",
           }}
         />
         <div
-          className="animate-ribbon-b absolute bottom-0 -right-20 h-96 w-[62vw] rounded-full opacity-55"
+          className="animate-aurora-2 absolute top-[18%] -right-[14%] h-[66vh] w-[58vw] rounded-full opacity-55"
           style={{
             background:
-              "linear-gradient(90deg, rgba(13,148,136,0.20), rgba(16,185,129,0.16), rgba(251,191,36,0.14))",
-            filter: "blur(64px)",
+              "radial-gradient(circle, rgba(56,189,248,0.22) 0%, rgba(13,148,136,0.14) 48%, transparent 74%)",
+            filter: "blur(76px)",
+          }}
+        />
+        <div
+          className="animate-aurora-3 absolute -bottom-[20%] left-[18%] h-[60vh] w-[64vw] rounded-full opacity-50"
+          style={{
+            background:
+              "radial-gradient(circle, rgba(251,191,36,0.16) 0%, rgba(16,185,129,0.16) 50%, transparent 74%)",
+            filter: "blur(80px)",
           }}
         />
       </div>
@@ -755,33 +754,31 @@ export default function HomePage() {
               const isSelected = selectedId === item.id;
               const isHM = item.id === "hm";
 
-              // Hours & Miles: gradasi teal–emerald dengan aksen oranye hangat lembut agar tulisan putih tetap jelas
               const cardStyles = isHM
                 ? isSelected
-                  ? "border-amber-300/90 bg-gradient-to-br from-[#0F766E] via-[#0D9488] to-[#D97706] text-white shadow-[0_18px_36px_rgba(15,118,110,0.28)] scale-[1.015]"
-                  : "border-teal-400/70 bg-gradient-to-br from-[#0E7466] via-[#0F766E] to-[#C2410C]/85 text-white shadow-[0_8px_22px_rgba(15,118,110,0.2)] hover:border-amber-300"
+                  ? "border-emerald-300 bg-gradient-to-br from-[#065F46] via-[#047857] to-[#0D9488] text-white shadow-[0_18px_34px_rgba(4,120,87,0.24)] scale-[1.015]"
+                  : "border-emerald-500/40 bg-gradient-to-br from-[#047857]/90 via-[#059669]/90 to-[#0D9488]/90 text-white shadow-[0_8px_22px_rgba(4,120,87,0.16)] hover:border-emerald-300"
                 : item.accent === "sky"
                 ? isSelected
-                  ? "border-[#0284C7] bg-gradient-to-br from-[#D6EEFE] via-[#EBF6FF] to-[#D4F5E6] text-[#062C22] shadow-[0_18px_34px_rgba(2,132,199,0.2)] scale-[1.015]"
-                  : "border-sky-200/90 bg-gradient-to-br from-[#E6F4FE] via-[#F2FAFF] to-[#E1F7EE] text-[#062C22] hover:border-sky-400 shadow-[0_6px_18px_rgba(6,78,59,0.06)]"
+                  ? "border-sky-400 bg-gradient-to-br from-[#DDF1FE] via-[#EDF7FF] to-[#E1F7EE] text-[#062C22] shadow-[0_16px_32px_rgba(2,132,199,0.16)] scale-[1.015]"
+                  : "border-sky-200/90 bg-gradient-to-br from-[#E9F6FE]/90 via-[#F4FAFF]/90 to-[#E6F8F0]/90 text-[#062C22] hover:border-sky-300 shadow-[0_6px_18px_rgba(6,78,59,0.05)]"
                 : isSelected
-                ? "border-[#D97706] bg-gradient-to-br from-[#FDECC4] via-[#FFF6DE] to-[#D8F5E7] text-[#062C22] shadow-[0_18px_34px_rgba(217,119,6,0.2)] scale-[1.015]"
-                : "border-amber-200/90 bg-gradient-to-br from-[#FEF6DF] via-[#FFFBF0] to-[#E2F7EC] text-[#062C22] hover:border-amber-400 shadow-[0_6px_18px_rgba(6,78,59,0.06)]";
+                ? "border-amber-400 bg-gradient-to-br from-[#FEF1CF] via-[#FFF8E6] to-[#E3F7EC] text-[#062C22] shadow-[0_16px_32px_rgba(217,119,6,0.16)] scale-[1.015]"
+                : "border-amber-200/90 bg-gradient-to-br from-[#FEF8E7]/90 via-[#FFFBF2]/90 to-[#E7F8EE]/90 text-[#062C22] hover:border-amber-300 shadow-[0_6px_18px_rgba(6,78,59,0.05)]";
 
               const statusBadge =
                 item.accent === "sky"
                   ? isSelected
                     ? "bg-[#0284C7] text-white"
-                    : "bg-sky-500/12 text-[#0369A1] border border-sky-400/50"
+                    : "bg-sky-500/12 text-[#0369A1] border border-sky-400/40"
                   : item.accent === "amber"
                   ? isSelected
                     ? "bg-[#D97706] text-white"
-                    : "bg-amber-500/15 text-[#B45309] border border-amber-400/55"
+                    : "bg-amber-500/15 text-[#B45309] border border-amber-400/45"
                   : isSelected
-                  ? "bg-white text-[#0F766E]"
-                  : "bg-white/20 text-white border border-white/40";
+                  ? "bg-white text-[#065F46]"
+                  : "bg-white/20 text-white border border-white/35";
 
-              // Wrapper garis gradasi bergerak untuk tombol (tanpa efek kilap/kelap-kelip)
               const borderWrapper =
                 item.accent === "sky"
                   ? "btn-border-sky"
@@ -791,13 +788,13 @@ export default function HomePage() {
 
               const innerBtnStyles =
                 item.accent === "sky"
-                  ? "bg-[#EAF6FE]/90 text-[#0369A1] hover:bg-[#0284C7] hover:text-white"
+                  ? "bg-[#EDF7FE]/95 text-[#0369A1] hover:bg-[#0284C7] hover:text-white"
                   : item.accent === "amber"
-                  ? "bg-[#FFF8E6]/90 text-[#92400E] hover:bg-[#D97706] hover:text-white"
-                  : "bg-[#0F766E]/80 text-white hover:bg-white hover:text-[#0F766E]";
+                  ? "bg-[#FFF9EB]/95 text-[#92400E] hover:bg-[#D97706] hover:text-white"
+                  : "bg-[#065F46]/85 text-white hover:bg-white hover:text-[#065F46]";
 
               const accentText = isHM
-                ? "text-amber-200"
+                ? "text-emerald-100"
                 : item.accent === "sky"
                 ? "text-[#0369A1]"
                 : "text-[#B45309]";
@@ -818,7 +815,7 @@ export default function HomePage() {
                     onKeyDown={(e) => {
                       if (e.key === "Enter" || e.key === " ") setSelectedId(item.id);
                     }}
-                    className={`flex flex-col justify-between h-full rounded-3xl border-2 p-6 transition-all duration-300 cursor-pointer hover:-translate-y-1 active:scale-[0.985] ${cardStyles}`}
+                    className={`flex flex-col justify-between h-full rounded-3xl border-2 p-6 backdrop-blur-sm transition-all duration-300 cursor-pointer hover:-translate-y-1 active:scale-[0.985] ${cardStyles}`}
                   >
                     <div>
                       <div className="flex items-start justify-between gap-2 mb-4">
@@ -860,7 +857,7 @@ export default function HomePage() {
                         <Link
                           href={item.href}
                           onClick={(e) => e.stopPropagation()}
-                          className={`flex items-center justify-center w-full py-2.5 rounded-[14px] text-sm font-bold tracking-tight backdrop-blur-sm transition-colors duration-200 ${innerBtnStyles}`}
+                          className={`flex items-center justify-center w-full py-2.5 rounded-[14px] text-sm font-bold tracking-tight transition-colors duration-200 ${innerBtnStyles}`}
                         >
                           {item.ctaLabel}
                         </Link>
