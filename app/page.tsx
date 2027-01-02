@@ -8,14 +8,6 @@ import {
   BeraniMulaiLogo,
 } from "./components/Navbar";
 
-const IG_URL = "https://instagram.com/grow.bareng";
-
-type QuotaInfo = {
-  total: number;
-  remaining: number;
-  isFull: boolean;
-};
-
 type AccentKey = "sky" | "emerald" | "amber";
 
 type RuangTumbuh = {
@@ -40,7 +32,7 @@ const TIGA_RUANG_TUMBUH: RuangTumbuh[] = [
     description:
       "Ruang hangat untuk konsisten membaca setiap pagi lewat 30 Day Morning Reading Challenge atau rehat sejenak dari layar di sesi Digital Detox.",
     ctaLabel: "Buka Baca Bareng",
-    href: "/baca-bareng-club",
+    href: "/baca-bareng",
     accent: "sky",
     badgeText: "HABIT & LITERASI",
     highlights: ["30 Day Reading", "Digital Detox", "Sharing Session"],
@@ -128,7 +120,7 @@ const POSTER_COLLECTIONS: PosterCollection[] = [
     date: "Batch Bulanan · 05.00 WIB",
     location: "Live Online Community",
     ctaLabel: "Daftar Baca Bareng Club",
-    ctaHref: "/baca-bareng-club",
+    ctaHref: "/30-day-challenge",
     accent: "sky",
     slides: [
       { id: "br-1", label: "Poster Utama", caption: "30-Day Morning Reading Challenge", imageUrl: "" },
@@ -149,7 +141,7 @@ const POSTER_COLLECTIONS: PosterCollection[] = [
     date: "Weekend Session",
     location: "Taman Suropati, Jakarta Pusat",
     ctaLabel: "Daftar Digital Detox",
-    ctaHref: "/baca-bareng-club",
+    ctaHref: "/digital-detox",
     accent: "sky",
     slides: [
       { id: "bd-1", label: "Poster Utama", caption: "Digital Detox Offline Session", imageUrl: "" },
@@ -192,7 +184,6 @@ type TractionItem = {
   sub: string;
   chip: string;
   gradient: string;
-  glow: string;
   watermark: string;
 };
 
@@ -205,8 +196,7 @@ const TRACTION_STATS: TractionItem[] = [
     label: "Followers",
     sub: "Aktif di seluruh kanal",
     chip: "Tumbuh Organik",
-    gradient: "from-[#065F46] via-[#047857] to-[#10B981]",
-    glow: "hover:shadow-[0_22px_44px_rgba(5,150,105,0.4)]",
+    gradient: "from-[#065F46] via-[#047857] to-[#0D9488]",
     watermark: "45K",
   },
   {
@@ -217,8 +207,7 @@ const TRACTION_STATS: TractionItem[] = [
     label: "Active Members",
     sub: "Telegram & WhatsApp",
     chip: "Komunitas Aktif",
-    gradient: "from-[#075985] via-[#0284C7] to-[#0D9488]",
-    glow: "hover:shadow-[0_22px_44px_rgba(2,132,199,0.38)]",
+    gradient: "from-[#075985] via-[#0369A1] to-[#0F766E]",
     watermark: "8K",
   },
   {
@@ -229,8 +218,7 @@ const TRACTION_STATS: TractionItem[] = [
     label: "Posts",
     sub: "Konten konsisten",
     chip: "Edukasi Rutin",
-    gradient: "from-[#047857] via-[#0F766E] to-[#14B8A6]",
-    glow: "hover:shadow-[0_22px_44px_rgba(13,148,136,0.38)]",
+    gradient: "from-[#047857] via-[#0F766E] to-[#059669]",
     watermark: "1K",
   },
   {
@@ -240,8 +228,7 @@ const TRACTION_STATS: TractionItem[] = [
     label: "Volunteer Alumni",
     sub: "Tim berdedikasi",
     chip: "Lintas Kota",
-    gradient: "from-[#064E3B] via-[#047857] to-[#059669]",
-    glow: "hover:shadow-[0_22px_44px_rgba(4,120,87,0.4)]",
+    gradient: "from-[#064E3B] via-[#065F46] to-[#047857]",
     watermark: "100+",
   },
   {
@@ -252,8 +239,7 @@ const TRACTION_STATS: TractionItem[] = [
     label: "Satisfaction",
     sub: "Rating peserta",
     chip: "Sangat Puas",
-    gradient: "from-[#0F766E] via-[#D97706] to-[#F59E0B]",
-    glow: "hover:shadow-[0_22px_44px_rgba(217,119,6,0.38)]",
+    gradient: "from-[#0F766E] via-[#B45309] to-[#D97706]",
     watermark: "4.8",
   },
 ];
@@ -263,50 +249,50 @@ const JOURNEY_ITEMS = [
     year: "Des 2021",
     title: "TikTok Personal Account",
     desc: "Langkah awal berbagi cerita & insight self-development secara konsisten.",
-    tint: "from-[#D1FAE5] via-[#ECFDF5] to-[#CCFBF1] border-emerald-300/80",
-    badge: "bg-emerald-700 text-white",
+    tint: "from-[#E1F7EB] to-[#EFFCF6] border-emerald-200/90",
+    badge: "bg-[#065F46] text-white",
   },
   {
     year: "Jan 2022",
     title: "Telegram Communities",
     desc: "Ruang kumpul pertama bagi anak muda yang ingin bertumbuh bareng.",
-    tint: "from-[#E0F2FE] via-[#F0F9FF] to-[#CCFBF1] border-sky-300/80",
-    badge: "bg-sky-700 text-white",
+    tint: "from-[#E6F4FE] to-[#F0F9FF] border-sky-200/90",
+    badge: "bg-[#075985] text-white",
   },
   {
     year: "Mar 2022",
     title: "Build Grow Bareng",
     desc: "Resmi hadir sebagai platform pengembangan diri #BeraniMulaiLagi.",
-    tint: "from-[#FEF3C7] via-[#FFFBEB] to-[#D1FAE5] border-amber-300/80",
-    badge: "bg-amber-600 text-white",
+    tint: "from-[#FEF6E0] to-[#FFFBEB] border-amber-200/90",
+    badge: "bg-[#B45309] text-white",
   },
   {
     year: "Feb 2024",
     title: "10.000 Followers Instagram",
     desc: "Ekosistem berkembang pesat secara organik melalui konten yang relate.",
-    tint: "from-[#CCFBF1] via-[#E6FFFA] to-[#D1FAE5] border-teal-300/80",
-    badge: "bg-teal-700 text-white",
+    tint: "from-[#E0F7F4] to-[#ECFDF5] border-teal-200/90",
+    badge: "bg-[#0F766E] text-white",
   },
   {
     year: "Des 2025",
     title: "Kolaborasi & Offline Activity",
     desc: "Menjalankan kampanye kolaborasi brand dan aktivitas tatap muka.",
-    tint: "from-[#E0F2FE] via-[#ECFDF5] to-[#DBEAFE] border-sky-300/80",
-    badge: "bg-sky-700 text-white",
+    tint: "from-[#E6F4FE] to-[#ECFDF5] border-sky-200/90",
+    badge: "bg-[#0369A1] text-white",
   },
   {
     year: "Saat Ini",
     title: "Ekosistem & Subscription",
     desc: "30 Days Challenge bulanan, 100+ alumni volunteer, rating kepuasan 4.8/5.",
-    tint: "from-[#A7F3D0] via-[#D1FAE5] to-[#ECFDF5] border-emerald-400/70",
-    badge: "bg-emerald-800 text-white",
+    tint: "from-[#D7F5E5] to-[#ECFDF5] border-emerald-300/90",
+    badge: "bg-[#064E3B] text-white",
   },
   {
     year: "2027",
     title: "Ekspansi & Festival",
     desc: "Hadir di Bandung & Yogyakarta, menyelenggarakan festival sendiri, dan berkembang menjadi social media agency.",
-    tint: "from-[#FDE68A] via-[#FEF3C7] to-[#D1FAE5] border-amber-300/90",
-    badge: "bg-amber-700 text-white",
+    tint: "from-[#FDEFC7] to-[#ECFDF5] border-amber-300/90",
+    badge: "bg-[#92400E] text-white",
   },
 ];
 
@@ -334,8 +320,8 @@ function getUploadedSlides(col: PosterCollection): PosterPhotoSlide[] {
 function RuangLogo({ id }: { id: "bbc" | "hm" | "bmf" }) {
   if (id === "bbc") {
     return (
-      <div className="h-16 w-[185px] flex items-center justify-start overflow-visible">
-        <div className="origin-left scale-[1.0] flex items-center [&>*]:max-h-14 [&>*]:w-auto [&>*]:object-contain">
+      <div className="h-14 w-[180px] flex items-center justify-start overflow-visible">
+        <div className="origin-left scale-[0.98] flex items-center [&>*]:max-h-12 [&>*]:w-auto [&>*]:object-contain">
           <BacaBarengLogo size="md" />
         </div>
       </div>
@@ -343,16 +329,16 @@ function RuangLogo({ id }: { id: "bbc" | "hm" | "bmf" }) {
   }
   if (id === "hm") {
     return (
-      <div className="h-16 w-[185px] flex items-center justify-start overflow-visible">
-        <div className="origin-left scale-[1.22] flex items-center [&>*]:max-h-14 [&>*]:w-auto [&>*]:object-contain">
+      <div className="h-14 w-[180px] flex items-center justify-start overflow-visible">
+        <div className="origin-left scale-[1.18] flex items-center [&>*]:max-h-12 [&>*]:w-auto [&>*]:object-contain">
           <HoursAndMilesLogo size="md" />
         </div>
       </div>
     );
   }
   return (
-    <div className="h-16 w-[185px] flex items-center justify-start overflow-visible">
-      <div className="origin-left scale-[1.26] flex items-center [&>*]:max-h-14 [&>*]:w-auto [&>*]:object-contain">
+    <div className="h-14 w-[180px] flex items-center justify-start overflow-visible">
+      <div className="origin-left scale-[1.22] flex items-center [&>*]:max-h-12 [&>*]:w-auto [&>*]:object-contain">
         <BeraniMulaiLogo size="md" />
       </div>
     </div>
@@ -370,56 +356,54 @@ function PosterPlaceholderVisual({
 }) {
   const ringColor =
     accent === "sky"
-      ? "border-sky-500/35"
+      ? "border-sky-600/25"
       : accent === "amber"
-      ? "border-amber-500/40"
-      : "border-emerald-600/35";
+      ? "border-amber-600/25"
+      : "border-emerald-700/25";
 
   const bgGradient =
     accent === "sky"
-      ? "from-[#BAE6FD] via-[#E0F2FE] to-[#A7F3D0]"
+      ? "from-[#CBEAFE] via-[#E6F4FE] to-[#D1FAE5]"
       : accent === "amber"
-      ? "from-[#FDE68A] via-[#FEF3C7] to-[#CCFBF1]"
-      : "from-[#6EE7B7] via-[#A7F3D0] to-[#BAE6FD]";
+      ? "from-[#FDE9B8] via-[#FEF5DC] to-[#DCFCE7]"
+      : "from-[#B7F0D3] via-[#D6F7E7] to-[#D9F2FB]";
 
   const badgeClass =
     accent === "sky"
-      ? "bg-sky-700 text-white"
+      ? "bg-[#075985] text-white"
       : accent === "amber"
-      ? "bg-amber-600 text-white"
-      : "bg-emerald-700 text-white";
+      ? "bg-[#B45309] text-white"
+      : "bg-[#065F46] text-white";
 
   return (
     <div
       className={`relative w-full h-full flex flex-col items-center justify-center overflow-hidden bg-gradient-to-br ${bgGradient} p-6 text-center`}
     >
-      <div className="animate-glow-a absolute -top-10 -right-10 h-32 w-32 rounded-full bg-white/45 blur-2xl" />
-      <div className="animate-glow-b absolute -bottom-10 -left-10 h-28 w-28 rounded-full bg-white/35 blur-2xl" />
-      <div className={`animate-spin-slow absolute w-48 h-48 rounded-full border-2 border-dashed ${ringColor}`} />
-      <div className={`animate-pulse-ring absolute w-32 h-32 rounded-full border ${ringColor}`} />
+      <div className={`animate-spin-slow absolute w-48 h-48 rounded-full border border-dashed ${ringColor}`} />
+      <div className={`absolute w-32 h-32 rounded-full border ${ringColor}`} />
 
       <div className="relative z-10 flex flex-col items-center">
         {ip === "bbc" && (
-          <div className="scale-[1.05] mb-3 [&>*]:max-h-12 [&>*]:w-auto">
+          <div className="scale-[1.02] mb-3 [&>*]:max-h-12 [&>*]:w-auto">
             <BacaBarengLogo size="md" />
           </div>
         )}
         {ip === "hm" && (
-          <div className="scale-[1.2] mb-3 [&>*]:max-h-12 [&>*]:w-auto">
+          <div className="scale-[1.16] mb-3 [&>*]:max-h-12 [&>*]:w-auto">
             <HoursAndMilesLogo size="md" />
           </div>
         )}
         {ip === "bmf" && (
-          <div className="scale-[1.2] mb-3 [&>*]:max-h-12 [&>*]:w-auto">
+          <div className="scale-[1.16] mb-3 [&>*]:max-h-12 [&>*]:w-auto">
             <BeraniMulaiLogo size="md" />
           </div>
         )}
         {ip === "talks" && (
           <div className="flex flex-col items-center mb-3">
-            <span className="text-xs font-extrabold tracking-[0.2em] uppercase text-amber-800">
+            <span className="text-xs font-extrabold tracking-[0.2em] uppercase text-[#92400E]">
               Belajar Bareng
             </span>
-            <span className="text-[11px] font-bold tracking-[0.3em] uppercase text-emerald-900/80 mt-1">
+            <span className="text-[11px] font-bold tracking-[0.28em] uppercase text-[#064E3B]/80 mt-1">
               Talks
             </span>
           </div>
@@ -431,7 +415,7 @@ function PosterPlaceholderVisual({
           Segera Hadir
         </span>
         {label && (
-          <p className="text-[11px] text-emerald-950/75 mt-2 font-semibold">{label}</p>
+          <p className="text-[11px] text-[#064E3B]/75 mt-2 font-semibold">{label}</p>
         )}
       </div>
     </div>
@@ -516,7 +500,7 @@ function ScrollReveal({
       ref={ref}
       style={{ transitionDelay: `${delay}ms` }}
       className={`transition-all duration-700 ease-out transform-gpu ${
-        shown ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"
+        shown ? "opacity-100 translate-y-0" : "opacity-0 translate-y-5"
       } ${className}`}
     >
       {children}
@@ -525,7 +509,6 @@ function ScrollReveal({
 }
 
 export default function HomePage() {
-  const [quotas, setQuotas] = useState<Record<string, QuotaInfo>>({});
   const [selectedId, setSelectedId] = useState<RuangTumbuh["id"]>("hm");
   const [activeCollection, setActiveCollection] = useState<PosterCollection | null>(null);
   const [modalSlideIndex, setModalSlideIndex] = useState(0);
@@ -563,25 +546,6 @@ export default function HomePage() {
     );
     obs.observe(el);
     return () => obs.disconnect();
-  }, []);
-
-  useEffect(() => {
-    const endpoint = process.env.NEXT_PUBLIC_APPS_SCRIPT_URL;
-    if (!endpoint) return;
-    fetch(endpoint, { cache: "no-store" })
-      .then((res) => res.json())
-      .then((data) => {
-        if (!data) return;
-        const next: Record<string, QuotaInfo> = {};
-        if (data["hours-and-miles-kawah-ratu"]) next.hm = data["hours-and-miles-kawah-ratu"];
-        else if (data.hoursAndMiles) next.hm = data.hoursAndMiles;
-        if (data["baca-bareng-club"]) next.bbc = data["baca-bareng-club"];
-        else if (data.bacaBarengClub) next.bbc = data.bacaBarengClub;
-        if (data["berani-mulai-festival"]) next.bmf = data["berani-mulai-festival"];
-        else if (data.beraniMulaiFestival) next.bmf = data.beraniMulaiFestival;
-        setQuotas(next);
-      })
-      .catch(() => {});
   }, []);
 
   function openPosterModal(collection: PosterCollection) {
@@ -631,184 +595,111 @@ export default function HomePage() {
       className="relative min-h-screen text-[#062C22] antialiased overflow-x-hidden"
       style={{
         fontFamily: "'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif",
-        background:
-          "linear-gradient(155deg, #D8F3E5 0%, #C6ECE0 32%, #D4F0F7 65%, #E3F5E1 100%)",
       }}
     >
       <style jsx global>{`
         @import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap");
 
-        @keyframes glowDriftA {
-          0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
-          50% { transform: translate3d(4%, -3%, 0) scale(1.08); }
-        }
-        @keyframes glowDriftB {
-          0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
-          50% { transform: translate3d(-4%, 3%, 0) scale(1.06); }
+        @keyframes gradientShift {
+          0% { background-position: 0% 50%; }
+          50% { background-position: 100% 50%; }
+          100% { background-position: 0% 50%; }
         }
         @keyframes spinSlow {
           from { transform: rotate(0deg); }
           to { transform: rotate(360deg); }
         }
-        @keyframes pulseRing {
-          0%, 100% { transform: scale(0.95); opacity: 0.55; }
-          50% { transform: scale(1.08); opacity: 1; }
-        }
-        @keyframes floatCard {
+        @keyframes floatGentle {
           0%, 100% { transform: translateY(0px); }
-          50% { transform: translateY(-5px); }
+          50% { transform: translateY(-4px); }
         }
         @keyframes fadeSlideIn {
-          0% { opacity: 0; transform: translateY(12px); }
+          0% { opacity: 0; transform: translateY(10px); }
           100% { opacity: 1; transform: translateY(0); }
         }
-        @keyframes watermarkDrift {
+        @keyframes watermarkShift {
           0%, 100% { transform: translate3d(0, 0, 0) rotate(-6deg); }
-          50% { transform: translate3d(-8px, 4px, 0) rotate(-2deg); }
+          50% { transform: translate3d(-6px, 3px, 0) rotate(-3deg); }
         }
-        @keyframes cardSweep {
-          0% { transform: translateX(-140%) skewX(-18deg); }
-          22%, 100% { transform: translateX(260%) skewX(-18deg); }
-        }
-        .animate-glow-a { animation: glowDriftA 16s ease-in-out infinite; }
-        .animate-glow-b { animation: glowDriftB 20s ease-in-out infinite; }
-        .animate-spin-slow { animation: spinSlow 24s linear infinite; }
-        .animate-pulse-ring { animation: pulseRing 3.8s ease-in-out infinite; }
-        .animate-float-subtle { animation: floatCard 6s ease-in-out infinite; }
-        .animate-fade-in { animation: fadeSlideIn 0.6s cubic-bezier(0.22, 1, 0.36, 1) both; }
-        .animate-watermark { animation: watermarkDrift 7s ease-in-out infinite; }
-        .stat-sweep::before {
-          content: "";
-          position: absolute;
-          top: 0;
-          left: 0;
-          width: 45%;
-          height: 100%;
+        .bg-grow-animated {
           background: linear-gradient(
-            90deg,
-            transparent,
-            rgba(255, 255, 255, 0.28),
-            transparent
+            135deg,
+            #d4f0e1 0%,
+            #c6e9dc 30%,
+            #d6eef5 65%,
+            #dff3e4 100%
           );
-          animation: cardSweep 5.5s ease-in-out infinite;
-          pointer-events: none;
+          background-size: 220% 220%;
+          animation: gradientShift 18s ease-in-out infinite;
         }
+        .animate-spin-slow { animation: spinSlow 28s linear infinite; }
+        .animate-float-gentle { animation: floatGentle 6s ease-in-out infinite; }
+        .animate-fade-in { animation: fadeSlideIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) both; }
+        .animate-watermark { animation: watermarkShift 8s ease-in-out infinite; }
         .no-scrollbar::-webkit-scrollbar { display: none; }
         .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-        .btn-shine {
-          position: relative;
-          overflow: hidden;
-        }
-        .btn-shine::after {
-          content: "";
-          position: absolute;
-          top: 0;
-          left: -120%;
-          width: 65%;
-          height: 100%;
-          background: linear-gradient(
-            120deg,
-            transparent,
-            rgba(255, 255, 255, 0.48),
-            transparent
-          );
-          transition: left 0.55s ease;
-        }
-        .btn-shine:hover::after {
-          left: 140%;
-        }
       `}</style>
 
       {/* Scroll Progress Bar */}
       <div className="fixed top-0 inset-x-0 h-[3px] z-50 bg-transparent pointer-events-none">
         <div
-          className="h-full bg-gradient-to-r from-[#059669] via-[#0EA5E9] to-[#F59E0B] transition-[width] duration-75"
+          className="h-full bg-gradient-to-r from-[#047857] via-[#0D9488] to-[#0284C7] transition-[width] duration-75"
           style={{ width: `${scrollPct}%` }}
         />
       </div>
 
-      {/* ==================== LATAR BELAKANG HIJAU GROW BARENG HIDUP & BERGERAK ==================== */}
-      <div className="pointer-events-none fixed inset-0 z-0 overflow-hidden">
-        <div
-          className="animate-glow-a absolute -top-24 -left-16 h-[480px] w-[480px] rounded-full opacity-55 blur-3xl"
-          style={{ background: "radial-gradient(circle, #34D399 0%, transparent 70%)" }}
-        />
-        <div
-          className="animate-glow-b absolute top-[14%] -right-20 h-[440px] w-[440px] rounded-full opacity-50 blur-3xl"
-          style={{ background: "radial-gradient(circle, #38BDF8 0%, transparent 70%)" }}
-        />
-        <div
-          className="animate-glow-a absolute bottom-0 left-[25%] h-[380px] w-[380px] rounded-full opacity-45 blur-3xl"
-          style={{ background: "radial-gradient(circle, #6EE7B7 0%, transparent 70%)" }}
-        />
-        <div
-          className="animate-glow-b absolute top-[55%] right-[18%] h-[300px] w-[300px] rounded-full opacity-35 blur-3xl"
-          style={{ background: "radial-gradient(circle, #FDE68A 0%, transparent 70%)" }}
-        />
-      </div>
+      {/* Latar Belakang Hijau Sage–Mint Halus & Bergerak */}
+      <div className="bg-grow-animated pointer-events-none fixed inset-0 z-0" />
 
-      {/* ==================== KONTEN UTAMA ==================== */}
-      <main className="relative z-10 max-w-6xl mx-auto px-5 sm:px-8 pt-28 sm:pt-32 pb-12">
-        {/* HERO LANGSUNG KE POIN UNTUK GROWMATES */}
-        <section className="mb-10 sm:mb-12 animate-fade-in">
+      <main className="relative z-10 max-w-6xl mx-auto px-5 sm:px-8 pt-24 sm:pt-28 pb-10">
+        {/* HERO */}
+        <section className="mb-9 sm:mb-10 animate-fade-in">
           <div className="max-w-2xl">
-            <h1 className="text-4xl sm:text-6xl font-extrabold tracking-[-0.03em] text-[#053326] leading-[1.08]">
+            <h1 className="text-3xl sm:text-5xl font-extrabold tracking-[-0.03em] text-[#053326] leading-[1.1]">
               Tiga Ruang Tumbuh
             </h1>
-            <p className="text-sm sm:text-base text-[#134E3A]/85 mt-3 leading-relaxed font-medium">
+            <p className="text-sm sm:text-base text-[#134E3A]/85 mt-2.5 leading-relaxed font-medium">
               Pilih ruang bertumbuhmu hari ini bersama GrowMates. Mulai dari membangun kebiasaan baik, bergerak bersama, hingga berani mengambil langkah pertama.
             </p>
           </div>
         </section>
 
-        {/* TIGA RUANG TUMBUH */}
-        <section id="ruang-tumbuh" className="mb-16">
-          <div className="flex items-center justify-between mb-4">
-            <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#065F46]">
-              Pilih Ruang Tumbuh
-            </p>
-            <span className="text-[11px] font-semibold text-[#0F766E]/80">
-              Klik kartu untuk menyorot
-            </span>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
+        {/* TIGA RUANG TUMBUH — KARTU DIPILIH/PILIH DENGAN ANIMASI (TANPA STATUS KUOTA) */}
+        <section id="ruang-tumbuh" className="mb-12 sm:mb-14">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5 items-stretch">
             {TIGA_RUANG_TUMBUH.map((item, idx) => {
               const isSelected = selectedId === item.id;
-              const q = quotas[item.id];
-              const isFull = q ? q.isFull : false;
-              const hasQuota = q && q.total > 0;
 
               const activeCardStyles =
                 item.accent === "sky"
-                  ? "border-sky-400 ring-4 ring-sky-300/35 bg-gradient-to-br from-[#BAE6FD] via-[#E0F2FE] to-[#A7F3D0] shadow-[0_20px_44px_rgba(2,132,199,0.25)] scale-[1.015]"
+                  ? "border-sky-400 ring-4 ring-sky-300/40 bg-gradient-to-br from-[#D6EEFE] via-[#EBF6FF] to-[#D4F5E6] shadow-[0_18px_36px_rgba(2,132,199,0.2)] scale-[1.015]"
                   : item.accent === "amber"
-                  ? "border-amber-400 ring-4 ring-amber-300/35 bg-gradient-to-br from-[#FDE68A] via-[#FEF3C7] to-[#CCFBF1] shadow-[0_20px_44px_rgba(217,119,6,0.25)] scale-[1.015]"
-                  : "border-emerald-500 ring-4 ring-emerald-400/35 bg-gradient-to-br from-[#6EE7B7] via-[#A7F3D0] to-[#CCFBF1] shadow-[0_20px_44px_rgba(5,150,105,0.28)] scale-[1.015]";
+                  ? "border-amber-400 ring-4 ring-amber-300/40 bg-gradient-to-br from-[#FDECC4] via-[#FFF6DE] to-[#D8F5E7] shadow-[0_18px_36px_rgba(217,119,6,0.2)] scale-[1.015]"
+                  : "border-emerald-500 ring-4 ring-emerald-400/35 bg-gradient-to-br from-[#BEF2D8] via-[#DAF9E9] to-[#D8F0FA] shadow-[0_18px_36px_rgba(5,150,105,0.24)] scale-[1.015]";
 
               const idleCardStyles =
                 item.accent === "sky"
-                  ? "border-sky-300/70 bg-gradient-to-br from-[#E0F2FE]/90 via-[#ECFEFF]/85 to-[#D1FAE5]/85 hover:border-sky-400 shadow-[0_8px_24px_rgba(6,78,59,0.08)]"
+                  ? "border-sky-200/90 bg-gradient-to-br from-[#E6F4FE] via-[#F2FAFF] to-[#E1F7EE] hover:border-sky-400 shadow-[0_6px_18px_rgba(6,78,59,0.06)]"
                   : item.accent === "amber"
-                  ? "border-amber-300/70 bg-gradient-to-br from-[#FEF3C7]/90 via-[#FFFBEB]/85 to-[#D1FAE5]/85 hover:border-amber-400 shadow-[0_8px_24px_rgba(6,78,59,0.08)]"
-                  : "border-emerald-300/80 bg-gradient-to-br from-[#A7F3D0]/85 via-[#D1FAE5]/90 to-[#E0F2FE]/80 hover:border-emerald-500 shadow-[0_8px_24px_rgba(6,78,59,0.08)]";
+                  ? "border-amber-200/90 bg-gradient-to-br from-[#FEF6DF] via-[#FFFBF0] to-[#E2F7EC] hover:border-amber-400 shadow-[0_6px_18px_rgba(6,78,59,0.06)]"
+                  : "border-emerald-200/90 bg-gradient-to-br from-[#DCF7EA] via-[#ECFCF4] to-[#E2F3FA] hover:border-emerald-400 shadow-[0_6px_18px_rgba(6,78,59,0.06)]";
 
               const btnStyles =
                 item.accent === "sky"
-                  ? "bg-gradient-to-r from-[#0284C7] to-[#0D9488] text-white shadow-lg shadow-sky-700/20"
+                  ? "bg-[#0284C7] hover:bg-[#0369A1] text-white shadow-sm"
                   : item.accent === "amber"
-                  ? "bg-gradient-to-r from-[#D97706] to-[#F59E0B] text-white shadow-lg shadow-amber-700/20"
-                  : "bg-gradient-to-r from-[#047857] to-[#10B981] text-white shadow-lg shadow-emerald-700/25";
+                  ? "bg-[#D97706] hover:bg-[#B45309] text-white shadow-sm"
+                  : "bg-[#047857] hover:bg-[#065F46] text-white shadow-sm";
 
               const accentText =
                 item.accent === "sky"
-                  ? "text-sky-800"
+                  ? "text-[#0369A1]"
                   : item.accent === "amber"
-                  ? "text-amber-800"
-                  : "text-emerald-900";
+                  ? "text-[#B45309]"
+                  : "text-[#065F46]";
 
               return (
-                <ScrollReveal key={item.id} delay={idx * 80} className="h-full">
+                <ScrollReveal key={item.id} delay={idx * 70} className="h-full">
                   <div
                     role="button"
                     tabIndex={0}
@@ -816,31 +707,31 @@ export default function HomePage() {
                     onKeyDown={(e) => {
                       if (e.key === "Enter" || e.key === " ") setSelectedId(item.id);
                     }}
-                    className={`flex flex-col justify-between h-full rounded-3xl border-2 p-6 transition-all duration-300 cursor-pointer hover:-translate-y-1.5 active:scale-[0.985] ${
+                    className={`flex flex-col justify-between h-full rounded-3xl border-2 p-6 transition-all duration-300 cursor-pointer hover:-translate-y-1 active:scale-[0.985] ${
                       isSelected ? activeCardStyles : idleCardStyles
                     }`}
                   >
                     <div>
-                      <div className="flex items-start justify-between gap-2 mb-5">
+                      <div className="flex items-start justify-between gap-2 mb-4">
                         <RuangLogo id={item.id} />
                         <span
-                          className={`shrink-0 text-[10px] font-bold uppercase tracking-wider px-3 py-1 rounded-full transition-colors ${
+                          className={`shrink-0 text-[10px] font-bold uppercase tracking-wider px-3 py-1 rounded-full transition-all duration-200 ${
                             isSelected
-                              ? "bg-[#064E3B] text-white shadow-sm"
-                              : "bg-white/75 text-[#065F46] border border-emerald-200/80"
+                              ? "bg-[#064E3B] text-white shadow-sm scale-105"
+                              : "bg-white/80 text-[#065F46] border border-emerald-200/80"
                           }`}
                         >
-                          {q ? (isFull ? "Ditutup" : hasQuota ? `Sisa ${q.remaining}` : "Buka") : isSelected ? "Dipilih" : "Pilih"}
+                          {isSelected ? "Dipilih" : "Pilih"}
                         </span>
                       </div>
 
                       <p className={`text-[10px] font-bold uppercase tracking-[0.14em] mb-1 ${accentText}`}>
                         {item.badgeText}
                       </p>
-                      <h2 className="text-2xl font-extrabold tracking-tight text-[#053326] mb-1">
+                      <h2 className="text-xl font-extrabold tracking-tight text-[#053326] mb-1">
                         {item.title}
                       </h2>
-                      <p className="text-xs font-semibold text-[#134E3A]/70 mb-3">
+                      <p className="text-xs font-semibold text-[#134E3A]/70 mb-2.5">
                         {item.subtitle}
                       </p>
                       <p className="text-sm text-[#064E3B]/85 leading-relaxed font-medium">
@@ -859,11 +750,11 @@ export default function HomePage() {
                       </div>
                     </div>
 
-                    <div className="mt-7">
+                    <div className="mt-6">
                       <Link
                         href={item.href}
                         onClick={(e) => e.stopPropagation()}
-                        className={`btn-shine flex items-center justify-center w-full py-3.5 rounded-2xl text-sm font-bold tracking-tight transition-all duration-200 hover:-translate-y-0.5 active:scale-[0.97] ${btnStyles}`}
+                        className={`flex items-center justify-center w-full py-3 rounded-2xl text-sm font-bold tracking-tight transition-all duration-200 hover:-translate-y-0.5 active:scale-[0.98] ${btnStyles}`}
                       >
                         {item.ctaLabel}
                       </Link>
@@ -877,22 +768,22 @@ export default function HomePage() {
 
         {/* GALERI POSTER */}
         <ScrollReveal>
-          <section id="poster" className="mb-16">
-            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-5">
+          <section id="poster" className="mb-12 sm:mb-14">
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-4">
               <div>
-                <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#047857] mb-1">
+                <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#047857] mb-1">
                   Poster &amp; Program
                 </p>
                 <h2 className="text-2xl sm:text-3xl font-extrabold tracking-[-0.02em] text-[#053326]">
                   Galeri Poster Kegiatan
                 </h2>
               </div>
-              <p className="text-xs font-semibold text-[#134E3A]/75">
+              <p className="text-xs font-medium text-[#134E3A]/75">
                 Klik poster untuk melihat detail &amp; slide foto program
               </p>
             </div>
 
-            <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
               {POSTER_COLLECTIONS.map((col) => {
                 const uploaded = getUploadedSlides(col);
                 const cover = uploaded[0];
@@ -905,34 +796,34 @@ export default function HomePage() {
 
                 const cardBg =
                   col.accent === "sky"
-                    ? "from-[#E0F2FE] to-[#D1FAE5] border-sky-300/70"
+                    ? "from-[#E6F4FE] to-[#E1F7EE] border-sky-200/80"
                     : col.accent === "amber"
-                    ? "from-[#FEF3C7] to-[#D1FAE5] border-amber-300/70"
-                    : "from-[#A7F3D0] to-[#CCFBF1] border-emerald-300/80";
+                    ? "from-[#FEF6DF] to-[#E1F7EE] border-amber-200/80"
+                    : "from-[#CEF5E2] to-[#E2F3FA] border-emerald-200/90";
 
                 return (
                   <button
                     key={col.id}
                     type="button"
                     onClick={() => openPosterModal(col)}
-                    className={`group text-left flex flex-col rounded-3xl border-2 bg-gradient-to-br ${cardBg} overflow-hidden shadow-[0_8px_24px_rgba(6,78,59,0.08)] transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_18px_36px_rgba(6,78,59,0.16)] active:scale-[0.98] cursor-pointer`}
+                    className={`group text-left flex flex-col rounded-3xl border bg-gradient-to-br ${cardBg} overflow-hidden shadow-[0_6px_18px_rgba(6,78,59,0.06)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_14px_28px_rgba(6,78,59,0.12)] active:scale-[0.985] cursor-pointer`}
                   >
                     <div className="relative aspect-[4/5] w-full overflow-hidden">
                       {cover ? (
                         <img
                           src={cover.imageUrl}
                           alt={col.title}
-                          className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.05]"
+                          className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
                         />
                       ) : (
                         <PosterPlaceholderVisual ip={col.ip} accent={col.accent} />
                       )}
-                      <span className="absolute top-3 right-3 text-[10px] font-bold px-2.5 py-1 rounded-full bg-[#064E3B]/85 backdrop-blur-sm text-white shadow-sm">
+                      <span className="absolute top-3 right-3 text-[10px] font-bold px-2.5 py-1 rounded-full bg-[#064E3B]/85 backdrop-blur-sm text-white">
                         {badgeText}
                       </span>
                     </div>
                     <div className="p-4">
-                      <p className="text-[10px] font-bold uppercase tracking-wider text-emerald-800">
+                      <p className="text-[10px] font-bold uppercase tracking-wider text-[#047857]">
                         {col.tag}
                       </p>
                       <h3 className="text-sm font-bold text-[#053326] mt-0.5 line-clamp-1">
@@ -949,10 +840,10 @@ export default function HomePage() {
           </section>
         </ScrollReveal>
 
-        {/* TRACTION / DAMPAK — EFEK SHIMMER SWEEP + COUNT-UP + WATERMARK */}
-        <section ref={statsRef} className="mb-16">
-          <div className="mb-5">
-            <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#047857] mb-1">
+        {/* TRACTION / DAMPAK */}
+        <section ref={statsRef} className="mb-12 sm:mb-14">
+          <div className="mb-4">
+            <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#047857] mb-1">
               Dampak &amp; Pertumbuhan
             </p>
             <h2 className="text-2xl sm:text-3xl font-extrabold tracking-[-0.02em] text-[#053326]">
@@ -960,23 +851,23 @@ export default function HomePage() {
             </h2>
           </div>
 
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3.5">
             {TRACTION_STATS.map((stat, i) => (
               <div
                 key={stat.id}
-                style={{ animationDelay: `${i * 0.45}s` }}
-                className={`stat-sweep animate-float-subtle group relative overflow-hidden rounded-3xl bg-gradient-to-br ${stat.gradient} p-5 text-white shadow-[0_14px_30px_rgba(6,78,59,0.22)] transition-all duration-300 hover:-translate-y-2.5 hover:scale-[1.03] ${stat.glow} active:scale-95`}
+                style={{ animationDelay: `${i * 0.35}s` }}
+                className={`animate-float-gentle group relative overflow-hidden rounded-3xl bg-gradient-to-br ${stat.gradient} p-5 text-white shadow-[0_10px_24px_rgba(6,78,59,0.16)] transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_16px_32px_rgba(6,78,59,0.24)]`}
               >
-                <span className="animate-watermark pointer-events-none select-none absolute -bottom-3 -right-2 text-6xl font-extrabold text-white/15 leading-none transition-transform duration-500 group-hover:scale-110">
+                <span className="animate-watermark pointer-events-none select-none absolute -bottom-3 -right-2 text-5xl font-extrabold text-white/12 leading-none transition-transform duration-500 group-hover:scale-110">
                   {stat.watermark}
                 </span>
 
                 <div className="relative z-10 flex flex-col h-full justify-between">
                   <div>
-                    <span className="inline-block rounded-full bg-white/20 backdrop-blur-sm border border-white/20 px-2.5 py-0.5 text-[10px] font-bold tracking-wide text-white mb-3">
+                    <span className="inline-block rounded-full bg-white/18 border border-white/15 px-2.5 py-0.5 text-[10px] font-semibold tracking-wide text-white mb-2.5">
                       {stat.chip}
                     </span>
-                    <p className="text-4xl font-extrabold tracking-tight leading-none drop-shadow-sm">
+                    <p className="text-3xl sm:text-4xl font-extrabold tracking-tight leading-none">
                       <CountUpNumber
                         target={stat.target}
                         prefix={stat.prefix}
@@ -988,9 +879,9 @@ export default function HomePage() {
                     </p>
                   </div>
 
-                  <div className="mt-5">
-                    <p className="text-sm font-extrabold text-white leading-tight">{stat.label}</p>
-                    <p className="text-[11px] text-white/85 mt-0.5 font-medium">
+                  <div className="mt-4">
+                    <p className="text-sm font-bold text-white leading-tight">{stat.label}</p>
+                    <p className="text-[11px] text-white/80 mt-0.5 font-medium">
                       {stat.sub}
                     </p>
                   </div>
@@ -1000,33 +891,30 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* SEJARAH GROW BARENG — SLIDER + INDIKATOR POSISI + CTA VOLUNTEER */}
+        {/* SEJARAH GROW BARENG — SLIDER + CTA VOLUNTEER */}
         <ScrollReveal>
-          <section id="sejarah" className="mb-16">
-            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-5">
+          <section id="sejarah" className="mb-12 sm:mb-14">
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-4">
               <div>
-                <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#0369A1] mb-1">
+                <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#0369A1] mb-1">
                   Perjalanan Kami
                 </p>
                 <h2 className="text-2xl sm:text-3xl font-extrabold tracking-[-0.02em] text-[#053326]">
                   Jejak Grow Bareng (2021–2027)
                 </h2>
-                <p className="text-xs font-medium text-[#134E3A]/75 mt-1">
-                  Geser ke samping untuk melihat perjalanan kami dari awal hingga 2027.
-                </p>
               </div>
               <div className="flex items-center gap-2 self-start sm:self-auto">
                 <button
                   type="button"
                   onClick={() => slideJourney("prev")}
-                  className="btn-shine px-4 py-2 rounded-full bg-[#047857] hover:bg-[#065F46] text-xs font-bold text-white shadow-md transition-all active:scale-95 cursor-pointer"
+                  className="px-4 py-2 rounded-full bg-[#047857] hover:bg-[#065F46] text-xs font-bold text-white shadow-sm transition-all active:scale-95 cursor-pointer"
                 >
                   Sebelumnya
                 </button>
                 <button
                   type="button"
                   onClick={() => slideJourney("next")}
-                  className="btn-shine px-4 py-2 rounded-full bg-[#047857] hover:bg-[#065F46] text-xs font-bold text-white shadow-md transition-all active:scale-95 cursor-pointer"
+                  className="px-4 py-2 rounded-full bg-[#047857] hover:bg-[#065F46] text-xs font-bold text-white shadow-sm transition-all active:scale-95 cursor-pointer"
                 >
                   Berikutnya
                 </button>
@@ -1036,13 +924,13 @@ export default function HomePage() {
             <div
               ref={journeyScrollRef}
               onScroll={handleJourneyScroll}
-              className="flex gap-4 overflow-x-auto pb-3 snap-x snap-mandatory no-scrollbar"
+              className="flex gap-3.5 overflow-x-auto pb-2 snap-x snap-mandatory no-scrollbar"
             >
               {JOURNEY_ITEMS.map((item, idx) => (
                 <article
                   key={item.year}
-                  className={`snap-start shrink-0 w-[260px] sm:w-[290px] rounded-3xl border-2 bg-gradient-to-br ${item.tint} p-5 shadow-[0_8px_22px_rgba(6,78,59,0.08)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_14px_30px_rgba(6,78,59,0.14)] ${
-                    idx === journeyIndex ? "ring-2 ring-emerald-500/40" : ""
+                  className={`snap-start shrink-0 w-[260px] sm:w-[285px] rounded-3xl border bg-gradient-to-br ${item.tint} p-5 shadow-[0_6px_16px_rgba(6,78,59,0.05)] transition-all duration-300 hover:-translate-y-0.5 ${
+                    idx === journeyIndex ? "ring-2 ring-emerald-500/35" : ""
                   }`}
                 >
                   <span
@@ -1060,8 +948,7 @@ export default function HomePage() {
               ))}
             </div>
 
-            {/* Indikator posisi slider */}
-            <div className="mt-2 flex items-center justify-center gap-1.5">
+            <div className="mt-2.5 flex items-center justify-center gap-1.5">
               {JOURNEY_ITEMS.map((item, idx) => (
                 <button
                   key={item.year}
@@ -1070,29 +957,29 @@ export default function HomePage() {
                   onClick={() => scrollToJourneyIndex(idx)}
                   className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${
                     idx === journeyIndex
-                      ? "w-8 bg-[#047857]"
+                      ? "w-7 bg-[#047857]"
                       : "w-2 bg-emerald-400/50 hover:bg-emerald-500/70"
                   }`}
                 />
               ))}
             </div>
 
-            {/* CTA Volunteer menyatu dengan Perjalanan Grow Bareng */}
-            <div className="mt-7 rounded-3xl border border-emerald-400/50 bg-gradient-to-r from-[#047857] via-[#059669] to-[#0D9488] p-6 sm:p-7 text-white shadow-[0_16px_36px_rgba(5,150,105,0.24)] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            {/* CTA Volunteer */}
+            <div className="mt-5 rounded-3xl bg-gradient-to-r from-[#047857] via-[#059669] to-[#0D9488] px-6 py-5 text-white shadow-[0_10px_26px_rgba(5,150,105,0.2)] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div>
                 <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-emerald-100">
                   Gabung Jadi Bagian dari Tim
                 </p>
-                <h3 className="text-xl sm:text-2xl font-extrabold tracking-tight mt-1">
+                <h3 className="text-lg sm:text-xl font-extrabold tracking-tight mt-0.5">
                   Ingin ikut menulis bab berikutnya bersama Grow Bareng?
                 </h3>
-                <p className="text-xs sm:text-sm text-emerald-50/90 mt-1 font-medium">
+                <p className="text-xs text-emerald-50/90 mt-1 font-medium">
                   Kenali peran volunteer, budaya tim, dan peluang berkontribusi di program kami.
                 </p>
               </div>
               <Link
                 href="/volunteer"
-                className="btn-shine shrink-0 inline-flex items-center justify-center rounded-2xl bg-white text-[#064E3B] px-6 py-3.5 text-sm font-extrabold shadow-md transition-all duration-200 hover:-translate-y-0.5 hover:bg-emerald-50 active:scale-95"
+                className="shrink-0 inline-flex items-center justify-center rounded-2xl bg-white text-[#064E3B] px-5 py-3 text-sm font-extrabold shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-emerald-50 active:scale-95"
               >
                 Lihat Info Volunteer
               </Link>
@@ -1100,11 +987,11 @@ export default function HomePage() {
           </section>
         </ScrollReveal>
 
-        {/* KOLABORASI KAMI */}
+        {/* KOLABORASI KAMI + CTA PARTNERSHIP PAKET */}
         <ScrollReveal>
-          <section id="kolaborasi" className="mb-12">
-            <div className="mb-5">
-              <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#B45309] mb-1">
+          <section id="kolaborasi">
+            <div className="mb-4">
+              <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#B45309] mb-1">
                 Kolaborasi
               </p>
               <h2 className="text-2xl sm:text-3xl font-extrabold tracking-[-0.02em] text-[#053326]">
@@ -1112,41 +999,49 @@ export default function HomePage() {
               </h2>
             </div>
 
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3.5">
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
               {KOLABORASI_PARTNERS.map((partner) => (
                 <div
                   key={partner}
-                  className="btn-shine flex items-center justify-center text-center rounded-2xl border border-emerald-300/80 bg-gradient-to-br from-[#ECFDF5] via-[#D1FAE5]/80 to-[#E0F2FE]/80 px-4 py-4 text-xs sm:text-sm font-extrabold text-[#064E3B] shadow-[0_6px_16px_rgba(6,78,59,0.06)] transition-all duration-250 hover:-translate-y-1.5 hover:border-emerald-500 hover:shadow-[0_12px_24px_rgba(5,150,105,0.16)] active:scale-95"
+                  className="flex items-center justify-center text-center rounded-2xl border border-emerald-200/90 bg-gradient-to-br from-[#F0FDF4] to-[#E6F4FE] px-4 py-3.5 text-xs sm:text-sm font-bold text-[#064E3B] shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-emerald-400"
                 >
                   {partner}
                 </div>
               ))}
             </div>
+
+            {/* CTA Partnership Paket Kolaborasi */}
+            <div className="mt-5 rounded-3xl border border-emerald-300/80 bg-gradient-to-r from-[#064E3B] via-[#065F46] to-[#0F766E] px-6 py-5 text-white shadow-[0_10px_26px_rgba(6,78,59,0.2)] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div>
+                <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-amber-200">
+                  Open Partnership
+                </p>
+                <h3 className="text-lg sm:text-xl font-extrabold tracking-tight mt-0.5">
+                  Tertarik berkolaborasi dengan Grow Bareng?
+                </h3>
+                <p className="text-xs text-emerald-50/90 mt-1 font-medium">
+                  Lihat pilihan paket partnership, aktivasi komunitas, dan peluang kampanye bersama kami.
+                </p>
+              </div>
+              <Link
+                href="/kolaborasi"
+                className="shrink-0 inline-flex items-center justify-center rounded-2xl bg-amber-300 hover:bg-amber-200 text-[#053326] px-5 py-3 text-sm font-extrabold shadow-sm transition-all duration-200 hover:-translate-y-0.5 active:scale-95"
+              >
+                Lihat Paket Partnership
+              </Link>
+            </div>
           </section>
         </ScrollReveal>
-
-        {/* FOOTER MINI MENYATU */}
-        <footer className="pt-6 border-t border-emerald-800/15 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs font-semibold text-[#065F46]/80">
-          <p>&copy; {new Date().getFullYear()} Grow Bareng. All rights reserved.</p>
-          <a
-            href={IG_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="font-bold text-[#047857] hover:text-[#053326] transition-colors"
-          >
-            @grow.bareng
-          </a>
-        </footer>
       </main>
 
       {/* MODAL DETAIL POSTER */}
       {activeCollection && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-[#053326]/55 backdrop-blur-sm p-4"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#053326]/50 backdrop-blur-sm p-4"
           onClick={() => setActiveCollection(null)}
         >
           <div
-            className="w-full max-w-4xl max-h-[90vh] overflow-y-auto rounded-3xl border-2 border-emerald-300/80 bg-gradient-to-br from-[#ECFDF5] via-[#F0FDF4] to-[#E0F2FE] shadow-2xl"
+            className="w-full max-w-4xl max-h-[90vh] overflow-y-auto rounded-3xl border border-emerald-300/80 bg-gradient-to-br from-[#ECFDF5] via-[#F4FCF7] to-[#E6F4FE] shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="grid grid-cols-1 md:grid-cols-12">
@@ -1168,7 +1063,7 @@ export default function HomePage() {
                 </div>
 
                 {activeUploadedSlides.length > 1 && (
-                  <div className="flex items-center justify-between gap-2 px-4 py-3 border-t border-emerald-200/80 bg-[#D1FAE5]/70">
+                  <div className="flex items-center justify-between gap-2 px-4 py-3 border-t border-emerald-200/80 bg-[#D6F5E5]/70">
                     <button
                       type="button"
                       onClick={() =>
@@ -1178,7 +1073,7 @@ export default function HomePage() {
                             activeUploadedSlides.length
                         )
                       }
-                      className="btn-shine text-xs font-bold px-3.5 py-2 rounded-full bg-[#047857] text-white hover:bg-[#065F46] transition-all active:scale-95 cursor-pointer"
+                      className="text-xs font-bold px-3.5 py-2 rounded-full bg-[#047857] text-white hover:bg-[#065F46] transition-all active:scale-95 cursor-pointer"
                     >
                       Sebelumnya
                     </button>
@@ -1206,7 +1101,7 @@ export default function HomePage() {
                           (prev) => (prev + 1) % activeUploadedSlides.length
                         )
                       }
-                      className="btn-shine text-xs font-bold px-3.5 py-2 rounded-full bg-[#047857] text-white hover:bg-[#065F46] transition-all active:scale-95 cursor-pointer"
+                      className="text-xs font-bold px-3.5 py-2 rounded-full bg-[#047857] text-white hover:bg-[#065F46] transition-all active:scale-95 cursor-pointer"
                     >
                       Berikutnya
                     </button>
@@ -1265,7 +1160,7 @@ export default function HomePage() {
                   <Link
                     href={activeCollection.ctaHref}
                     onClick={() => setActiveCollection(null)}
-                    className="btn-shine flex items-center justify-center w-full py-3.5 rounded-2xl bg-gradient-to-r from-[#047857] to-[#10B981] text-white text-sm font-bold shadow-lg shadow-emerald-700/20 transition-all duration-200 hover:-translate-y-0.5 active:scale-[0.98]"
+                    className="flex items-center justify-center w-full py-3.5 rounded-2xl bg-[#047857] hover:bg-[#065F46] text-white text-sm font-bold shadow-sm transition-all duration-200 hover:-translate-y-0.5 active:scale-[0.98]"
                   >
                     {activeCollection.ctaLabel}
                   </Link>
