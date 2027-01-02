@@ -30,12 +30,17 @@ const TIGA_RUANG_TUMBUH: RuangTumbuh[] = [
     title: "Baca Bareng Club",
     subtitle: "30-Day Challenge · Digital Detox",
     description:
-      "Ruang hangat untuk konsisten membaca setiap pagi lewat 30 Day Morning Reading Challenge atau rehat sejenak dari layar di sesi Digital Detox.",
+      "Ruang hangat untuk konsisten membaca setiap pagi lewat 30 Day Morning Reading Challenge, rehat di Digital Detox, dan diskusi di Belajar Bareng Talks.",
     ctaLabel: "Buka Baca Bareng",
     href: "/baca-bareng",
     accent: "sky",
     badgeText: "HABIT & LITERASI",
-    highlights: ["30 Day Reading", "Digital Detox", "Sharing Session"],
+    highlights: [
+      "30 Day Reading",
+      "Digital Detox",
+      "Sharing Session",
+      "Belajar Bareng Talks",
+    ],
   },
   {
     id: "hm",
@@ -93,16 +98,22 @@ const POSTER_COLLECTIONS: PosterCollection[] = [
     ip: "talks",
     tag: "Grow Bareng Talks",
     title: "Belajar Bareng Talks",
-    summary: "Sesi diskusi, bedah perspektif, dan insight bersama praktisi inspiratif.",
+    summary:
+      "Sesi diskusi, bedah perspektif, dan insight bersama praktisi inspiratif.",
     fullDescription:
       "Belajar Bareng Talks hadir sebagai ruang bertukar pikiran yang santai namun mendalam. Mulai dari karier, kebiasaan harian, kesehatan mental, hingga keberanian mengambil langkah pertama bersama pembicara pilihan.",
     date: "Segera Hadir · 2027",
     location: "Online & Offline Session",
-    ctaLabel: "Lihat Info Festival & Talks",
-    ctaHref: "/berani-mulai-festival",
-    accent: "amber",
+    ctaLabel: "Daftar Baca Bareng Club",
+    ctaHref: "/baca-bareng",
+    accent: "sky",
     slides: [
-      { id: "t-1", label: "Poster Utama", caption: "Teaser Belajar Bareng Talks 2027", imageUrl: "" },
+      {
+        id: "t-1",
+        label: "Poster Utama",
+        caption: "Teaser Belajar Bareng Talks 2027",
+        imageUrl: "",
+      },
     ],
   },
   {
@@ -119,7 +130,12 @@ const POSTER_COLLECTIONS: PosterCollection[] = [
     ctaHref: "/30-day-challenge",
     accent: "sky",
     slides: [
-      { id: "br-1", label: "Poster Utama", caption: "30-Day Morning Reading Challenge", imageUrl: "" },
+      {
+        id: "br-1",
+        label: "Poster Utama",
+        caption: "30-Day Morning Reading Challenge",
+        imageUrl: "",
+      },
     ],
   },
   {
@@ -136,7 +152,12 @@ const POSTER_COLLECTIONS: PosterCollection[] = [
     ctaHref: "/digital-detox",
     accent: "sky",
     slides: [
-      { id: "bd-1", label: "Poster Utama", caption: "Digital Detox Offline Session", imageUrl: "" },
+      {
+        id: "bd-1",
+        label: "Poster Utama",
+        caption: "Digital Detox Offline Session",
+        imageUrl: "",
+      },
     ],
   },
   {
@@ -144,7 +165,8 @@ const POSTER_COLLECTIONS: PosterCollection[] = [
     ip: "hm",
     tag: "Hours & Miles",
     title: "Running & Back to Nature",
-    summary: "Lari santai pemula friendly serta eksplorasi alam bareng circle baru.",
+    summary:
+      "Lari santai pemula friendly serta eksplorasi alam bareng circle baru.",
     fullDescription:
       "Hours & Miles menggabungkan olahraga ringan dengan suasana sosial yang hangat. Pilih lari santai di kawasan GBK untuk memperluas koneksi atau trip alam terkurasi untuk mengisi ulang energi.",
     date: "Jadwal Terkurasi",
@@ -153,7 +175,12 @@ const POSTER_COLLECTIONS: PosterCollection[] = [
     ctaHref: "/hours-and-miles",
     accent: "orange",
     slides: [
-      { id: "hm-1", label: "Poster Utama", caption: "Hours & Miles Running & Networking", imageUrl: "" },
+      {
+        id: "hm-1",
+        label: "Poster Utama",
+        caption: "Hours & Miles Running & Networking",
+        imageUrl: "",
+      },
     ],
   },
 ];
@@ -191,7 +218,7 @@ const TRACTION_STATS: TractionItem[] = [
     label: "Active Members",
     sub: "Telegram & WhatsApp",
     chip: "Komunitas Aktif",
-    gradient: "from-[#075985] via-[#0369A1] to-[#0F766E]",
+    gradient: "from-[#0284C7] via-[#0369A1] to-[#0F766E]",
     watermark: "8K",
   },
   {
@@ -202,7 +229,7 @@ const TRACTION_STATS: TractionItem[] = [
     label: "Posts",
     sub: "Konten konsisten",
     chip: "Edukasi Rutin",
-    gradient: "from-[#047857] via-[#0F766E] to-[#059669]",
+    gradient: "from-[#059669] via-[#0F766E] to-[#047857]",
     watermark: "1K",
   },
   {
@@ -212,7 +239,7 @@ const TRACTION_STATS: TractionItem[] = [
     label: "Volunteer Alumni",
     sub: "Tim berdedikasi",
     chip: "Lintas Kota",
-    gradient: "from-[#064E3B] via-[#065F46] to-[#047857]",
+    gradient: "from-[#064E3B] via-[#065F46] to-[#0D9488]",
     watermark: "100+",
   },
   {
@@ -234,7 +261,7 @@ const JOURNEY_ITEMS = [
     title: "TikTok Personal Account",
     desc: "Langkah awal berbagi cerita & insight self-development secara konsisten.",
     tint: "from-[#E1F7EB] to-[#EFFCF6] border-emerald-300",
-    activeBorder: "border-[#059669] shadow-[0_12px_26px_rgba(5,150,105,0.16)]",
+    activeBorder: "border-[#059669] shadow-[0_12px_26px_rgba(5,150,105,0.18)]",
     badge: "bg-[#065F46] text-white",
   },
   {
@@ -242,7 +269,7 @@ const JOURNEY_ITEMS = [
     title: "Telegram Communities",
     desc: "Ruang kumpul pertama bagi anak muda yang ingin bertumbuh bareng.",
     tint: "from-[#E6F4FE] to-[#F0F9FF] border-sky-300",
-    activeBorder: "border-[#0284C7] shadow-[0_12px_26px_rgba(2,132,199,0.16)]",
+    activeBorder: "border-[#0284C7] shadow-[0_12px_26px_rgba(2,132,199,0.18)]",
     badge: "bg-[#075985] text-white",
   },
   {
@@ -250,7 +277,7 @@ const JOURNEY_ITEMS = [
     title: "Build Grow Bareng",
     desc: "Resmi hadir sebagai platform pengembangan diri #BeraniMulaiLagi.",
     tint: "from-[#FFF1E6] to-[#FFF7ED] border-orange-300",
-    activeBorder: "border-[#EA580C] shadow-[0_12px_26px_rgba(234,88,12,0.16)]",
+    activeBorder: "border-[#EA580C] shadow-[0_12px_26px_rgba(234,88,12,0.18)]",
     badge: "bg-[#EA580C] text-white",
   },
   {
@@ -258,7 +285,7 @@ const JOURNEY_ITEMS = [
     title: "10.000 Followers Instagram",
     desc: "Ekosistem berkembang pesat secara organik melalui konten yang relate.",
     tint: "from-[#E0F7F4] to-[#ECFDF5] border-teal-300",
-    activeBorder: "border-[#0D9488] shadow-[0_12px_26px_rgba(13,148,136,0.16)]",
+    activeBorder: "border-[#0D9488] shadow-[0_12px_26px_rgba(13,148,136,0.18)]",
     badge: "bg-[#0F766E] text-white",
   },
   {
@@ -266,7 +293,7 @@ const JOURNEY_ITEMS = [
     title: "Kolaborasi & Offline Activity",
     desc: "Menjalankan kampanye kolaborasi brand dan aktivitas tatap muka.",
     tint: "from-[#E6F4FE] to-[#ECFDF5] border-sky-300",
-    activeBorder: "border-[#0284C7] shadow-[0_12px_26px_rgba(2,132,199,0.16)]",
+    activeBorder: "border-[#0284C7] shadow-[0_12px_26px_rgba(2,132,199,0.18)]",
     badge: "bg-[#0369A1] text-white",
   },
   {
@@ -274,7 +301,7 @@ const JOURNEY_ITEMS = [
     title: "Ekosistem & Subscription",
     desc: "30 Days Challenge bulanan, 100+ alumni volunteer, rating kepuasan 4.8/5.",
     tint: "from-[#D7F5E5] to-[#ECFDF5] border-emerald-400",
-    activeBorder: "border-[#047857] shadow-[0_12px_26px_rgba(4,120,87,0.18)]",
+    activeBorder: "border-[#047857] shadow-[0_12px_26px_rgba(4,120,87,0.2)]",
     badge: "bg-[#064E3B] text-white",
   },
   {
@@ -282,7 +309,7 @@ const JOURNEY_ITEMS = [
     title: "Ekspansi & Festival",
     desc: "Hadir di Bandung & Yogyakarta, menyelenggarakan festival sendiri, dan berkembang menjadi social media agency.",
     tint: "from-[#FDEFC7] to-[#FFFBEB] border-amber-400",
-    activeBorder: "border-[#B45309] shadow-[0_12px_26px_rgba(180,83,9,0.16)]",
+    activeBorder: "border-[#B45309] shadow-[0_12px_26px_rgba(180,83,9,0.18)]",
     badge: "bg-[#92400E] text-white",
   },
 ];
@@ -305,8 +332,8 @@ const KOLABORASI_PARTNERS = [
 function RuangLogo({ id }: { id: "bbc" | "hm" | "bmf" }) {
   if (id === "bbc") {
     return (
-      <div className="h-16 w-[200px] flex items-center justify-start overflow-visible">
-        <div className="origin-left scale-[1.12] flex items-center [&>*]:max-h-14 [&>*]:w-auto [&>*]:object-contain">
+      <div className="h-14 w-[190px] flex items-center justify-start overflow-visible">
+        <div className="origin-left scale-[1.08] flex items-center [&>*]:max-h-13 [&>*]:w-auto [&>*]:object-contain">
           <BacaBarengLogo size="md" />
         </div>
       </div>
@@ -314,16 +341,16 @@ function RuangLogo({ id }: { id: "bbc" | "hm" | "bmf" }) {
   }
   if (id === "hm") {
     return (
-      <div className="h-16 w-[200px] flex items-center justify-start overflow-visible">
-        <div className="origin-left scale-[1.28] flex items-center [&>*]:max-h-14 [&>*]:w-auto [&>*]:object-contain">
+      <div className="h-14 w-[190px] flex items-center justify-start overflow-visible">
+        <div className="origin-left scale-[1.24] flex items-center [&>*]:max-h-13 [&>*]:w-auto [&>*]:object-contain">
           <HoursAndMilesLogo size="md" />
         </div>
       </div>
     );
   }
   return (
-    <div className="h-16 w-[200px] flex items-center justify-start overflow-visible">
-      <div className="origin-left scale-[1.28] flex items-center [&>*]:max-h-14 [&>*]:w-auto [&>*]:object-contain">
+    <div className="h-14 w-[190px] flex items-center justify-start overflow-visible">
+      <div className="origin-left scale-[1.24] flex items-center [&>*]:max-h-13 [&>*]:w-auto [&>*]:object-contain">
         <BeraniMulaiLogo size="md" />
       </div>
     </div>
@@ -360,45 +387,51 @@ function PosterPlaceholderVisual({
 
   return (
     <div
-      className={`relative w-full h-full flex flex-col items-center justify-center overflow-hidden bg-gradient-to-br ${bgGradient} p-6 text-center`}
+      className={`relative w-full h-full flex flex-col items-center justify-center overflow-hidden bg-gradient-to-br ${bgGradient} p-5 text-center`}
     >
-      <div className={`animate-spin-slow absolute w-48 h-48 rounded-full border border-dashed ${ringColor}`} />
-      <div className={`absolute w-32 h-32 rounded-full border ${ringColor}`} />
+      <div
+        className={`animate-spin-slow absolute w-44 h-44 rounded-full border border-dashed ${ringColor}`}
+      />
+      <div className={`absolute w-28 h-28 rounded-full border ${ringColor}`} />
 
       <div className="relative z-10 flex flex-col items-center">
         {ip === "bbc" && (
-          <div className="scale-[1.08] mb-3 [&>*]:max-h-14 [&>*]:w-auto">
+          <div className="scale-[1.04] mb-2.5 [&>*]:max-h-12 [&>*]:w-auto">
             <BacaBarengLogo size="md" />
           </div>
         )}
         {ip === "hm" && (
-          <div className="scale-[1.2] mb-3 [&>*]:max-h-14 [&>*]:w-auto">
+          <div className="scale-[1.16] mb-2.5 [&>*]:max-h-12 [&>*]:w-auto">
             <HoursAndMilesLogo size="md" />
           </div>
         )}
         {ip === "bmf" && (
-          <div className="scale-[1.2] mb-3 [&>*]:max-h-14 [&>*]:w-auto">
+          <div className="scale-[1.16] mb-2.5 [&>*]:max-h-12 [&>*]:w-auto">
             <BeraniMulaiLogo size="md" />
           </div>
         )}
         {ip === "talks" && (
-          <div className="flex flex-col items-center mb-3">
-            <span className="text-xs font-extrabold tracking-[0.2em] uppercase text-[#92400E]">
+          <div className="flex flex-col items-center mb-2.5">
+            <span className="text-xs font-extrabold tracking-[0.2em] uppercase text-[#0369A1]">
               Belajar Bareng
             </span>
-            <span className="text-[11px] font-bold tracking-[0.28em] uppercase text-[#064E3B]/80 mt-1">
+            <span className="text-[11px] font-bold tracking-[0.28em] uppercase text-[#0C4A6E]/80 mt-0.5">
               Talks
             </span>
           </div>
         )}
 
         <span
-          className={`inline-block text-[10px] font-bold uppercase tracking-[0.16em] px-3.5 py-1 rounded-full shadow-sm ${badgeClass}`}
+          className={`inline-block text-[10px] font-bold uppercase tracking-[0.16em] px-3 py-1 rounded-full shadow-sm ${badgeClass}`}
         >
           Segera Hadir
         </span>
         {label && (
-          <p className={`text-[11px] mt-2 font-semibold ${isHM ? "text-white/95" : "text-[#064E3B]/75"}`}>
+          <p
+            className={`text-[11px] mt-1.5 font-semibold ${
+              isHM ? "text-white/95" : "text-[#064E3B]/75"
+            }`}
+          >
             {label}
           </p>
         )}
@@ -454,7 +487,8 @@ function CountUpNumber({
 
 export default function HomePage() {
   const [selectedId, setSelectedId] = useState<RuangTumbuh["id"]>("hm");
-  const [activeCollection, setActiveCollection] = useState<PosterCollection | null>(null);
+  const [activeCollection, setActiveCollection] =
+    useState<PosterCollection | null>(null);
   const [statsVisible, setStatsVisible] = useState(false);
   const [statsTrigger, setStatsTrigger] = useState(0);
   const [scrollPct, setScrollPct] = useState(0);
@@ -467,7 +501,9 @@ export default function HomePage() {
     const onScroll = () => {
       const top = window.scrollY;
       const height = document.documentElement.scrollHeight - window.innerHeight;
-      setScrollPct(height > 0 ? Math.min(100, Math.max(0, (top / height) * 100)) : 0);
+      setScrollPct(
+        height > 0 ? Math.min(100, Math.max(0, (top / height) * 100)) : 0
+      );
     };
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -533,14 +569,16 @@ export default function HomePage() {
           100% { background-position: 0% 50%; }
         }
         @keyframes auroraMove1 {
-          0% { transform: translate3d(-8%, -6%, 0) scale(1); }
-          50% { transform: translate3d(10%, 8%, 0) scale(1.12); }
-          100% { transform: translate3d(-8%, -6%, 0) scale(1); }
+          0%, 100% { transform: translate3d(-10%, -8%, 0) scale(1); }
+          50% { transform: translate3d(12%, 10%, 0) scale(1.16); }
         }
         @keyframes auroraMove2 {
-          0% { transform: translate3d(8%, 4%, 0) scale(1.05); }
-          50% { transform: translate3d(-10%, -8%, 0) scale(1.15); }
-          100% { transform: translate3d(8%, 4%, 0) scale(1.05); }
+          0%, 100% { transform: translate3d(10%, 6%, 0) scale(1.06); }
+          50% { transform: translate3d(-12%, -10%, 0) scale(1.18); }
+        }
+        @keyframes auroraMove3 {
+          0%, 100% { transform: translate3d(0%, 12%, 0) scale(0.96); }
+          50% { transform: translate3d(8%, -12%, 0) scale(1.14); }
         }
         @keyframes spinSlow {
           from { transform: rotate(0deg); }
@@ -548,34 +586,47 @@ export default function HomePage() {
         }
         @keyframes floatGentle {
           0%, 100% { transform: translateY(0px); }
-          50% { transform: translateY(-4px); }
+          50% { transform: translateY(-5px); }
         }
         @keyframes cardShimmer {
           0% { transform: translateX(-120%) skewX(-18deg); }
           100% { transform: translateX(240%) skewX(-18deg); }
         }
+        @keyframes btnShimmer {
+          0% { transform: translateX(-140%) skewX(-20deg); }
+          100% { transform: translateX(260%) skewX(-20deg); }
+        }
         @keyframes orbFloat {
           0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
-          50% { transform: translate3d(18px, -24px, 0) scale(1.12); }
+          50% { transform: translate3d(22px, -28px, 0) scale(1.15); }
+        }
+        @keyframes fadeUp {
+          from { opacity: 0; transform: translateY(14px); }
+          to { opacity: 1; transform: translateY(0); }
         }
 
         .bg-grow-animated {
           background: linear-gradient(
             130deg,
-            #d4f5e4 0%,
-            #b8ebd2 28%,
-            #cdeef0 60%,
-            #e2f8ec 100%
+            #c7f5dd 0%,
+            #a6ebd0 26%,
+            #c2eef4 54%,
+            #dcf7ea 80%,
+            #b8eed9 100%
           );
-          background-size: 240% 240%;
-          animation: gradientShift 14s ease-in-out infinite;
+          background-size: 280% 280%;
+          animation: gradientShift 13s ease-in-out infinite;
         }
-        .animate-aurora-1 { animation: auroraMove1 16s ease-in-out infinite; }
-        .animate-aurora-2 { animation: auroraMove2 20s ease-in-out infinite; }
+        .animate-aurora-1 { animation: auroraMove1 14s ease-in-out infinite; }
+        .animate-aurora-2 { animation: auroraMove2 17s ease-in-out infinite; }
+        .animate-aurora-3 { animation: auroraMove3 20s ease-in-out infinite; }
         .animate-spin-slow { animation: spinSlow 28s linear infinite; }
-        .animate-float-gentle { animation: floatGentle 6s ease-in-out infinite; }
+        .animate-spin-rev { animation: spinSlow 38s linear infinite reverse; }
+        .animate-float-gentle { animation: floatGentle 5.5s ease-in-out infinite; }
         .animate-card-shimmer { animation: cardShimmer 0.9s ease-out forwards; }
-        .animate-orb-float { animation: orbFloat 10s ease-in-out infinite; }
+        .animate-btn-shimmer { animation: btnShimmer 4s ease-in-out infinite; }
+        .animate-orb-float { animation: orbFloat 9.5s ease-in-out infinite; }
+        .animate-fade-up { animation: fadeUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) both; }
         .no-scrollbar::-webkit-scrollbar { display: none; }
         .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
       `}</style>
@@ -588,64 +639,99 @@ export default function HomePage() {
         />
       </div>
 
-      {/* Latar Belakang Konsisten Hijau Terang Grow Bareng + Elemen Bergerak */}
+      {/* Latar Belakang Hijau Terang Grow Bareng + Animasi Lebih Hidup */}
       <div className="bg-grow-animated pointer-events-none fixed inset-0 z-0 overflow-hidden">
         <div
-          className="animate-aurora-1 absolute -top-[18%] -left-[12%] h-[62vh] w-[62vw] rounded-full opacity-70"
+          className="animate-aurora-1 absolute -top-[18%] -left-[12%] h-[66vh] w-[66vw] rounded-full opacity-75"
           style={{
             background:
-              "radial-gradient(circle, rgba(16,185,129,0.34) 0%, rgba(52,211,153,0.16) 45%, transparent 72%)",
+              "radial-gradient(circle, rgba(16,185,129,0.42) 0%, rgba(52,211,153,0.2) 45%, transparent 72%)",
             filter: "blur(64px)",
           }}
         />
         <div
-          className="animate-aurora-2 absolute top-[16%] -right-[14%] h-[66vh] w-[58vw] rounded-full opacity-60"
+          className="animate-aurora-2 absolute top-[14%] -right-[14%] h-[68vh] w-[62vw] rounded-full opacity-70"
           style={{
             background:
-              "radial-gradient(circle, rgba(13,148,136,0.22) 0%, rgba(52,211,153,0.16) 48%, transparent 74%)",
+              "radial-gradient(circle, rgba(14,165,233,0.26) 0%, rgba(13,148,136,0.22) 48%, transparent 74%)",
             filter: "blur(72px)",
           }}
         />
-        <div className="animate-orb-float absolute top-[24%] left-[8%] h-24 w-24 rounded-full bg-emerald-400/20 blur-xl" />
         <div
-          className="animate-orb-float absolute top-[56%] right-[12%] h-32 w-32 rounded-full bg-teal-400/20 blur-2xl"
-          style={{ animationDelay: "2.2s" }}
+          className="animate-aurora-3 absolute -bottom-[18%] left-[18%] h-[62vh] w-[62vw] rounded-full opacity-65"
+          style={{
+            background:
+              "radial-gradient(circle, rgba(5,150,105,0.28) 0%, rgba(167,243,208,0.24) 50%, transparent 74%)",
+            filter: "blur(70px)",
+          }}
+        />
+        <div className="animate-orb-float absolute top-[20%] left-[6%] h-28 w-28 rounded-full bg-emerald-400/25 blur-xl" />
+        <div
+          className="animate-orb-float absolute top-[52%] right-[10%] h-36 w-36 rounded-full bg-teal-400/25 blur-2xl"
+          style={{ animationDelay: "2s" }}
         />
         <div
-          className="animate-orb-float absolute bottom-[14%] left-[32%] h-20 w-20 rounded-full bg-sky-400/20 blur-xl"
-          style={{ animationDelay: "4s" }}
+          className="animate-orb-float absolute bottom-[12%] left-[28%] h-24 w-24 rounded-full bg-sky-400/22 blur-xl"
+          style={{ animationDelay: "3.8s" }}
         />
-        <div className="animate-spin-slow absolute -top-24 -right-24 h-80 w-80 rounded-full border border-dashed border-emerald-700/15" />
+        <div
+          className="animate-orb-float absolute top-[36%] left-[48%] h-20 w-20 rounded-full bg-emerald-300/25 blur-xl"
+          style={{ animationDelay: "5s" }}
+        />
+        <div className="animate-spin-slow absolute -top-24 -right-24 h-80 w-80 rounded-full border border-dashed border-emerald-700/18" />
+        <div className="animate-spin-rev absolute -bottom-28 -left-24 h-72 w-72 rounded-full border border-dashed border-teal-700/15" />
       </div>
 
-      <main className="relative z-10 max-w-6xl mx-auto px-5 sm:px-8 pt-28 sm:pt-32 pb-16">
-        {/* HERO + AKSES CEPAT VOLUNTEER & PARTNERSHIP */}
-        <section className="mb-10">
+      <main className="relative z-10 max-w-6xl mx-auto px-5 sm:px-8 pt-24 sm:pt-28 pb-10">
+        {/* HERO + AKSES CEPAT VOLUNTEER & PARTNERSHIP (COMPACT & BERANIMASI) */}
+        <section className="animate-fade-up mb-8">
           <div className="max-w-2xl">
-            <h1 className="text-3xl sm:text-5xl font-extrabold tracking-[-0.03em] text-[#053326] leading-[1.1]">
+            <h1 className="text-3xl sm:text-5xl font-extrabold tracking-[-0.03em] text-[#053326] leading-[1.08]">
               Tiga Ruang Tumbuh
             </h1>
-            <p className="text-sm sm:text-base text-[#134E3A]/85 mt-2.5 leading-relaxed font-medium">
+            <p className="text-sm sm:text-base text-[#134E3A]/85 mt-2 leading-relaxed font-medium">
               Pilih ruang bertumbuhmu hari ini bersama GrowMates. Mulai dari membangun kebiasaan baik, bergerak bersama, hingga berani mengambil langkah pertama.
             </p>
 
-            <div className="mt-5 flex flex-wrap gap-3">
+            {/* Tombol Akses Cepat Beranimasi & Berwarna */}
+            <div className="mt-4 flex flex-wrap gap-2.5">
               <Link
                 href="/volunteer"
-                className="inline-flex items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-[#047857] to-[#0D9488] hover:from-[#065F46] hover:to-[#0F766E] text-white px-5 py-2.5 text-xs sm:text-sm font-bold shadow-sm transition-all duration-200 hover:-translate-y-0.5 active:scale-95"
+                className="relative overflow-hidden inline-flex items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-[#059669] via-[#047857] to-[#0D9488] hover:from-[#065F46] hover:to-[#0F766E] text-white px-5 py-2.5 text-xs sm:text-sm font-extrabold shadow-[0_8px_20px_rgba(4,120,87,0.28)] transition-all duration-200 hover:-translate-y-0.5 active:scale-95"
               >
-                <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.2}>
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M18 18.72a9.094 9.094 0 0 0 3.741-.479 3 3 0 0 0-4.682-2.72m.94 3.198.001.031c0 .225-.012.447-.037.666A11.944 11.944 0 0 1 12 21c-2.17 0-4.207-.576-5.963-1.584A6.062 6.062 0 0 1 6 18.719m12 0a5.971 5.971 0 0 0-.941-3.197m0 0A5.995 5.995 0 0 0 12 12.75a5.995 5.995 0 0 0-5.058 2.772m0 0a3 3 0 0 0-4.681 2.72 8.986 8.986 0 0 0 3.74.477m.94-3.197a5.971 5.971 0 0 0-.94 3.197M15 6.75a3 3 0 1 1-6 0 3 3 0 0 1 6 0Zm6 3a2.25 2.25 0 1 1-4.5 0 2.25 2.25 0 0 1 4.5 0Zm-13.5 0a2.25 2.25 0 1 1-4.5 0 2.25 2.25 0 0 1 4.5 0Z" />
+                <span className="animate-btn-shimmer pointer-events-none absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-white/30 to-transparent" />
+                <svg
+                  className="w-4 h-4 relative z-10"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                  strokeWidth={2.2}
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    d="M18 18.72a9.094 9.094 0 0 0 3.741-.479 3 3 0 0 0-4.682-2.72m.94 3.198.001.031c0 .225-.012.447-.037.666A11.944 11.944 0 0 1 12 21c-2.17 0-4.207-.576-5.963-1.584A6.062 6.062 0 0 1 6 18.719m12 0a5.971 5.971 0 0 0-.941-3.197m0 0A5.995 5.995 0 0 0 12 12.75a5.995 5.995 0 0 0-5.058 2.772m0 0a3 3 0 0 0-4.681 2.72 8.986 8.986 0 0 0 3.74.477m.94-3.197a5.971 5.971 0 0 0-.94 3.197M15 6.75a3 3 0 1 1-6 0 3 3 0 0 1 6 0Zm6 3a2.25 2.25 0 1 1-4.5 0 2.25 2.25 0 0 1 4.5 0Zm-13.5 0a2.25 2.25 0 1 1-4.5 0 2.25 2.25 0 0 1 4.5 0Z"
+                  />
                 </svg>
-                <span>Daftar Volunteer</span>
+                <span className="relative z-10">Daftar Volunteer</span>
               </Link>
 
               <Link
                 href="/kolaborasi"
-                className="inline-flex items-center justify-center gap-2 rounded-2xl border border-emerald-700/25 bg-white/75 hover:bg-white text-[#053326] px-5 py-2.5 text-xs sm:text-sm font-bold shadow-sm transition-all duration-200 hover:-translate-y-0.5 active:scale-95"
+                className="inline-flex items-center justify-center gap-2 rounded-2xl border-2 border-emerald-500/35 bg-white/85 hover:bg-white text-[#053326] px-5 py-2.5 text-xs sm:text-sm font-extrabold shadow-[0_6px_16px_rgba(4,120,87,0.1)] transition-all duration-200 hover:-translate-y-0.5 hover:border-emerald-500/60 active:scale-95"
               >
-                <svg className="w-4 h-4 text-[#047857]" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.2}>
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M20.25 14.15v4.25c0 1.094-.787 2.036-1.872 2.18-2.087.277-4.216.42-6.378.42s-4.291-.143-6.378-.42c-1.085-.144-1.872-1.086-1.872-2.18v-4.25m16.5 0a2.18 2.18 0 0 0 .75-1.661V8.706c0-1.081-.768-2.015-1.837-2.175a48.114 48.114 0 0 0-3.413-.387m4.5 8.006c-.194.165-.42.295-.673.38A23.978 23.978 0 0 1 12 15.75c-2.648 0-5.195-.429-7.577-1.22a2.016 2.016 0 0 1-.673-.38m0 0A2.18 2.18 0 0 1 3 12.489V8.706c0-1.081.768-2.015 1.837-2.175a48.111 48.111 0 0 1 3.413-.387m7.5 0V5.25A2.25 2.25 0 0 0 13.5 3h-3a2.25 2.25 0 0 0-2.25 2.25v.894m7.5 0a48.667 48.667 0 0 0-7.5 0" />
+                <svg
+                  className="w-4 h-4 text-[#047857]"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                  strokeWidth={2.2}
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    d="M20.25 14.15v4.25c0 1.094-.787 2.036-1.872 2.18-2.087.277-4.216.42-6.378.42s-4.291-.143-6.378-.42c-1.085-.144-1.872-1.086-1.872-2.18v-4.25m16.5 0a2.18 2.18 0 0 0 .75-1.661V8.706c0-1.081-.768-2.015-1.837-2.175a48.114 48.114 0 0 0-3.413-.387m4.5 8.006c-.194.165-.42.295-.673.38A23.978 23.978 0 0 1 12 15.75c-2.648 0-5.195-.429-7.577-1.22a2.016 2.016 0 0 1-.673-.38m0 0A2.18 2.18 0 0 1 3 12.489V8.706c0-1.081.768-2.015 1.837-2.175a48.111 48.111 0 0 1 3.413-.387m7.5 0V5.25A2.25 2.25 0 0 0 13.5 3h-3a2.25 2.25 0 0 0-2.25 2.25v.894m7.5 0a48.667 48.667 0 0 0-7.5 0"
+                  />
                 </svg>
                 <span>Kolaborasi &amp; Partnership</span>
               </Link>
@@ -653,9 +739,9 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* TIGA RUANG TUMBUH (WARNA SESUAI MASING-MASING LOGO + SHIMMER KLIK) */}
-        <section id="ruang-tumbuh" className="mb-14">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-5 items-stretch">
+        {/* TIGA RUANG TUMBUH */}
+        <section id="ruang-tumbuh" className="mb-10">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 items-stretch">
             {TIGA_RUANG_TUMBUH.map((item) => {
               const isSelected = selectedId === item.id;
               const isHM = item.id === "hm";
@@ -663,15 +749,15 @@ export default function HomePage() {
 
               const cardStyles = isHM
                 ? isSelected
-                  ? "border-orange-300 bg-gradient-to-br from-[#C2410C] via-[#EA580C] to-[#F59E0B] text-white shadow-[0_18px_36px_rgba(234,88,12,0.32)] scale-[1.015]"
-                  : "border-orange-400/50 bg-gradient-to-br from-[#EA580C]/92 via-[#F97316]/90 to-[#F59E0B]/92 text-white shadow-[0_8px_22px_rgba(234,88,12,0.2)] hover:border-orange-200"
+                  ? "border-orange-300 bg-gradient-to-br from-[#C2410C] via-[#EA580C] to-[#F59E0B] text-white shadow-[0_18px_36px_rgba(234,88,12,0.34)] scale-[1.015]"
+                  : "border-orange-400/60 bg-gradient-to-br from-[#EA580C]/92 via-[#F97316]/90 to-[#F59E0B]/92 text-white shadow-[0_8px_22px_rgba(234,88,12,0.22)] hover:border-orange-200"
                 : isBBC
                 ? isSelected
-                  ? "border-sky-500 bg-gradient-to-br from-[#BAE6FD] via-[#E0F2FE] to-[#F0F9FF] text-[#0C4A6E] shadow-[0_16px_32px_rgba(2,132,199,0.22)] scale-[1.015]"
-                  : "border-sky-300/90 bg-gradient-to-br from-[#E0F2FE]/95 via-[#F0F9FF]/95 to-[#E6F4FE]/95 text-[#0C4A6E] hover:border-sky-400 shadow-[0_6px_18px_rgba(2,132,199,0.08)]"
+                  ? "border-sky-500 bg-gradient-to-br from-[#BAE6FD] via-[#E0F2FE] to-[#F0F9FF] text-[#0C4A6E] shadow-[0_16px_32px_rgba(2,132,199,0.25)] scale-[1.015]"
+                  : "border-sky-300/90 bg-gradient-to-br from-[#E0F2FE]/95 via-[#F0F9FF]/95 to-[#E6F4FE]/95 text-[#0C4A6E] hover:border-sky-400 shadow-[0_6px_18px_rgba(2,132,199,0.1)]"
                 : isSelected
-                ? "border-amber-500 bg-gradient-to-br from-[#FDE68A] via-[#FEF3C7] to-[#FFFBEB] text-[#78350F] shadow-[0_16px_32px_rgba(217,119,6,0.22)] scale-[1.015]"
-                : "border-amber-300/90 bg-gradient-to-br from-[#FEF3C7]/95 via-[#FFFBEB]/95 to-[#FEF9C3]/95 text-[#78350F] hover:border-amber-400 shadow-[0_6px_18px_rgba(217,119,6,0.08)]";
+                ? "border-amber-500 bg-gradient-to-br from-[#FDE68A] via-[#FEF3C7] to-[#FFFBEB] text-[#78350F] shadow-[0_16px_32px_rgba(217,119,6,0.25)] scale-[1.015]"
+                : "border-amber-300/90 bg-gradient-to-br from-[#FEF3C7]/95 via-[#FFFBEB]/95 to-[#FEF9C3]/95 text-[#78350F] hover:border-amber-400 shadow-[0_6px_18px_rgba(217,119,6,0.1)]";
 
               const statusBadge = isHM
                 ? isSelected
@@ -702,8 +788,8 @@ export default function HomePage() {
               const chipStyle = isHM
                 ? "bg-white/18 border-white/35 text-white"
                 : isBBC
-                ? "bg-white/80 border-sky-200 text-[#075985]"
-                : "bg-white/80 border-amber-200 text-[#92400E]";
+                ? "bg-white/85 border-sky-200 text-[#075985]"
+                : "bg-white/85 border-amber-200 text-[#92400E]";
 
               return (
                 <div
@@ -712,9 +798,10 @@ export default function HomePage() {
                   tabIndex={0}
                   onClick={() => setSelectedId(item.id)}
                   onKeyDown={(e) => {
-                    if (e.key === "Enter" || e.key === " ") setSelectedId(item.id);
+                    if (e.key === "Enter" || e.key === " ")
+                      setSelectedId(item.id);
                   }}
-                  className={`relative overflow-hidden flex flex-col justify-between h-full rounded-3xl border-2 p-6 backdrop-blur-sm transition-all duration-300 cursor-pointer hover:-translate-y-1 active:scale-[0.985] ${cardStyles}`}
+                  className={`relative overflow-hidden flex flex-col justify-between h-full rounded-3xl border-2 p-5 backdrop-blur-sm transition-all duration-300 cursor-pointer hover:-translate-y-1.5 active:scale-[0.985] ${cardStyles}`}
                 >
                   {isSelected && (
                     <span
@@ -724,33 +811,37 @@ export default function HomePage() {
                   )}
 
                   <div className="relative z-10">
-                    <div className="flex items-start justify-between gap-2 mb-4">
+                    <div className="flex items-start justify-between gap-2 mb-3">
                       <RuangLogo id={item.id} />
                       <span
-                        className={`shrink-0 text-[10px] font-bold uppercase tracking-wider px-3 py-1 rounded-full transition-all duration-200 ${statusBadge}`}
+                        className={`shrink-0 text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full transition-all duration-200 ${statusBadge}`}
                       >
                         {isSelected ? "Dipilih" : "Pilih"}
                       </span>
                     </div>
 
-                    <p className={`text-[10px] font-bold uppercase tracking-[0.14em] mb-1 ${accentText}`}>
+                    <p
+                      className={`text-[10px] font-bold uppercase tracking-[0.14em] mb-0.5 ${accentText}`}
+                    >
                       {item.badgeText}
                     </p>
-                    <h2 className="text-xl font-extrabold tracking-tight mb-1">
+                    <h2 className="text-xl font-extrabold tracking-tight mb-0.5">
                       {item.title}
                     </h2>
-                    <p className={`text-xs font-semibold mb-2.5 ${subColor}`}>
+                    <p className={`text-xs font-semibold mb-2 ${subColor}`}>
                       {item.subtitle}
                     </p>
-                    <p className={`text-sm leading-relaxed font-medium ${descColor}`}>
+                    <p
+                      className={`text-xs sm:text-[13px] leading-relaxed font-medium ${descColor}`}
+                    >
                       {item.description}
                     </p>
 
-                    <div className="mt-4 flex flex-wrap gap-1.5">
+                    <div className="mt-3.5 flex flex-wrap gap-1.5">
                       {item.highlights.map((h) => (
                         <span
                           key={h}
-                          className={`text-[10px] font-semibold px-2.5 py-1 rounded-full border ${chipStyle}`}
+                          className={`text-[10px] font-bold px-2.5 py-0.5 rounded-full border ${chipStyle}`}
                         >
                           {h}
                         </span>
@@ -758,11 +849,11 @@ export default function HomePage() {
                     </div>
                   </div>
 
-                  <div className="relative z-10 mt-6">
+                  <div className="relative z-10 mt-5">
                     <Link
                       href={item.href}
                       onClick={(e) => e.stopPropagation()}
-                      className={`flex items-center justify-center w-full py-3 rounded-2xl text-sm font-extrabold tracking-tight transition-all duration-200 hover:-translate-y-0.5 active:scale-[0.98] ${btnStyles}`}
+                      className={`flex items-center justify-center w-full py-2.5 rounded-2xl text-sm font-extrabold tracking-tight transition-all duration-200 hover:-translate-y-0.5 active:scale-[0.98] ${btnStyles}`}
                     >
                       {item.ctaLabel}
                     </Link>
@@ -774,48 +865,48 @@ export default function HomePage() {
         </section>
 
         {/* GALERI POSTER */}
-        <section id="poster" className="mb-14">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-4">
+        <section id="poster" className="mb-10">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-1 mb-3.5">
             <div>
-              <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#047857] mb-1">
+              <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#047857] mb-0.5">
                 Poster &amp; Program
               </p>
-              <h2 className="text-2xl sm:text-3xl font-extrabold tracking-[-0.02em] text-[#053326]">
+              <h2 className="text-xl sm:text-2xl font-extrabold tracking-[-0.02em] text-[#053326]">
                 Galeri Poster Kegiatan
               </h2>
             </div>
-            <p className="text-xs font-medium text-[#134E3A]/75">
+            <p className="text-[11px] font-medium text-[#134E3A]/75">
               Klik poster untuk melihat detail program
             </p>
           </div>
 
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
             {POSTER_COLLECTIONS.map((col) => {
               const cardBg =
                 col.accent === "sky"
-                  ? "from-[#E0F2FE] to-[#F0F9FF] border-sky-200/90"
+                  ? "from-[#E0F2FE] to-[#F0F9FF] border-sky-300/90"
                   : col.accent === "orange"
-                  ? "from-[#FFF7ED] to-[#FFEDD5] border-orange-200/90"
-                  : "from-[#FEF3C7] to-[#FFFBEB] border-amber-200/90";
+                  ? "from-[#FFF7ED] to-[#FFEDD5] border-orange-300/90"
+                  : "from-[#FEF3C7] to-[#FFFBEB] border-amber-300/90";
 
               return (
                 <button
                   key={col.id}
                   type="button"
                   onClick={() => setActiveCollection(col)}
-                  className={`group text-left flex flex-col rounded-3xl border bg-gradient-to-br ${cardBg} overflow-hidden shadow-[0_6px_18px_rgba(6,78,59,0.06)] transition-all duration-300 hover:-translate-y-1 active:scale-[0.985] cursor-pointer`}
+                  className={`group text-left flex flex-col rounded-3xl border bg-gradient-to-br ${cardBg} overflow-hidden shadow-[0_6px_18px_rgba(6,78,59,0.08)] transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_14px_28px_rgba(6,78,59,0.14)] active:scale-[0.985] cursor-pointer`}
                 >
                   <div className="relative aspect-[4/5] w-full overflow-hidden">
                     <PosterPlaceholderVisual ip={col.ip} accent={col.accent} />
                   </div>
-                  <div className="p-4">
+                  <div className="p-3.5">
                     <p className="text-[10px] font-bold uppercase tracking-wider text-[#047857]">
                       {col.tag}
                     </p>
-                    <h3 className="text-sm font-bold text-[#053326] mt-0.5 line-clamp-1">
+                    <h3 className="text-sm font-extrabold text-[#053326] mt-0.5 line-clamp-1">
                       {col.title}
                     </h3>
-                    <p className="text-[11px] text-[#134E3A]/80 mt-1 line-clamp-2 leading-relaxed font-medium">
+                    <p className="text-[11px] text-[#134E3A]/80 mt-0.5 line-clamp-2 leading-snug font-medium">
                       {col.summary}
                     </p>
                   </div>
@@ -826,33 +917,33 @@ export default function HomePage() {
         </section>
 
         {/* TRACTION / DAMPAK */}
-        <section ref={statsRef} className="mb-14">
-          <div className="mb-4">
-            <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#047857] mb-1">
+        <section ref={statsRef} className="mb-10">
+          <div className="mb-3.5">
+            <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#047857] mb-0.5">
               Dampak &amp; Pertumbuhan
             </p>
-            <h2 className="text-2xl sm:text-3xl font-extrabold tracking-[-0.02em] text-[#053326]">
+            <h2 className="text-xl sm:text-2xl font-extrabold tracking-[-0.02em] text-[#053326]">
               Bertumbuh Bersama Komunitas
             </h2>
           </div>
 
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3.5">
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
             {TRACTION_STATS.map((stat, i) => (
               <div
                 key={stat.id}
                 style={{ animationDelay: `${i * 0.35}s` }}
-                className={`animate-float-gentle group relative overflow-hidden rounded-3xl bg-gradient-to-br ${stat.gradient} p-5 text-white shadow-[0_10px_24px_rgba(6,78,59,0.16)] transition-all duration-300 hover:-translate-y-1.5`}
+                className={`animate-float-gentle group relative overflow-hidden rounded-3xl bg-gradient-to-br ${stat.gradient} p-4 text-white shadow-[0_10px_24px_rgba(6,78,59,0.18)] transition-all duration-300 hover:-translate-y-1.5`}
               >
-                <span className="pointer-events-none select-none absolute -bottom-3 -right-2 text-5xl font-extrabold text-white/12 leading-none">
+                <span className="pointer-events-none select-none absolute -bottom-2 -right-1 text-4xl font-extrabold text-white/12 leading-none">
                   {stat.watermark}
                 </span>
 
                 <div className="relative z-10 flex flex-col h-full justify-between">
                   <div>
-                    <span className="inline-block rounded-full bg-white/18 border border-white/15 px-2.5 py-0.5 text-[10px] font-semibold tracking-wide text-white mb-2.5">
+                    <span className="inline-block rounded-full bg-white/18 border border-white/15 px-2 py-0.5 text-[9px] font-semibold tracking-wide text-white mb-2">
                       {stat.chip}
                     </span>
-                    <p className="text-3xl sm:text-4xl font-extrabold tracking-tight leading-none">
+                    <p className="text-2xl sm:text-3xl font-extrabold tracking-tight leading-none">
                       <CountUpNumber
                         target={stat.target}
                         prefix={stat.prefix}
@@ -864,9 +955,13 @@ export default function HomePage() {
                     </p>
                   </div>
 
-                  <div className="mt-4">
-                    <p className="text-sm font-bold text-white leading-tight">{stat.label}</p>
-                    <p className="text-[11px] text-white/80 mt-0.5 font-medium">{stat.sub}</p>
+                  <div className="mt-3">
+                    <p className="text-xs sm:text-sm font-bold text-white leading-tight">
+                      {stat.label}
+                    </p>
+                    <p className="text-[10px] text-white/80 mt-0.5 font-medium">
+                      {stat.sub}
+                    </p>
                   </div>
                 </div>
               </div>
@@ -875,13 +970,13 @@ export default function HomePage() {
         </section>
 
         {/* SEJARAH */}
-        <section id="sejarah" className="mb-14">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-4">
+        <section id="sejarah" className="mb-10">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-3.5">
             <div>
-              <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#047857] mb-1">
+              <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#047857] mb-0.5">
                 Perjalanan Kami
               </p>
-              <h2 className="text-2xl sm:text-3xl font-extrabold tracking-[-0.02em] text-[#053326]">
+              <h2 className="text-xl sm:text-2xl font-extrabold tracking-[-0.02em] text-[#053326]">
                 Jejak Grow Bareng (2021–2027)
               </h2>
             </div>
@@ -889,14 +984,14 @@ export default function HomePage() {
               <button
                 type="button"
                 onClick={() => slideJourney("prev")}
-                className="px-4 py-2 rounded-full bg-[#047857] hover:bg-[#065F46] text-xs font-bold text-white shadow-sm cursor-pointer"
+                className="px-3.5 py-1.5 rounded-full bg-[#047857] hover:bg-[#065F46] text-[11px] font-bold text-white shadow-sm cursor-pointer"
               >
                 Sebelumnya
               </button>
               <button
                 type="button"
                 onClick={() => slideJourney("next")}
-                className="px-4 py-2 rounded-full bg-[#047857] hover:bg-[#065F46] text-xs font-bold text-white shadow-sm cursor-pointer"
+                className="px-3.5 py-1.5 rounded-full bg-[#047857] hover:bg-[#065F46] text-[11px] font-bold text-white shadow-sm cursor-pointer"
               >
                 Berikutnya
               </button>
@@ -906,22 +1001,24 @@ export default function HomePage() {
           <div
             ref={journeyScrollRef}
             onScroll={handleJourneyScroll}
-            className="flex gap-4 overflow-x-auto pt-2 pb-4 px-1 -mx-1 snap-x snap-mandatory no-scrollbar"
+            className="flex gap-3.5 overflow-x-auto pt-1 pb-3 px-1 -mx-1 snap-x snap-mandatory no-scrollbar"
           >
             {JOURNEY_ITEMS.map((item, idx) => (
               <article
                 key={item.year}
-                className={`snap-start shrink-0 w-[260px] sm:w-[285px] rounded-3xl border-2 bg-gradient-to-br ${item.tint} p-5 transition-all duration-300 hover:-translate-y-1 ${
+                className={`snap-start shrink-0 w-[250px] sm:w-[270px] rounded-3xl border-2 bg-gradient-to-br ${item.tint} p-4 transition-all duration-300 hover:-translate-y-1 ${
                   idx === journeyIndex ? item.activeBorder : "border-emerald-200/70"
                 }`}
               >
-                <span className={`inline-block text-[10px] font-bold uppercase tracking-wider px-3 py-1 rounded-full ${item.badge}`}>
+                <span
+                  className={`inline-block text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full ${item.badge}`}
+                >
                   {item.year}
                 </span>
-                <h3 className="text-base font-extrabold text-[#053326] mt-3 leading-snug">
+                <h3 className="text-sm sm:text-base font-extrabold text-[#053326] mt-2.5 leading-snug">
                   {item.title}
                 </h3>
-                <p className="text-xs text-[#134E3A]/85 mt-1.5 leading-relaxed font-medium">
+                <p className="text-[11px] sm:text-xs text-[#134E3A]/85 mt-1 leading-relaxed font-medium">
                   {item.desc}
                 </p>
               </article>
@@ -931,20 +1028,20 @@ export default function HomePage() {
 
         {/* KOLABORASI */}
         <section id="kolaborasi">
-          <div className="mb-4">
-            <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#047857] mb-1">
+          <div className="mb-3.5">
+            <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#047857] mb-0.5">
               Kolaborasi
             </p>
-            <h2 className="text-2xl sm:text-3xl font-extrabold tracking-[-0.02em] text-[#053326]">
+            <h2 className="text-xl sm:text-2xl font-extrabold tracking-[-0.02em] text-[#053326]">
               Kolaborasi Kami
             </h2>
           </div>
 
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
             {KOLABORASI_PARTNERS.map((partner) => (
               <div
                 key={partner}
-                className="flex items-center justify-center text-center rounded-2xl border border-emerald-200/90 bg-white/80 px-4 py-3.5 text-xs sm:text-sm font-bold text-[#064E3B] shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-emerald-400"
+                className="flex items-center justify-center text-center rounded-2xl border border-emerald-200/90 bg-white/85 px-3 py-3 text-xs sm:text-sm font-bold text-[#064E3B] shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-emerald-400"
               >
                 {partner}
               </div>
@@ -990,24 +1087,32 @@ export default function HomePage() {
                   <h3 className="text-2xl font-extrabold text-[#053326]">
                     {activeCollection.title}
                   </h3>
-                  <p className="text-sm text-[#134E3A]/90 leading-relaxed mt-4 font-medium">
+                  <p className="text-sm text-[#134E3A]/90 leading-relaxed mt-3 font-medium">
                     {activeCollection.fullDescription}
                   </p>
                   <div className="mt-5 space-y-2 text-xs border-t border-emerald-200/80 pt-4">
                     <div className="flex justify-between">
-                      <span className="text-[#134E3A]/70 font-medium">Jadwal</span>
-                      <span className="font-bold text-[#053326]">{activeCollection.date}</span>
+                      <span className="text-[#134E3A]/70 font-medium">
+                        Jadwal
+                      </span>
+                      <span className="font-bold text-[#053326]">
+                        {activeCollection.date}
+                      </span>
                     </div>
                     <div className="flex justify-between">
-                      <span className="text-[#134E3A]/70 font-medium">Lokasi</span>
-                      <span className="font-bold text-[#053326]">{activeCollection.location}</span>
+                      <span className="text-[#134E3A]/70 font-medium">
+                        Lokasi
+                      </span>
+                      <span className="font-bold text-[#053326]">
+                        {activeCollection.location}
+                      </span>
                     </div>
                   </div>
                 </div>
                 <Link
                   href={activeCollection.ctaHref}
                   onClick={() => setActiveCollection(null)}
-                  className="mt-6 flex items-center justify-center w-full py-3.5 rounded-2xl bg-[#047857] hover:bg-[#065F46] text-white text-sm font-bold"
+                  className="mt-6 flex items-center justify-center w-full py-3.5 rounded-2xl bg-gradient-to-r from-[#0284C7] to-[#0369A1] hover:from-[#0369A1] hover:to-[#0C4A6E] text-white text-sm font-extrabold shadow-sm transition-all hover:-translate-y-0.5"
                 >
                   {activeCollection.ctaLabel}
                 </Link>
