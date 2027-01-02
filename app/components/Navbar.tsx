@@ -4,7 +4,7 @@ import React from "react";
 import Link from "next/link";
 
 const PERSONAL_WA_URL =
-  "https://wa.me/628569057352?text=Halo%20Kak%2C%20saya%20ingin%20bertanya%20tentang%20Grow%20Bareng.";
+  "https://wa.me/6285694057352?text=Halo%20Kak%2C%20saya%20ingin%20bertanya%20tentang%20Grow%20Bareng.";
 
 export function BacaBarengLogo({ size = "md" }: { size?: "sm" | "md" | "lg" }) {
   const height = size === "sm" ? "h-9" : size === "lg" ? "h-16" : "h-14";
