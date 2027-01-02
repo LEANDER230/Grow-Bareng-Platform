@@ -98,7 +98,7 @@ function BenefitIcon({ type }: { type: string }) {
     return (
       <svg className="w-4 h-4 text-[#6EE7B7] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
         <circle cx="12" cy="12" r="4" />
-        <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l1.41 1.41M19.07 4.93l1.41 1.41" />
+        <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l1.41 1.41" />
       </svg>
     );
   }
@@ -252,20 +252,14 @@ export default function HoursAndMilesPage() {
             transform: translateY(-3px);
           }
         }
-        @keyframes topoDrift {
+        @keyframes sunRayPulse {
           0%, 100% {
-            transform: translate3d(0, 0, 0);
+            opacity: 0.14;
+            transform: rotate(-18deg) translate3d(0, 0, 0);
           }
           50% {
-            transform: translate3d(-14px, -6px, 0);
-          }
-        }
-        @keyframes topoDriftReverse {
-          0%, 100% {
-            transform: translate3d(0, 0, 0);
-          }
-          50% {
-            transform: translate3d(12px, 8px, 0);
+            opacity: 0.26;
+            transform: rotate(-16deg) translate3d(-10px, 6px, 0);
           }
         }
         @keyframes mistDrift {
@@ -275,7 +269,7 @@ export default function HoursAndMilesPage() {
           }
           50% {
             transform: translate3d(3%, 0, 0);
-            opacity: 0.32;
+            opacity: 0.3;
           }
         }
         @keyframes tabReveal {
@@ -311,11 +305,9 @@ export default function HoursAndMilesPage() {
         .animate-float-slow {
           animation: floatSlow 2.6s ease-in-out infinite;
         }
-        .animate-topo {
-          animation: topoDrift 20s ease-in-out infinite;
-        }
-        .animate-topo-reverse {
-          animation: topoDriftReverse 24s ease-in-out infinite;
+        .animate-sunray {
+          animation: sunRayPulse 14s ease-in-out infinite;
+          transform-origin: top right;
         }
         .animate-mist {
           animation: mistDrift 18s ease-in-out infinite;
@@ -332,60 +324,47 @@ export default function HoursAndMilesPage() {
         }
       `}</style>
 
-      {/* Latar Belakang Ringan & Super Smooth Saat Scroll Cepat */}
+      {/* Latar Belakang: Vibes Hutan Pinus & Sinar Matahari Pagi Saat Nanjak */}
       <div
         className="pointer-events-none fixed inset-0 overflow-hidden z-0 transform-gpu"
         style={{ contain: "strict" }}
       >
-        {/* Garis kontur topografi gunung atas kanan */}
-        <svg
-          className="animate-topo absolute -top-20 -right-28 w-[640px] h-[640px] text-[#34D399]/[0.07] will-change-transform"
-          viewBox="0 0 600 600"
-          fill="none"
-          aria-hidden="true"
-        >
-          <path d="M50 420 Q160 280 280 340 T540 260" stroke="currentColor" strokeWidth="1.5" />
-          <path d="M30 460 Q170 300 300 370 T560 290" stroke="currentColor" strokeWidth="1.2" />
-          <path d="M10 500 Q180 330 320 400 T580 330" stroke="currentColor" strokeWidth="1" />
-          <path d="M80 380 Q190 240 310 300 T520 220" stroke="currentColor" strokeWidth="1.5" />
-          <path d="M120 340 Q220 200 340 260 T500 180" stroke="currentColor" strokeWidth="1.2" />
-        </svg>
+        {/* Sinar matahari pagi menembus pepohonan hutan (God Rays) */}
+        <div className="animate-sunray absolute -top-24 -right-12 w-72 sm:w-[440px] h-[95vh] bg-gradient-to-b from-[#A7F3D0]/20 via-[#34D399]/8 to-transparent blur-2xl will-change-transform" />
+        <div
+          className="animate-sunray absolute -top-32 right-24 sm:right-52 w-40 sm:w-64 h-[80vh] bg-gradient-to-b from-[#6EE7B7]/14 via-transparent to-transparent blur-2xl will-change-transform"
+          style={{ animationDelay: "3s" }}
+        />
 
-        {/* Garis kontur topografi gunung bawah kiri */}
-        <svg
-          className="animate-topo-reverse absolute -bottom-24 -left-24 w-[560px] h-[560px] text-[#6EE7B7]/[0.06] will-change-transform"
-          viewBox="0 0 600 600"
-          fill="none"
-          aria-hidden="true"
-        >
-          <path d="M40 200 Q180 340 320 260 T560 360" stroke="currentColor" strokeWidth="1.4" />
-          <path d="M20 240 Q160 380 300 300 T580 400" stroke="currentColor" strokeWidth="1.1" />
-          <path d="M0 280 Q150 420 290 340 T590 440" stroke="currentColor" strokeWidth="0.9" />
-        </svg>
-
-        {/* Siluet Pegunungan 3 Lapis Smooth */}
+        {/* Siluet Hutan Pinus di Lereng Menanjak (Kiri ke Kanan Atas) */}
         <div className="absolute inset-x-0 bottom-0 h-56 sm:h-72 overflow-hidden">
-          <div className="absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-transparent to-[#041d15]/20" />
+          <div className="absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-transparent to-[#041d15]/25" />
           <svg
             className="absolute inset-x-0 bottom-0 w-full h-full"
             viewBox="0 0 1440 320"
             preserveAspectRatio="xMidYMax slice"
             aria-hidden="true"
           >
+            {/* Lereng Hutan Belakang */}
             <path
               fill="#0a3b2b"
-              fillOpacity="0.45"
-              d="M0,256 C180,190 320,110 520,168 C720,226 910,96 1140,148 C1290,182 1380,140 1440,126 L1440,320 L0,320 Z"
+              fillOpacity="0.48"
+              d="M0,270 L180,225 L360,245 L580,190 L820,210 L1080,145 L1320,165 L1440,120 L1440,320 L0,320 Z"
             />
-            <path
-              fill="#06291e"
-              fillOpacity="0.7"
-              d="M0,278 C210,210 390,260 610,190 C840,118 1020,235 1230,196 C1335,176 1395,195 1440,210 L1440,320 L0,320 Z"
-            />
+            {/* Barisan Pohon Pinus Tengah (Siluet Kiri & Kanan) */}
+            <g fill="#06291e" fillOpacity="0.78">
+              <path d="M40,320 L40,210 L20,235 L32,235 L16,262 L30,262 L10,290 L70,290 L50,262 L64,262 L48,235 L60,235 Z" />
+              <path d="M115,320 L115,175 L88,210 L102,210 L80,246 L98,246 L72,282 L158,282 L132,246 L150,246 L128,210 L142,210 Z" />
+              <path d="M195,320 L195,220 L176,245 L188,245 L170,272 L220,272 L202,245 L214,245 Z" />
+              <path d="M1230,320 L1230,190 L1204,224 L1218,224 L1196,258 L1214,258 L1190,292 L1270,292 L1246,258 L1264,258 L1242,224 L1256,224 Z" />
+              <path d="M1325,320 L1325,145 L1292,188 L1308,188 L1284,230 L1304,230 L1276,274 L1374,274 L1346,230 L1366,230 L1342,188 L1358,188 Z" />
+              <path d="M1405,320 L1405,195 L1382,228 L1394,228 L1376,262 L1434,262 L1416,228 L1428,228 Z" />
+            </g>
+            {/* Lereng Depan Gelap (Menyatu Halus dengan Footer) */}
             <path
               fill="#031a13"
-              fillOpacity="0.92"
-              d="M0,295 C240,245 450,295 720,250 C990,205 1220,275 1440,242 L1440,320 L0,320 Z"
+              fillOpacity="0.94"
+              d="M0,298 C240,262 520,305 840,268 C1120,236 1280,260 1440,238 L1440,320 L0,320 Z"
             />
           </svg>
         </div>
@@ -559,20 +538,17 @@ export default function HoursAndMilesPage() {
                     preserveAspectRatio="xMidYMid meet"
                     fill="none"
                   >
-                    {/* Definisi Jalur Pendakian */}
                     <path
                       id="kawahRatuTrail"
                       d="M 12 36 C 58 36, 72 12, 120 22 C 162 30, 182 10, 226 14"
                       stroke="none"
                     />
-                    {/* Bayangan jalur lembut */}
                     <path
                       d="M 12 36 C 58 36, 72 12, 120 22 C 162 30, 182 10, 226 14"
                       stroke="rgba(52, 211, 153, 0.16)"
                       strokeWidth="5"
                       strokeLinecap="round"
                     />
-                    {/* Garis jalur putus-putus */}
                     <path
                       d="M 12 36 C 58 36, 72 12, 120 22 C 162 30, 182 10, 226 14"
                       stroke="#6EE7B7"
@@ -580,9 +556,7 @@ export default function HoursAndMilesPage() {
                       strokeDasharray="4 4"
                       strokeLinecap="round"
                     />
-                    {/* Titik Start */}
                     <circle cx="12" cy="36" r="3.5" fill="#34D399" />
-                    {/* Bendera Finish di Puncak */}
                     <path
                       d="M 226 14 V 3 M 226 3.5 L 234 6.5 L 226 9.5"
                       stroke="#FCD34D"
@@ -590,8 +564,6 @@ export default function HoursAndMilesPage() {
                       strokeLinecap="round"
                       strokeLinejoin="round"
                     />
-
-                    {/* Ikon Pendaki Gunung Bergerak Presisi dari Start sampai Finish */}
                     <g>
                       <animateMotion
                         dur="4.8s"
@@ -667,7 +639,7 @@ export default function HoursAndMilesPage() {
                 </div>
               </div>
 
-              {/* Tab Info Tanpa Latar Hijau Solid (Seamless Border) */}
+              {/* Tab Info */}
               <div className="mt-3.5 grid grid-cols-3 gap-1.5 border-b border-white/10 pb-2.5">
                 {[
                   { id: "benefit", label: "Benefit" },
@@ -692,7 +664,6 @@ export default function HoursAndMilesPage() {
                 })}
               </div>
 
-              {/* Isi Tab Compact dengan Animasi Reveal */}
               <div key={infoTab} className="mt-3.5 animate-tab-in">
                 {infoTab === "benefit" && (
                   <div className="grid grid-cols-2 gap-2">
@@ -933,7 +904,6 @@ export default function HoursAndMilesPage() {
                       />
                     </div>
 
-                    {/* Custom Checkbox Menyatu dengan Tema */}
                     <button
                       type="button"
                       onClick={() => setReadyStarterPack((prev) => !prev)}
@@ -975,7 +945,6 @@ export default function HoursAndMilesPage() {
                       </p>
                     )}
 
-                    {/* Tombol Lanjut ke Pembayaran: Transparan Menyatu + Glowing Border & Panah Beranimasi */}
                     <button
                       type="submit"
                       disabled={isClosed}
