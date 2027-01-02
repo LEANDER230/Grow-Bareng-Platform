@@ -1,8 +1,13 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 import Link from "next/link";
 import { BacaBarengLogo } from "../components/Navbar";
+
+// Ganti dengan URL Web App Google Apps Script kamu
+const GOOGLE_SCRIPT_URL = "GANTI_DENGAN_URL_APPS_SCRIPT_KAMU";
+
+const SOURCE_OPTIONS = ["Instagram", "Telegram", "Teman", "Lainnya"];
 
 const PROGRAMS = [
   {
@@ -14,7 +19,8 @@ const PROGRAMS = [
       "Program bulanan untuk membantu kamu konsisten membaca buku tanpa merasa sendirian. Setiap pagi kita hadir bersama, membaca tenang, lalu berbagi insight singkat.",
     highlights: ["05.00 WIB", "30 Hari", "Refleksi Pagi", "Sertifikat"],
     ctaLabel: "Daftar Early Bird · Rp15.000",
-    href: "/30-day-challenge",
+    isModalTrigger: true,
+    href: "#",
     cardClass:
       "border-sky-300/90 bg-gradient-to-br from-white/95 via-[#F0F9FF]/95 to-[#E0F2FE]/95 text-[#0C4A6E]",
     badgeClass: "bg-[#0284C7] text-white",
@@ -30,6 +36,7 @@ const PROGRAMS = [
       "Sesi tatap muka akhir pekan untuk meletakkan ponsel sejenak. Piknik santai, membaca buku favorit masing-masing dengan tenang, lalu berbagi cerita hangat.",
     highlights: ["Silent Reading", "Taman Suropati", "Journaling", "Donasi Buku"],
     ctaLabel: "Daftar Digital Detox",
+    isModalTrigger: false,
     href: "/digital-detox",
     cardClass:
       "border-sky-400/60 bg-gradient-to-br from-[#0284C7] via-[#0369A1] to-[#0C4A6E] text-white",
@@ -39,6 +46,68 @@ const PROGRAMS = [
 ];
 
 export default function BacaBarengHubPage() {
+  const [showModal, setShowModal] = useState(false);
+
+  // Form state
+  const [nama, setNama] = useState("");
+  const [email, setEmail] = useState("");
+  const [whatsapp, setWhatsapp] = useState("");
+  const [sumber, setSumber] = useState("Instagram");
+  const [harapan, setHarapan] = useState("");
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [isSubmitted, setIsSubmitted] = useState(false);
+  const [errorMsg, setErrorMsg] = useState("");
+
+  function openModal() {
+    setShowModal(true);
+    setIsSubmitted(false);
+    setErrorMsg("");
+  }
+
+  function closeModal() {
+    setShowModal(false);
+    setErrorMsg("");
+  }
+
+  async function handleSubmit(e: React.FormEvent) {
+    e.preventDefault();
+    if (!nama.trim() || !email.trim() || !whatsapp.trim()) {
+      setErrorMsg("Mohon lengkapi nama, email, dan nomor WhatsApp.");
+      return;
+    }
+
+    setIsSubmitting(true);
+    setErrorMsg("");
+
+    try {
+      if (GOOGLE_SCRIPT_URL.startsWith("http")) {
+        await fetch(GOOGLE_SCRIPT_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            type: "baca_bareng_early_bird",
+            paket: "Early Bird Rp15.000 (30 Orang Pertama)",
+            nama: nama.trim(),
+            email: email.trim(),
+            whatsapp: whatsapp.trim(),
+            sumber,
+            harapan: harapan.trim(),
+          }),
+        });
+      }
+      setIsSubmitted(true);
+      setNama("");
+      setEmail("");
+      setWhatsapp("");
+      setHarapan("");
+    } catch {
+      setErrorMsg("Gagal mengirim pendaftaran. Silakan coba lagi.");
+    } finally {
+      setIsSubmitting(false);
+    }
+  }
+
   return (
     <div
       className="relative min-h-screen text-[#0C4A6E] antialiased overflow-x-hidden"
@@ -63,6 +132,10 @@ export default function BacaBarengHubPage() {
           from { opacity: 0; transform: translateY(16px); }
           to { opacity: 1; transform: translateY(0); }
         }
+        @keyframes bbcModalIn {
+          from { opacity: 0; transform: translateY(14px) scale(0.97); }
+          to { opacity: 1; transform: translateY(0) scale(1); }
+        }
 
         .bbc-canvas {
           background: linear-gradient(
@@ -81,6 +154,9 @@ export default function BacaBarengHubPage() {
         }
         .bbc-fade-up {
           animation: bbcFadeUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+        }
+        .bbc-modal-in {
+          animation: bbcModalIn 0.24s cubic-bezier(0.22, 1, 0.36, 1) forwards;
         }
       `}</style>
 
@@ -160,12 +236,13 @@ export default function BacaBarengHubPage() {
                 Rp30.000
               </span>
             </div>
-            <Link
-              href="/30-day-challenge"
-              className="inline-flex items-center justify-center rounded-2xl bg-amber-400 hover:bg-amber-300 text-[#78350F] px-6 py-3 text-xs sm:text-sm font-extrabold shadow-sm transition-all duration-200 hover:-translate-y-0.5 active:scale-95"
+            <button
+              type="button"
+              onClick={openModal}
+              className="inline-flex items-center justify-center rounded-2xl bg-amber-400 hover:bg-amber-300 text-[#78350F] px-6 py-3 text-xs sm:text-sm font-extrabold shadow-sm transition-all duration-200 hover:-translate-y-0.5 active:scale-95 cursor-pointer"
             >
               Amankan Kuota Sekarang
-            </Link>
+            </button>
           </div>
         </section>
 
@@ -222,12 +299,22 @@ export default function BacaBarengHubPage() {
                 </div>
 
                 <div className="mt-7">
-                  <Link
-                    href={prog.href}
-                    className={`flex items-center justify-center w-full py-3.5 rounded-2xl text-sm font-extrabold shadow-sm transition-all duration-200 hover:-translate-y-0.5 active:scale-[0.98] ${prog.btnClass}`}
-                  >
-                    {prog.ctaLabel}
-                  </Link>
+                  {prog.isModalTrigger ? (
+                    <button
+                      type="button"
+                      onClick={openModal}
+                      className={`flex items-center justify-center w-full py-3.5 rounded-2xl text-sm font-extrabold shadow-sm transition-all duration-200 hover:-translate-y-0.5 active:scale-[0.98] cursor-pointer ${prog.btnClass}`}
+                    >
+                      {prog.ctaLabel}
+                    </button>
+                  ) : (
+                    <Link
+                      href={prog.href}
+                      className={`flex items-center justify-center w-full py-3.5 rounded-2xl text-sm font-extrabold shadow-sm transition-all duration-200 hover:-translate-y-0.5 active:scale-[0.98] ${prog.btnClass}`}
+                    >
+                      {prog.ctaLabel}
+                    </Link>
+                  )}
                 </div>
               </div>
             );
@@ -260,6 +347,152 @@ export default function BacaBarengHubPage() {
           </a>
         </section>
       </main>
+
+      {/* MODAL FORM PENDAFTARAN EARLY BIRD (LANGSUNG TERBUKA TANPA PINDAH HALAMAN) */}
+      {showModal && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#0C4A6E]/55 backdrop-blur-sm p-4"
+          onClick={closeModal}
+        >
+          <div
+            className="bbc-modal-in w-full max-w-lg max-h-[90vh] overflow-y-auto rounded-3xl border border-sky-300/80 bg-gradient-to-br from-[#F0F9FF] via-white to-[#E0F2FE] p-5 sm:p-7 pb-8 shadow-2xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-start justify-between gap-3 mb-4">
+              <div>
+                <span className="inline-block text-[10px] font-extrabold uppercase tracking-[0.14em] bg-amber-400 text-[#78350F] px-2.5 py-0.5 rounded-full mb-1">
+                  Early Bird · Rp15.000
+                </span>
+                <h3 className="text-lg sm:text-xl font-extrabold text-[#0C4A6E]">
+                  Form Pendaftaran Baca Bareng Club
+                </h3>
+              </div>
+              <button
+                type="button"
+                onClick={closeModal}
+                className="text-xs font-bold px-3 py-1.5 rounded-full bg-white border border-sky-200 text-[#0C4A6E] hover:bg-sky-50 cursor-pointer"
+              >
+                Tutup
+              </button>
+            </div>
+
+            {isSubmitted ? (
+              <div className="text-center py-6">
+                <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-gradient-to-r from-[#0284C7] to-[#0369A1] text-white text-xl font-bold shadow-md">
+                  ✓
+                </div>
+                <h4 className="text-lg font-extrabold text-[#0C4A6E]">
+                  Pendaftaran Berhasil!
+                </h4>
+                <p className="text-xs sm:text-sm text-[#075985]/85 mt-2 leading-relaxed font-medium">
+                  Kuota Early Bird Rp15.000 kamu sudah dicatat. Tim Baca Bareng Club akan segera menghubungimu lewat WhatsApp/email untuk info pembayaran &amp; grup.
+                </p>
+                <button
+                  type="button"
+                  onClick={closeModal}
+                  className="mt-5 inline-flex items-center justify-center w-full py-3 rounded-2xl bg-gradient-to-r from-[#0284C7] to-[#0369A1] text-white text-sm font-extrabold shadow-md cursor-pointer"
+                >
+                  Selesai
+                </button>
+              </div>
+            ) : (
+              <form onSubmit={handleSubmit} className="space-y-3.5">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div>
+                    <label className="block text-[11px] font-bold text-[#0C4A6E] mb-1">
+                      Nama Lengkap *
+                    </label>
+                    <input
+                      type="text"
+                      required
+                      value={nama}
+                      onChange={(e) => setNama(e.target.value)}
+                      placeholder="Nama kamu"
+                      className="w-full rounded-xl border border-sky-200 bg-white px-3.5 py-2.5 text-xs sm:text-sm text-[#0C4A6E] outline-none focus:border-[#0284C7]"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-[11px] font-bold text-[#0C4A6E] mb-1">
+                      Nomor WhatsApp *
+                    </label>
+                    <input
+                      type="tel"
+                      required
+                      value={whatsapp}
+                      onChange={(e) => setWhatsapp(e.target.value)}
+                      placeholder="08xxxxxxxxxx"
+                      className="w-full rounded-xl border border-sky-200 bg-white px-3.5 py-2.5 text-xs sm:text-sm text-[#0C4A6E] outline-none focus:border-[#0284C7]"
+                    />
+                  </div>
+                </div>
+
+                <div>
+                  <label className="block text-[11px] font-bold text-[#0C4A6E] mb-1">
+                    Email Aktif *
+                  </label>
+                  <input
+                    type="email"
+                    required
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    placeholder="nama@email.com"
+                    className="w-full rounded-xl border border-sky-200 bg-white px-3.5 py-2.5 text-xs sm:text-sm text-[#0C4A6E] outline-none focus:border-[#0284C7]"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-[11px] font-bold text-[#0C4A6E] mb-1.5">
+                    Tahu Acara dari Mana?
+                  </label>
+                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                    {SOURCE_OPTIONS.map((opt) => (
+                      <button
+                        key={opt}
+                        type="button"
+                        onClick={() => setSumber(opt)}
+                        className={`rounded-xl border py-2 text-xs font-bold transition-all cursor-pointer ${
+                          sumber === opt
+                            ? "border-[#0284C7] bg-[#0284C7] text-white shadow-sm"
+                            : "border-sky-200 bg-white text-[#0C4A6E] hover:border-sky-400"
+                        }`}
+                      >
+                        {opt}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                <div>
+                  <label className="block text-[11px] font-bold text-[#0C4A6E] mb-1">
+                    Harapan Ikut Challenge (Opsional)
+                  </label>
+                  <input
+                    type="text"
+                    value={harapan}
+                    onChange={(e) => setHarapan(e.target.value)}
+                    placeholder="Misal: ingin konsisten baca tiap pagi"
+                    className="w-full rounded-xl border border-sky-200 bg-white px-3.5 py-2.5 text-xs sm:text-sm text-[#0C4A6E] outline-none focus:border-[#0284C7]"
+                  />
+                </div>
+
+                {errorMsg && (
+                  <p className="text-xs font-bold text-red-600">{errorMsg}</p>
+                )}
+
+                <button
+                  type="submit"
+                  disabled={isSubmitting}
+                  className="btn-grad-flow w-full py-3 rounded-2xl bg-gradient-to-r from-[#0284C7] via-[#0EA5E9] to-[#0369A1] text-white text-sm font-extrabold shadow-md transition-all hover:-translate-y-0.5 active:scale-[0.98] disabled:opacity-60 cursor-pointer"
+                >
+                  {isSubmitting
+                    ? "Mengirim..."
+                    : "Kirim Pendaftaran · Rp15.000"}
+                </button>
+              </form>
+            )}
+          </div>
+        </div>
+      )}
     </div>
   );
 }
