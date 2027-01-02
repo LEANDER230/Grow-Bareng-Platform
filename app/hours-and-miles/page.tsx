@@ -142,14 +142,22 @@ export default function HoursAndMilesPage() {
   useEffect(() => {
     const endpoint = process.env.NEXT_PUBLIC_APPS_SCRIPT_URL;
     if (!endpoint) return;
-    fetch(endpoint)
-      .then((res) => res.json())
-      .then((data) => {
-        if (data && data.hoursAndMiles) {
-          setQuota(data.hoursAndMiles);
-        }
-      })
-      .catch(() => {});
+
+    const fetchQuota = () => {
+      fetch(endpoint, { cache: "no-store" })
+        .then((res) => res.json())
+        .then((data) => {
+          if (data && data.hoursAndMiles) {
+            setQuota(data.hoursAndMiles);
+          }
+        })
+        .catch(() => {});
+    };
+
+    // Ambil kuota saat pertama dibuka, lalu perbarui otomatis setiap 15 detik (live)
+    fetchQuota();
+    const interval = setInterval(fetchQuota, 15000);
+    return () => clearInterval(interval);
   }, []);
 
   function handleSelectEvent(ev: HmEvent) {
@@ -172,7 +180,7 @@ export default function HoursAndMilesPage() {
     e.preventDefault();
     setErrorMsg("");
     if (quota && quota.isFull) {
-      setErrorMsg("Kuota pendaftaran event ini sudah penuh.");
+      setErrorMsg("Kuota pendaftaran event ini sudah penuh atau sedang ditutup.");
       return;
     }
     if (!fullName.trim() || !email.trim() || !whatsapp.trim()) {
@@ -221,6 +229,10 @@ export default function HoursAndMilesPage() {
   }
 
   const isClosed = quota ? quota.isFull : false;
+  const totalQuota = quota ? quota.total : 20;
+  const remainingQuota = quota ? quota.remaining : 20;
+  const filledCount = Math.max(0, totalQuota - remainingQuota);
+  const filledPercent = Math.min(100, Math.round((filledCount / Math.max(1, totalQuota)) * 100));
 
   return (
     <div className="relative min-h-screen bg-animated-gradient text-white antialiased overflow-x-hidden pb-20">
@@ -328,6 +340,14 @@ export default function HoursAndMilesPage() {
             box-shadow: 0 0 22px 2px rgba(52, 211, 153, 0.26), inset 0 0 24px rgba(52, 211, 153, 0.12);
           }
         }
+        @keyframes quotaBarFlow {
+          0% {
+            background-position: 0% 50%;
+          }
+          100% {
+            background-position: 200% 50%;
+          }
+        }
         .animate-hiker-path {
           offset-path: path("M 8 34 C 48 34, 62 10, 108 18 C 148 25, 168 6, 212 10");
           offset-rotate: 0deg;
@@ -356,6 +376,10 @@ export default function HoursAndMilesPage() {
         }
         .animate-cta-glow {
           animation: borderPulse 3.2s ease-in-out infinite;
+        }
+        .animate-quota-bar {
+          background-size: 200% 100%;
+          animation: quotaBarFlow 3.5s linear infinite;
         }
       `}</style>
 
@@ -396,19 +420,16 @@ export default function HoursAndMilesPage() {
             preserveAspectRatio="xMidYMax slice"
             aria-hidden="true"
           >
-            {/* Lapisan Gunung Belakang (Paling Halus) */}
             <path
               fill="#0a3b2b"
               fillOpacity="0.45"
               d="M0,256 C180,190 320,110 520,168 C720,226 910,96 1140,148 C1290,182 1380,140 1440,126 L1440,320 L0,320 Z"
             />
-            {/* Lapisan Gunung Tengah */}
             <path
               fill="#06291e"
               fillOpacity="0.7"
               d="M0,278 C210,210 390,260 610,190 C840,118 1020,235 1230,196 C1335,176 1395,195 1440,210 L1440,320 L0,320 Z"
             />
-            {/* Lapisan Gunung Depan (Menyatu dengan bawah halaman) */}
             <path
               fill="#031a13"
               fillOpacity="0.92"
@@ -489,7 +510,7 @@ export default function HoursAndMilesPage() {
                 }`}
               >
                 {quota.isFull
-                  ? "Kuota Penuh"
+                  ? "Kuota Penuh / Ditutup"
                   : `Sisa ${quota.remaining} / ${quota.total} Slot`}
               </span>
             )}
@@ -544,11 +565,11 @@ export default function HoursAndMilesPage() {
           {/* KOLOM KIRI: INFO EXPLORE KAWAH RATU */}
           <aside className="lg:col-span-5 space-y-4">
             <div className="bg-[#041d15]/60 border border-white/[0.1] backdrop-blur-xl rounded-2xl p-5">
-              {/* Header Trip Compact & Seimbang */}
+              {/* Header Trip Compact & Kuota Real-Time Bar */}
               <div className="pb-4 border-b border-white/10">
                 <div className="flex items-center justify-between gap-2 mb-2">
                   <span className="inline-block text-[10px] font-bold uppercase tracking-wider text-amber-200 border border-amber-300/35 px-2.5 py-0.5 rounded-md">
-                    Max {quota ? quota.total : 20} Orang
+                    Max {totalQuota} Orang
                   </span>
                   <span className="text-sm font-bold text-[#6EE7B7] border border-[#34D399]/35 px-2.5 py-0.5 rounded-md">
                     Rp190.000
@@ -560,6 +581,28 @@ export default function HoursAndMilesPage() {
                 <p className="text-xs text-white/60 mt-0.5">
                   Sabtu, 9 Januari 2027 · Pamijahan, Bogor
                 </p>
+
+                {/* Live Kuota Progress Bar dengan Efek Shimmer Halus */}
+                <div className="mt-3.5 rounded-xl bg-black/25 border border-white/[0.08] p-2.5">
+                  <div className="flex items-center justify-between text-[11px] font-semibold mb-1.5">
+                    <span className={isClosed ? "text-rose-200" : "text-[#A7F3D0]"}>
+                      {isClosed ? "Pendaftaran Ditutup" : "Kuota Real-time"}
+                    </span>
+                    <span className="text-white/85 font-mono">
+                      {remainingQuota}/{totalQuota} Tersisa
+                    </span>
+                  </div>
+                  <div className="h-2 w-full rounded-full bg-white/10 overflow-hidden">
+                    <div
+                      className={`h-full rounded-full transition-all duration-700 animate-quota-bar ${
+                        isClosed
+                          ? "bg-gradient-to-r from-rose-500 via-rose-400 to-rose-500"
+                          : "bg-gradient-to-r from-[#00B37E] via-[#6EE7B7] to-[#00B37E]"
+                      }`}
+                      style={{ width: `${isClosed ? 100 : Math.max(8, filledPercent)}%` }}
+                    />
+                  </div>
+                </div>
               </div>
 
               {/* Rute Pendakian Berkelok-kelok + Ikon Pendaki Gunung */}
@@ -576,14 +619,12 @@ export default function HoursAndMilesPage() {
                     className="w-full h-full overflow-visible"
                     fill="none"
                   >
-                    {/* Bayangan jalur lembut */}
                     <path
                       d="M 8 34 C 48 34, 62 10, 108 18 C 148 25, 168 6, 212 10"
                       stroke="rgba(52, 211, 153, 0.18)"
                       strokeWidth="5"
                       strokeLinecap="round"
                     />
-                    {/* Garis jalur putus-putus berkelok */}
                     <path
                       d="M 8 34 C 48 34, 62 10, 108 18 C 148 25, 168 6, 212 10"
                       stroke="#6EE7B7"
@@ -591,9 +632,7 @@ export default function HoursAndMilesPage() {
                       strokeDasharray="4 4"
                       strokeLinecap="round"
                     />
-                    {/* Titik Start */}
                     <circle cx="8" cy="34" r="3.5" fill="#34D399" />
-                    {/* Bendera Finish di Puncak */}
                     <path d="M212 10V2M212 2.5l6 2.5-6 2.5" stroke="#FCD34D" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
                   </svg>
 
@@ -608,14 +647,10 @@ export default function HoursAndMilesPage() {
                       strokeLinecap="round"
                       strokeLinejoin="round"
                     >
-                      {/* Kepala */}
                       <circle cx="13" cy="4" r="1.8" fill="currentColor" stroke="none" />
-                      {/* Ransel (Backpack) */}
                       <rect x="7.5" y="7.8" width="3.5" height="6" rx="1" fill="currentColor" stroke="none" opacity="0.85" />
-                      {/* Badan & Kaki Mendaki */}
                       <path d="M12.5 8l-1 5.5 3.5 3.2-1 4.3" />
                       <path d="M11.5 13.5l-2.8 2.5-2 4.5" />
-                      {/* Lengan & Trekking Pole */}
                       <path d="M12.5 9l3.2 2.5" />
                       <path d="M16.5 10.5l1.5 10.5" stroke="#6EE7B7" strokeWidth="1.6" />
                     </svg>
