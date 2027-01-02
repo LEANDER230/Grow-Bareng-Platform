@@ -41,11 +41,11 @@ const EVENT_LIST: HmEvent[] = [
 ];
 
 const BENEFITS = [
-  "Transport Pulang Pergi",
-  "Tiket Masuk Kawah Ratu",
-  "Sunscreen Somethinc",
-  "Snack & Air Mineral",
-  "Dokumentasi",
+  { label: "Transport Pulang Pergi", icon: "bus" },
+  { label: "Tiket Masuk Kawah Ratu", icon: "ticket" },
+  { label: "Sunscreen Somethinc", icon: "sun" },
+  { label: "Snack & Air Mineral", icon: "drink" },
+  { label: "Dokumentasi", icon: "camera" },
 ];
 
 const STARTER_PACK = [
@@ -75,6 +75,50 @@ type QuotaInfo = {
   isFull: boolean;
 };
 
+function BenefitIcon({ type }: { type: string }) {
+  if (type === "bus") {
+    return (
+      <svg className="w-4 h-4 text-[#6EE7B7] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M8 6v6M15 6v6M2 12h19.6M18 18h3s.5-1.7.8-2.8c.1-.4.2-.8.2-1.2 0-.4-.1-.8-.2-1.2l-1.4-5C20.1 6.8 19.1 6 18 6H4a2 2 0 0 0-2 2v10h3" />
+        <circle cx="7" cy="18" r="2" />
+        <path d="M9 18h5" />
+        <circle cx="16" cy="18" r="2" />
+      </svg>
+    );
+  }
+  if (type === "ticket") {
+    return (
+      <svg className="w-4 h-4 text-[#6EE7B7] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z" />
+        <path d="M13 5v2M13 17v2M13 11v2" />
+      </svg>
+    );
+  }
+  if (type === "sun") {
+    return (
+      <svg className="w-4 h-4 text-[#6EE7B7] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <circle cx="12" cy="12" r="4" />
+        <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+      </svg>
+    );
+  }
+  if (type === "drink") {
+    return (
+      <svg className="w-4 h-4 text-[#6EE7B7] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M17 8h1a4 4 0 1 1 0 8h-1" />
+        <path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z" />
+        <path d="M6 2v3M10 2v3M14 2v3" />
+      </svg>
+    );
+  }
+  return (
+    <svg className="w-4 h-4 text-[#6EE7B7] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z" />
+      <circle cx="12" cy="13" r="3" />
+    </svg>
+  );
+}
+
 export default function HoursAndMilesPage() {
   const [infoTab, setInfoTab] = useState<"benefit" | "rundown" | "pack">("benefit");
   const [step, setStep] = useState<1 | 2>(1);
@@ -95,7 +139,6 @@ export default function HoursAndMilesPage() {
   const [submitted, setSubmitted] = useState(false);
   const [errorMsg, setErrorMsg] = useState("");
 
-  // Ambil kuota real-time dari Apps Script (sel B4 tab Atur Kuota)
   useEffect(() => {
     const endpoint = process.env.NEXT_PUBLIC_APPS_SCRIPT_URL;
     if (!endpoint) return;
@@ -106,9 +149,7 @@ export default function HoursAndMilesPage() {
           setQuota(data.hoursAndMiles);
         }
       })
-      .catch(() => {
-        // Biarkan null jika offline / endpoint belum siap
-      });
+      .catch(() => {});
   }, []);
 
   function handleSelectEvent(ev: HmEvent) {
@@ -185,9 +226,9 @@ export default function HoursAndMilesPage() {
     <div className="relative min-h-screen bg-animated-gradient text-white antialiased overflow-x-hidden pb-16">
       {/* Ambient cahaya halus */}
       <div className="pointer-events-none fixed inset-0 overflow-hidden">
-        <div className="absolute -top-24 -left-24 w-[28rem] h-[28rem] rounded-full bg-[#00B37E]/18 blur-[120px] animate-orb" />
+        <div className="absolute -top-24 -left-24 w-[28rem] h-[28rem] rounded-full bg-[#00B37E]/15 blur-[120px] animate-orb" />
         <div
-          className="absolute top-[50%] -right-24 w-[28rem] h-[28rem] rounded-full bg-[#00657F]/22 blur-[120px] animate-orb"
+          className="absolute top-[50%] -right-24 w-[28rem] h-[28rem] rounded-full bg-[#00657F]/20 blur-[120px] animate-orb"
           style={{ animationDelay: "3s" }}
         />
       </div>
@@ -204,11 +245,11 @@ export default function HoursAndMilesPage() {
       )}
 
       <div className="relative z-10 max-w-4xl mx-auto px-5 sm:px-6 pt-24 sm:pt-28 animate-pop-in">
-        {/* Tombol Kembali Modern */}
-        <div className="flex items-center gap-2 mb-5">
+        {/* Tombol Kembali dengan Efek Tactile */}
+        <div className="flex items-center gap-2 mb-6">
           <Link
             href="/"
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 text-xs font-semibold text-white/90 hover:text-white transition active:scale-[0.98]"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white/[0.04] hover:bg-white/[0.1] border border-white/10 hover:border-[#34D399]/40 text-xs font-semibold text-white/85 hover:text-white transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_0_15px_rgba(52,211,153,0.18)] active:scale-[0.97] active:translate-y-0"
           >
             <svg className="w-3.5 h-3.5 text-[#6EE7B7]" viewBox="0 0 20 20" fill="none">
               <path
@@ -223,12 +264,12 @@ export default function HoursAndMilesPage() {
           </Link>
         </div>
 
-        {/* Header */}
+        {/* Header dengan Logo Lebih Besar */}
         <header className="mb-7">
-          <div className="min-h-[60px] sm:min-h-[76px] flex items-center mb-2.5 [&>*]:h-14 sm:[&>*]:h-[72px] [&>*]:w-auto [&>*]:max-w-[250px] [&>*]:object-contain [&>*]:shrink-0">
+          <div className="min-h-[76px] sm:min-h-[96px] flex items-center mb-2 [&>*]:h-20 sm:[&>*]:h-24 [&>*]:w-auto [&>*]:max-w-[280px] [&>*]:object-contain [&>*]:shrink-0 [&>*]:scale-110 [&>*]:origin-left">
             <HoursAndMilesLogo size="lg" />
           </div>
-          <p className="text-sm text-white/75 max-w-xl leading-relaxed">
+          <p className="text-sm text-white/75 max-w-xl leading-relaxed mt-1">
             Lari santai dan trip alam bareng circle baru. Tidak peduli pace, yang penting bergerak dan have fun.
           </p>
         </header>
@@ -244,7 +285,7 @@ export default function HoursAndMilesPage() {
                 className={`text-[11px] font-semibold px-2.5 py-0.5 rounded-md border ${
                   quota.isFull
                     ? "bg-rose-500/15 border-rose-400/30 text-rose-200"
-                    : "bg-[#00B37E]/20 border-[#34D399]/30 text-[#6EE7B7]"
+                    : "bg-[#00B37E]/15 border-[#34D399]/30 text-[#6EE7B7]"
                 }`}
               >
                 {quota.isFull
@@ -262,20 +303,20 @@ export default function HoursAndMilesPage() {
                   key={ev.id}
                   type="button"
                   onClick={() => handleSelectEvent(ev)}
-                  className={`text-left rounded-2xl p-4 border transition active:scale-[0.98] ${
+                  className={`text-left rounded-2xl p-4 border transition-all duration-200 ${
                     active
-                      ? "bg-[#00B37E]/20 border-[#34D399]/70 shadow-lg shadow-[#00B37E]/10"
+                      ? "bg-[#00B37E]/15 border-[#34D399]/70 shadow-[0_0_20px_rgba(0,179,126,0.18)]"
                       : ev.isOpen
-                      ? "bg-white/[0.06] border-white/10 hover:bg-white/[0.1]"
-                      : "bg-white/[0.03] border-white/[0.07] opacity-65 hover:opacity-85 cursor-not-allowed"
-                  }`}
+                      ? "bg-white/[0.03] border-white/10 hover:bg-white/[0.07] hover:-translate-y-0.5"
+                      : "bg-transparent border-white/[0.06] opacity-55 hover:opacity-80 cursor-not-allowed"
+                  } active:scale-[0.98]`}
                 >
                   <div className="flex items-center justify-between gap-2 mb-2">
                     <span
                       className={`text-[10px] font-bold uppercase tracking-wide px-2 py-0.5 rounded-md ${
                         ev.isOpen
-                          ? "bg-[#00B37E]/30 text-[#6EE7B7]"
-                          : "bg-white/10 text-white/55"
+                          ? "bg-[#00B37E]/25 text-[#6EE7B7]"
+                          : "bg-white/[0.08] text-white/55"
                       }`}
                     >
                       {ev.isOpen ? "Tersedia" : "Belum Dibuka"}
@@ -302,10 +343,10 @@ export default function HoursAndMilesPage() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
           {/* KOLOM KIRI: INFO EXPLORE KAWAH RATU */}
           <aside className="lg:col-span-5 space-y-4">
-            <div className="bg-white/[0.06] border border-white/[0.1] backdrop-blur-xl rounded-2xl p-5">
+            <div className="bg-white/[0.04] border border-white/[0.1] backdrop-blur-xl rounded-2xl p-5">
               <div className="flex items-start justify-between gap-3 pb-4 border-b border-white/10">
                 <div>
-                  <span className="inline-block text-[10px] font-bold uppercase tracking-wider text-amber-200 bg-amber-400/15 border border-amber-300/30 px-2.5 py-0.5 rounded-md mb-2">
+                  <span className="inline-block text-[10px] font-bold uppercase tracking-wider text-amber-200 bg-amber-400/15 border border-amber-300/25 px-2.5 py-0.5 rounded-md mb-2">
                     Max {quota ? quota.total : 20} Orang
                   </span>
                   <h2 className="text-lg font-bold text-white leading-snug">
@@ -321,21 +362,51 @@ export default function HoursAndMilesPage() {
                 </div>
               </div>
 
-              <div className="grid grid-cols-2 gap-2.5 py-3.5 border-b border-white/10 text-xs">
-                <div>
-                  <p className="text-white/50 text-[11px]">Meeting Point</p>
-                  <p className="font-semibold text-white mt-0.5">Shelter Grab Gate 8</p>
-                  <p className="text-white/60 text-[11px]">Alun-alun Bogor</p>
-                </div>
-                <div>
-                  <p className="text-white/50 text-[11px]">Destinasi</p>
-                  <p className="font-semibold text-white mt-0.5">Kawah Ratu</p>
-                  <p className="text-white/60 text-[11px]">Pamijahan, Bogor</p>
-                </div>
+              {/* Lokasi & Titik Maps Interaktif Beranimasi */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 py-3.5 border-b border-white/10 text-xs">
+                <a
+                  href="https://maps.google.com/?q=Alun-alun+Bogor+Gate+8+Shelter+Grab"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group flex items-start gap-2.5 p-2.5 rounded-xl bg-white/[0.03] hover:bg-white/[0.08] border border-white/[0.07] hover:border-[#34D399]/40 transition-all duration-200 hover:-translate-y-0.5 active:scale-[0.98]"
+                >
+                  <div className="relative mt-0.5 flex h-6 w-6 items-center justify-center rounded-lg bg-[#00B37E]/20 text-[#6EE7B7] shrink-0">
+                    <svg className="w-3.5 h-3.5 animate-bounce" viewBox="0 0 24 24" fill="currentColor">
+                      <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 0 1 0-5 2.5 2.5 0 0 1 0 5z" />
+                    </svg>
+                  </div>
+                  <div>
+                    <p className="text-white/50 text-[10px] font-medium">Meeting Point</p>
+                    <p className="font-semibold text-white group-hover:text-[#6EE7B7] transition leading-tight mt-0.5">
+                      Shelter Grab Gate 8
+                    </p>
+                    <p className="text-white/55 text-[10px]">Alun-alun Bogor</p>
+                  </div>
+                </a>
+
+                <a
+                  href="https://maps.google.com/?q=Kawah+Ratu+Pamijahan+Bogor"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group flex items-start gap-2.5 p-2.5 rounded-xl bg-white/[0.03] hover:bg-white/[0.08] border border-white/[0.07] hover:border-[#34D399]/40 transition-all duration-200 hover:-translate-y-0.5 active:scale-[0.98]"
+                >
+                  <div className="relative mt-0.5 flex h-6 w-6 items-center justify-center rounded-lg bg-[#00B37E]/20 text-[#6EE7B7] shrink-0">
+                    <svg className="w-3.5 h-3.5 animate-pulse" viewBox="0 0 24 24" fill="currentColor">
+                      <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 0 1 0-5 2.5 2.5 0 0 1 0 5z" />
+                    </svg>
+                  </div>
+                  <div>
+                    <p className="text-white/50 text-[10px] font-medium">Destinasi</p>
+                    <p className="font-semibold text-white group-hover:text-[#6EE7B7] transition leading-tight mt-0.5">
+                      Kawah Ratu
+                    </p>
+                    <p className="text-white/55 text-[10px]">Pamijahan, Bogor</p>
+                  </div>
+                </a>
               </div>
 
               {/* Tab Info */}
-              <div className="mt-3.5 flex gap-1.5 bg-black/25 p-1 rounded-xl">
+              <div className="mt-3.5 flex gap-1.5 bg-black/20 p-1 rounded-xl">
                 {[
                   { id: "benefit", label: "Benefit" },
                   { id: "rundown", label: "Rundown" },
@@ -345,10 +416,10 @@ export default function HoursAndMilesPage() {
                     key={t.id}
                     type="button"
                     onClick={() => setInfoTab(t.id as "benefit" | "rundown" | "pack")}
-                    className={`flex-1 py-1.5 rounded-lg text-xs font-semibold transition ${
+                    className={`flex-1 py-1.5 rounded-lg text-xs font-semibold transition-all duration-200 active:scale-[0.96] ${
                       infoTab === t.id
-                        ? "bg-[#00B37E] text-white"
-                        : "text-white/65 hover:text-white"
+                        ? "bg-[#00B37E] text-white shadow-[0_0_12px_rgba(0,179,126,0.3)]"
+                        : "text-white/65 hover:text-white hover:bg-white/[0.06]"
                     }`}
                   >
                     {t.label}
@@ -356,17 +427,19 @@ export default function HoursAndMilesPage() {
                 ))}
               </div>
 
-              {/* Isi Tab Compact */}
+              {/* Isi Tab Compact Tanpa Titik-Titik */}
               <div className="mt-3.5">
                 {infoTab === "benefit" && (
                   <div className="grid grid-cols-2 gap-2">
-                    {BENEFITS.map((item) => (
+                    {BENEFITS.map((item, idx) => (
                       <div
-                        key={item}
-                        className="flex items-center gap-2 text-[11px] font-medium bg-white/[0.05] border border-white/[0.08] text-white/90 px-2.5 py-2 rounded-xl"
+                        key={item.label}
+                        className={`flex items-center gap-2.5 text-[11px] font-medium bg-white/[0.04] hover:bg-white/[0.09] border border-white/[0.08] hover:border-[#34D399]/35 text-white/90 px-3 py-2.5 rounded-xl transition-all duration-200 ${
+                          idx === BENEFITS.length - 1 ? "col-span-2" : ""
+                        }`}
                       >
-                        <span className="w-1.5 h-1.5 rounded-sm bg-[#34D399] shrink-0" />
-                        <span className="leading-tight">{item}</span>
+                        <BenefitIcon type={item.icon} />
+                        <span className="leading-tight">{item.label}</span>
                       </div>
                     ))}
                   </div>
@@ -394,7 +467,7 @@ export default function HoursAndMilesPage() {
                       {STARTER_PACK.map((item) => (
                         <div
                           key={item}
-                          className="text-[11px] font-medium bg-white/[0.05] border border-white/[0.08] text-white/90 px-2.5 py-2 rounded-xl text-center"
+                          className="text-[11px] font-medium bg-white/[0.04] border border-white/[0.08] text-white/90 px-2.5 py-2 rounded-xl text-center"
                         >
                           {item}
                         </div>
@@ -412,7 +485,7 @@ export default function HoursAndMilesPage() {
                   href={WA_GROUP_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="block w-full py-2.5 rounded-xl bg-white/[0.08] hover:bg-white/[0.15] border border-white/10 text-white text-xs font-semibold text-center transition active:scale-[0.98]"
+                  className="block w-full py-2.5 rounded-xl bg-white/[0.04] hover:bg-white/[0.1] border border-white/15 hover:border-[#34D399]/50 text-white text-xs font-semibold text-center transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_0_16px_rgba(52,211,153,0.18)] active:scale-[0.97] active:translate-y-0"
                 >
                   Grup WhatsApp Hours &amp; Miles
                 </a>
@@ -424,10 +497,10 @@ export default function HoursAndMilesPage() {
               href={getFikriWhatsAppUrl()}
               target="_blank"
               rel="noopener noreferrer"
-              className="group flex items-center justify-between gap-3 bg-white/[0.06] hover:bg-[#00B37E]/20 border border-white/[0.1] hover:border-[#34D399]/50 backdrop-blur-xl rounded-2xl p-4 transition active:scale-[0.98]"
+              className="group flex items-center justify-between gap-3 bg-white/[0.04] hover:bg-[#00B37E]/15 border border-white/[0.1] hover:border-[#34D399]/50 backdrop-blur-xl rounded-2xl p-4 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_0_20px_rgba(52,211,153,0.2)] active:scale-[0.98] active:translate-y-0"
             >
               <div className="flex items-center gap-3">
-                <div className="relative flex h-10 w-10 items-center justify-center rounded-xl bg-[#00B37E]/25 border border-[#34D399]/40 text-[#6EE7B7] shrink-0">
+                <div className="relative flex h-10 w-10 items-center justify-center rounded-xl bg-[#00B37E]/20 border border-[#34D399]/35 text-[#6EE7B7] shrink-0">
                   <svg className="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
                     <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.82 14.01c-.24.68-1.42 1.3-1.95 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.17-4.94-4.37-.15-.2-1.18-1.57-1.18-2.99 0-1.42.74-2.12 1.01-2.41.26-.29.58-.36.77-.36.19 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.82 2 .89 2.15.07.15.12.32.02.52-.1.2-.15.32-.29.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.29.76 1.25 1.63 2.02 1.12 1 2.06 1.31 2.35 1.46.29.15.46.12.63-.07.17-.2.73-.85.92-1.14.19-.29.39-.24.65-.15.27.1 1.69.8 1.98.94.29.15.48.22.55.34.07.12.07.7-.17 1.38z" />
                   </svg>
@@ -445,17 +518,17 @@ export default function HoursAndMilesPage() {
                   </p>
                 </div>
               </div>
-              <span className="text-[11px] font-semibold text-[#6EE7B7] bg-white/[0.06] px-3 py-1.5 rounded-lg">
+              <span className="text-[11px] font-semibold text-[#6EE7B7] border border-[#34D399]/30 group-hover:bg-[#00B37E] group-hover:text-white px-3 py-1.5 rounded-lg transition-colors">
                 Chat
               </span>
             </a>
           </aside>
 
           {/* KOLOM KANAN: FORMULIR PENDAFTARAN 2 LANGKAH */}
-          <section className="lg:col-span-7 bg-white/[0.06] border border-white/[0.1] backdrop-blur-xl rounded-2xl p-5 sm:p-7">
+          <section className="lg:col-span-7 bg-white/[0.04] border border-white/[0.1] backdrop-blur-xl rounded-2xl p-5 sm:p-7">
             {submitted ? (
               <div className="text-center py-6 animate-pop-in">
-                <div className="w-14 h-14 rounded-2xl bg-[#00B37E] text-white flex items-center justify-center mx-auto mb-4 shadow-lg shadow-[#00B37E]/25">
+                <div className="w-14 h-14 rounded-2xl bg-[#00B37E] text-white flex items-center justify-center mx-auto mb-4 shadow-[0_0_25px_rgba(0,179,126,0.35)]">
                   <svg className="w-7 h-7" viewBox="0 0 24 24" fill="none">
                     <path
                       d="M5 12.5L9.5 17L19 7.5"
@@ -478,14 +551,14 @@ export default function HoursAndMilesPage() {
                     href={WA_GROUP_URL}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-full py-3 rounded-xl bg-[#00B37E] hover:bg-[#00CA8E] text-white text-xs font-bold transition"
+                    className="w-full py-3 rounded-xl bg-[#00B37E] hover:bg-[#00CA8E] text-white text-xs font-bold transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_0_22px_rgba(52,211,153,0.35)] active:scale-[0.97]"
                   >
                     Masuk Grup WhatsApp
                   </a>
                   <button
                     type="button"
                     onClick={() => window.location.reload()}
-                    className="w-full py-2.5 rounded-xl bg-white/[0.08] hover:bg-white/[0.15] border border-white/10 text-white text-xs font-semibold transition"
+                    className="w-full py-2.5 rounded-xl bg-white/[0.04] hover:bg-white/[0.1] border border-white/15 text-white text-xs font-semibold transition-all duration-200 hover:-translate-y-0.5 active:scale-[0.97]"
                   >
                     Daftarkan Peserta Lain
                   </button>
@@ -518,7 +591,7 @@ export default function HoursAndMilesPage() {
 
                 {step === 1 && (
                   <form onSubmit={goToStep2} className="space-y-3.5 animate-pop-in">
-                    <div className="rounded-xl bg-[#00B37E]/15 border border-[#34D399]/30 px-3.5 py-2.5 flex items-center justify-between gap-2">
+                    <div className="rounded-xl bg-[#00B37E]/10 border border-[#34D399]/30 px-3.5 py-2.5 flex items-center justify-between gap-2">
                       <div>
                         <p className="text-[11px] text-[#6EE7B7] font-medium">Event Dipilih</p>
                         <p className="text-xs sm:text-sm font-bold text-white mt-0.5">
@@ -541,7 +614,7 @@ export default function HoursAndMilesPage() {
                           value={fullName}
                           onChange={(e) => setFullName(e.target.value)}
                           placeholder="Nama lengkap kamu"
-                          className="w-full rounded-xl border border-white/15 bg-white/[0.05] px-3.5 py-2.5 text-sm text-white placeholder:text-white/35 focus:border-[#34D399] focus:bg-white/[0.08] focus:outline-none transition"
+                          className="w-full rounded-xl border border-white/15 bg-white/[0.04] px-3.5 py-2.5 text-sm text-white placeholder:text-white/35 focus:border-[#34D399] focus:bg-white/[0.07] focus:outline-none transition"
                         />
                       </div>
                       <div>
@@ -554,7 +627,7 @@ export default function HoursAndMilesPage() {
                           value={email}
                           onChange={(e) => setEmail(e.target.value)}
                           placeholder="nama@email.com"
-                          className="w-full rounded-xl border border-white/15 bg-white/[0.05] px-3.5 py-2.5 text-sm text-white placeholder:text-white/35 focus:border-[#34D399] focus:bg-white/[0.08] focus:outline-none transition"
+                          className="w-full rounded-xl border border-white/15 bg-white/[0.04] px-3.5 py-2.5 text-sm text-white placeholder:text-white/35 focus:border-[#34D399] focus:bg-white/[0.07] focus:outline-none transition"
                         />
                       </div>
                     </div>
@@ -570,7 +643,7 @@ export default function HoursAndMilesPage() {
                           value={whatsapp}
                           onChange={(e) => setWhatsapp(e.target.value)}
                           placeholder="08xxxxxxxxxx"
-                          className="w-full rounded-xl border border-white/15 bg-white/[0.05] px-3.5 py-2.5 text-sm text-white placeholder:text-white/35 focus:border-[#34D399] focus:bg-white/[0.08] focus:outline-none transition"
+                          className="w-full rounded-xl border border-white/15 bg-white/[0.04] px-3.5 py-2.5 text-sm text-white placeholder:text-white/35 focus:border-[#34D399] focus:bg-white/[0.07] focus:outline-none transition"
                         />
                       </div>
                       <div>
@@ -582,7 +655,7 @@ export default function HoursAndMilesPage() {
                           value={instagram}
                           onChange={(e) => setInstagram(e.target.value)}
                           placeholder="@username"
-                          className="w-full rounded-xl border border-white/15 bg-white/[0.05] px-3.5 py-2.5 text-sm text-white placeholder:text-white/35 focus:border-[#34D399] focus:bg-white/[0.08] focus:outline-none transition"
+                          className="w-full rounded-xl border border-white/15 bg-white/[0.04] px-3.5 py-2.5 text-sm text-white placeholder:text-white/35 focus:border-[#34D399] focus:bg-white/[0.07] focus:outline-none transition"
                         />
                       </div>
                     </div>
@@ -595,22 +668,46 @@ export default function HoursAndMilesPage() {
                         type="text"
                         value={emergencyContact}
                         onChange={(e) => setEmergencyContact(e.target.value)}
-                        placeholder="Nama dan nomor WhatsApp keluarga/teman"
-                        className="w-full rounded-xl border border-white/15 bg-white/[0.05] px-3.5 py-2.5 text-sm text-white placeholder:text-white/35 focus:border-[#34D399] focus:bg-white/[0.08] focus:outline-none transition"
+                        placeholder="Nama & No. WA keluarga"
+                        className="w-full rounded-xl border border-white/15 bg-white/[0.04] px-3.5 py-2.5 text-sm text-white placeholder:text-white/35 focus:border-[#34D399] focus:bg-white/[0.07] focus:outline-none transition"
                       />
                     </div>
 
-                    <label className="flex items-start gap-2.5 p-3.5 rounded-xl bg-white/[0.04] border border-white/10 cursor-pointer">
-                      <input
-                        type="checkbox"
-                        checked={readyStarterPack}
-                        onChange={(e) => setReadyStarterPack(e.target.checked)}
-                        className="mt-0.5 w-4 h-4 accent-[#00B37E] shrink-0"
-                      />
-                      <span className="text-xs text-white/80 leading-relaxed">
+                    {/* Custom Checkbox Menyatu dengan Tema & Beranimasi */}
+                    <button
+                      type="button"
+                      onClick={() => setReadyStarterPack((prev) => !prev)}
+                      className={`w-full text-left flex items-start gap-3 p-3.5 rounded-xl border transition-all duration-200 active:scale-[0.99] ${
+                        readyStarterPack
+                          ? "bg-[#00B37E]/15 border-[#34D399]/50"
+                          : "bg-white/[0.03] border-white/10 hover:bg-white/[0.06]"
+                      }`}
+                    >
+                      <span
+                        className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-md border transition-all duration-200 ${
+                          readyStarterPack
+                            ? "bg-[#00B37E] border-[#34D399] shadow-[0_0_12px_rgba(52,211,153,0.45)] scale-105"
+                            : "bg-white/[0.05] border-white/25"
+                        }`}
+                      >
+                        <svg
+                          className={`w-3.5 h-3.5 text-white transition-all duration-200 ${
+                            readyStarterPack ? "opacity-100 scale-100" : "opacity-0 scale-50"
+                          }`}
+                          viewBox="0 0 20 20"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="2.8"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                        >
+                          <path d="M4.5 10.5L8.2 14.2L15.5 6.5" />
+                        </svg>
+                      </span>
+                      <span className="text-xs text-white/85 leading-relaxed">
                         Saya siap membawa starter pack dan obat pribadi sesuai daftar sebagai tanggung jawab masing-masing peserta.
                       </span>
-                    </label>
+                    </button>
 
                     {errorMsg && (
                       <p className="text-xs font-semibold text-rose-200 bg-rose-500/20 border border-rose-400/30 px-3.5 py-2.5 rounded-xl">
@@ -621,10 +718,10 @@ export default function HoursAndMilesPage() {
                     <button
                       type="submit"
                       disabled={isClosed}
-                      className={`btn-shine w-full font-bold text-sm py-3.5 rounded-xl transition active:scale-[0.98] ${
+                      className={`w-full font-bold text-sm py-3.5 rounded-xl transition-all duration-200 ${
                         isClosed
                           ? "bg-white/10 text-white/40 cursor-not-allowed"
-                          : "bg-[#00B37E] hover:bg-[#00CA8E] text-white shadow-lg shadow-[#00B37E]/20"
+                          : "bg-[#00B37E] hover:bg-[#00CA8E] text-white hover:-translate-y-0.5 hover:shadow-[0_0_24px_rgba(52,211,153,0.35)] active:scale-[0.97] active:translate-y-0"
                       }`}
                     >
                       {isClosed ? "Pendaftaran Ditutup (Kuota Penuh)" : "Lanjut ke Pembayaran"}
@@ -634,7 +731,7 @@ export default function HoursAndMilesPage() {
 
                 {step === 2 && (
                   <div className="space-y-4 animate-pop-in">
-                    <div className="bg-white/[0.05] border border-white/10 rounded-xl p-4 text-center">
+                    <div className="bg-white/[0.04] border border-white/10 rounded-xl p-4 text-center">
                       <p className="text-xs font-bold text-[#6EE7B7] mb-1">
                         Total Biaya: {selectedEvent.price}
                       </p>
@@ -657,7 +754,7 @@ export default function HoursAndMilesPage() {
                       </a>
                     </div>
 
-                    <label className="block w-full rounded-xl border border-dashed border-[#34D399]/40 bg-white/[0.04] hover:bg-white/[0.08] p-4 text-center cursor-pointer transition">
+                    <label className="block w-full rounded-xl border border-dashed border-[#34D399]/40 bg-white/[0.03] hover:bg-white/[0.07] p-4 text-center cursor-pointer transition-all duration-200 hover:-translate-y-0.5">
                       {paymentFile ? (
                         <div>
                           <p className="text-xs font-bold text-[#6EE7B7]">File Terpilih</p>
@@ -692,14 +789,14 @@ export default function HoursAndMilesPage() {
                           setErrorMsg("");
                           setStep(1);
                         }}
-                        className="col-span-1 bg-white/[0.08] hover:bg-white/[0.15] border border-white/10 text-white text-xs font-semibold py-3.5 rounded-xl transition active:scale-[0.98]"
+                        className="col-span-1 bg-white/[0.04] hover:bg-white/[0.1] border border-white/15 hover:border-[#34D399]/40 text-white text-xs font-semibold py-3.5 rounded-xl transition-all duration-200 hover:-translate-y-0.5 active:scale-[0.97] active:translate-y-0"
                       >
                         Kembali
                       </button>
                       <button
                         type="button"
                         onClick={handleFinalSubmit}
-                        className="btn-shine col-span-2 bg-[#00B37E] hover:bg-[#00CA8E] text-white text-sm font-bold py-3.5 rounded-xl shadow-lg shadow-[#00B37E]/20 transition active:scale-[0.98]"
+                        className="col-span-2 bg-[#00B37E] hover:bg-[#00CA8E] text-white text-sm font-bold py-3.5 rounded-xl transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_0_24px_rgba(52,211,153,0.35)] active:scale-[0.97] active:translate-y-0"
                       >
                         Selesaikan Pendaftaran
                       </button>
