@@ -261,6 +261,17 @@ export default function HoursAndMilesPage() {
             transform: translate3d(0, 0, 0);
           }
         }
+        @keyframes topoDriftReverse {
+          0% {
+            transform: translate3d(0, 0, 0);
+          }
+          50% {
+            transform: translate3d(16px, 12px, 0);
+          }
+          100% {
+            transform: translate3d(0, 0, 0);
+          }
+        }
         @keyframes tabReveal {
           0% {
             opacity: 0;
@@ -269,6 +280,14 @@ export default function HoursAndMilesPage() {
           100% {
             opacity: 1;
             transform: translateY(0);
+          }
+        }
+        @keyframes borderPulse {
+          0%, 100% {
+            box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.25), inset 0 0 18px rgba(52, 211, 153, 0.05);
+          }
+          50% {
+            box-shadow: 0 0 22px 2px rgba(52, 211, 153, 0.28), inset 0 0 24px rgba(52, 211, 153, 0.12);
           }
         }
         .animate-route-dot {
@@ -280,16 +299,22 @@ export default function HoursAndMilesPage() {
         .animate-topo {
           animation: topoDrift 18s ease-in-out infinite;
         }
+        .animate-topo-reverse {
+          animation: topoDriftReverse 22s ease-in-out infinite;
+        }
         .animate-tab-in {
           animation: tabReveal 0.25s ease-out both;
         }
+        .animate-cta-glow {
+          animation: borderPulse 3.2s ease-in-out infinite;
+        }
       `}</style>
 
-      {/* Latar Belakang Kontur Pegunungan + Ambient Cahaya */}
+      {/* Latar Belakang Kontur Pegunungan Ganda + Ambient Cahaya */}
       <div className="pointer-events-none fixed inset-0 overflow-hidden z-0">
-        {/* Garis kontur topografi gunung halus */}
+        {/* Garis kontur topografi gunung atas kanan */}
         <svg
-          className="animate-topo absolute -top-20 -right-32 w-[680px] h-[680px] text-[#34D399]/[0.07]"
+          className="animate-topo absolute -top-20 -right-32 w-[680px] h-[680px] text-[#34D399]/[0.08]"
           viewBox="0 0 600 600"
           fill="none"
           aria-hidden="true"
@@ -299,6 +324,18 @@ export default function HoursAndMilesPage() {
           <path d="M10 500 Q180 330 320 400 T580 330" stroke="currentColor" strokeWidth="1" />
           <path d="M80 380 Q190 240 310 300 T520 220" stroke="currentColor" strokeWidth="1.5" />
           <path d="M120 340 Q220 200 340 260 T500 180" stroke="currentColor" strokeWidth="1.2" />
+        </svg>
+
+        {/* Garis kontur topografi gunung bawah kiri (kedalaman) */}
+        <svg
+          className="animate-topo-reverse absolute -bottom-28 -left-28 w-[600px] h-[600px] text-[#6EE7B7]/[0.05]"
+          viewBox="0 0 600 600"
+          fill="none"
+          aria-hidden="true"
+        >
+          <path d="M40 200 Q180 340 320 260 T560 360" stroke="currentColor" strokeWidth="1.4" />
+          <path d="M20 240 Q160 380 300 300 T580 400" stroke="currentColor" strokeWidth="1.1" />
+          <path d="M0 280 Q150 420 290 340 T590 440" stroke="currentColor" strokeWidth="0.9" />
         </svg>
 
         <div className="absolute -top-24 -left-24 w-[28rem] h-[28rem] rounded-full bg-[#00B37E]/15 blur-[120px] animate-orb" />
@@ -443,7 +480,6 @@ export default function HoursAndMilesPage() {
                   <span className="text-[10px] font-semibold uppercase tracking-wider text-[#6EE7B7]">
                     Start
                   </span>
-                  {/* Garis Rute dengan Titik Cahaya Berjalan */}
                   <div className="relative flex-1 mx-3 h-px bg-white/15">
                     <div className="animate-route-dot absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-2 h-2 rounded-full bg-[#34D399] shadow-[0_0_8px_#34D399]" />
                   </div>
@@ -625,7 +661,7 @@ export default function HoursAndMilesPage() {
           <section className="lg:col-span-7 bg-white/[0.03] border border-white/[0.1] backdrop-blur-xl rounded-2xl p-5 sm:p-7">
             {submitted ? (
               <div className="text-center py-6 animate-pop-in">
-                <div className="w-14 h-14 rounded-2xl bg-[#00B37E] text-white flex items-center justify-center mx-auto mb-4 shadow-[0_0_25px_rgba(0,179,126,0.35)]">
+                <div className="w-14 h-14 rounded-2xl bg-[#00B37E]/20 border border-[#34D399]/50 text-[#6EE7B7] flex items-center justify-center mx-auto mb-4 shadow-[0_0_25px_rgba(0,179,126,0.28)]">
                   <svg className="w-7 h-7" viewBox="0 0 24 24" fill="none">
                     <path
                       d="M5 12.5L9.5 17L19 7.5"
@@ -648,7 +684,7 @@ export default function HoursAndMilesPage() {
                     href={WA_GROUP_URL}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-full py-3 rounded-xl bg-[#00B37E] hover:bg-[#00CA8E] text-white text-xs font-bold transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_0_22px_rgba(52,211,153,0.35)] active:scale-[0.97]"
+                    className="w-full py-3 rounded-xl bg-[#00B37E]/15 hover:bg-[#00B37E]/25 border border-[#34D399]/60 text-[#A7F3D0] text-xs font-bold transition-all duration-200 hover:-translate-y-0.5 active:scale-[0.97]"
                   >
                     Masuk Grup WhatsApp
                   </a>
@@ -812,16 +848,32 @@ export default function HoursAndMilesPage() {
                       </p>
                     )}
 
+                    {/* Tombol Lanjut ke Pembayaran: Transparan Menyatu + Glowing Border & Panah Beranimasi */}
                     <button
                       type="submit"
                       disabled={isClosed}
-                      className={`w-full font-bold text-sm py-3.5 rounded-xl transition-all duration-200 ${
+                      className={`group w-full font-bold text-sm py-3.5 rounded-xl border flex items-center justify-center gap-2 transition-all duration-300 ${
                         isClosed
-                          ? "bg-white/10 text-white/40 cursor-not-allowed"
-                          : "bg-[#00B37E] hover:bg-[#00CA8E] text-white hover:-translate-y-0.5 hover:shadow-[0_0_24px_rgba(52,211,153,0.35)] active:scale-[0.97] active:translate-y-0"
+                          ? "bg-white/5 border-white/10 text-white/40 cursor-not-allowed"
+                          : "animate-cta-glow bg-[#00B37E]/[0.08] hover:bg-[#00B37E]/[0.2] border-[#34D399]/60 hover:border-[#6EE7B7] text-[#A7F3D0] hover:text-white backdrop-blur-md hover:-translate-y-0.5 active:scale-[0.97] active:translate-y-0"
                       }`}
                     >
-                      {isClosed ? "Pendaftaran Ditutup (Kuota Penuh)" : "Lanjut ke Pembayaran"}
+                      <span>
+                        {isClosed ? "Pendaftaran Ditutup (Kuota Penuh)" : "Lanjut ke Pembayaran"}
+                      </span>
+                      {!isClosed && (
+                        <svg
+                          className="w-4 h-4 text-[#6EE7B7] group-hover:text-white transition-transform duration-300 group-hover:translate-x-1"
+                          viewBox="0 0 20 20"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="2.2"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                        >
+                          <path d="M4.5 10h11M11 5.5L15.5 10 11 14.5" />
+                        </svg>
+                      )}
                     </button>
                   </form>
                 )}
@@ -893,9 +945,20 @@ export default function HoursAndMilesPage() {
                       <button
                         type="button"
                         onClick={handleFinalSubmit}
-                        className="col-span-2 bg-[#00B37E] hover:bg-[#00CA8E] text-white text-sm font-bold py-3.5 rounded-xl transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_0_24px_rgba(52,211,153,0.35)] active:scale-[0.97] active:translate-y-0"
+                        className="group col-span-2 animate-cta-glow bg-[#00B37E]/[0.08] hover:bg-[#00B37E]/[0.2] border border-[#34D399]/60 hover:border-[#6EE7B7] text-[#A7F3D0] hover:text-white text-sm font-bold py-3.5 rounded-xl backdrop-blur-md flex items-center justify-center gap-2 transition-all duration-300 hover:-translate-y-0.5 active:scale-[0.97] active:translate-y-0"
                       >
-                        Selesaikan Pendaftaran
+                        <span>Selesaikan Pendaftaran</span>
+                        <svg
+                          className="w-4 h-4 text-[#6EE7B7] group-hover:text-white transition-transform duration-300 group-hover:translate-x-1"
+                          viewBox="0 0 20 20"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="2.2"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                        >
+                          <path d="M4.5 10h11M11 5.5L15.5 10 11 14.5" />
+                        </svg>
                       </button>
                     </div>
                   </div>
