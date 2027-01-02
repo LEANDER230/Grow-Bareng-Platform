@@ -573,14 +573,6 @@ export default function HomePage() {
           50% { background-position: 100% 50%; }
           100% { background-position: 0% 50%; }
         }
-        @keyframes waveDrift {
-          0%, 100% { transform: translateX(0) translateY(0); }
-          50% { transform: translateX(-28px) translateY(10px); }
-        }
-        @keyframes waveDriftRev {
-          0%, 100% { transform: translateX(0) translateY(0); }
-          50% { transform: translateX(28px) translateY(-10px); }
-        }
         @keyframes spinSlow {
           from { transform: rotate(0deg); }
           to { transform: rotate(360deg); }
@@ -588,17 +580,6 @@ export default function HomePage() {
         @keyframes floatGentle {
           0%, 100% { transform: translateY(0px); }
           50% { transform: translateY(-5px); }
-        }
-        @keyframes iconWiggle {
-          0%, 100% { transform: rotate(0deg) scale(1); }
-          15% { transform: rotate(-12deg) scale(1.08); }
-          30% { transform: rotate(10deg) scale(1.08); }
-          45% { transform: rotate(-6deg) scale(1.03); }
-          60% { transform: rotate(0deg) scale(1); }
-        }
-        @keyframes iconBob {
-          0%, 100% { transform: translateY(0px) rotate(0deg); }
-          50% { transform: translateY(-3px) rotate(6deg); }
         }
         @keyframes fadeUp {
           from { opacity: 0; transform: translateY(14px); }
@@ -609,23 +590,20 @@ export default function HomePage() {
           background: linear-gradient(
             125deg,
             #f0fdf7 0%,
-            #dcfce7 32%,
-            #d1fae5 62%,
-            #ecfeff 100%
+            #d1fae5 28%,
+            #ccfbf1 56%,
+            #e0f2fe 82%,
+            #dcfce7 100%
           );
-          background-size: 240% 240%;
-          animation: gradientShift 11s ease-in-out infinite;
+          background-size: 300% 300%;
+          animation: gradientShift 10s ease-in-out infinite;
         }
         .btn-grad-flow {
-          background-size: 220% 220%;
-          animation: btnGradFlow 5s ease-in-out infinite;
+          background-size: 260% 260%;
+          animation: btnGradFlow 4.5s ease-in-out infinite;
         }
-        .animate-wave-drift { animation: waveDrift 14s ease-in-out infinite; }
-        .animate-wave-drift-rev { animation: waveDriftRev 16s ease-in-out infinite; }
         .animate-spin-slow { animation: spinSlow 28s linear infinite; }
         .animate-float-gentle { animation: floatGentle 5.5s ease-in-out infinite; }
-        .animate-icon-wiggle { animation: iconWiggle 2.8s ease-in-out infinite; }
-        .animate-icon-bob { animation: iconBob 2.4s ease-in-out infinite; }
         .animate-fade-up { animation: fadeUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) both; }
         .no-scrollbar::-webkit-scrollbar { display: none; }
         .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
@@ -639,57 +617,11 @@ export default function HomePage() {
         />
       </div>
 
-      {/* Latar Belakang Hijau Cerah Segar Sesuai Logo Grow Bareng (Tanpa Hijau Gelap) */}
-      <div className="bg-grow-animated pointer-events-none fixed inset-0 z-0 overflow-hidden">
-        <svg
-          className="animate-wave-drift absolute -top-10 -left-16 w-[130%] h-72 text-[#10B981]/20"
-          viewBox="0 0 1440 320"
-          fill="none"
-          preserveAspectRatio="none"
-        >
-          <path
-            d="M0,128 C240,220 480,40 720,130 C960,220 1200,50 1440,140"
-            stroke="currentColor"
-            strokeWidth="2.2"
-          />
-          <path
-            d="M0,180 C300,90 540,260 840,150 C1140,40 1320,200 1440,110"
-            stroke="currentColor"
-            strokeWidth="1.4"
-          />
-        </svg>
-
-        <svg
-          className="animate-wave-drift-rev absolute bottom-0 -right-16 w-[130%] h-80 text-[#34D399]/18"
-          viewBox="0 0 1440 320"
-          fill="none"
-          preserveAspectRatio="none"
-        >
-          <path
-            d="M0,192L60,181.3C120,171,240,149,360,165.3C480,181,600,235,720,229.3C840,224,960,160,1080,144C1200,128,1320,160,1380,176L1440,192L1440,320L0,320Z"
-            fill="currentColor"
-          />
-        </svg>
-
-        <svg
-          className="animate-float-gentle absolute top-[22%] right-[8%] w-7 h-7 text-[#10B981]/30"
-          viewBox="0 0 24 24"
-          fill="currentColor"
-        >
-          <path d="M12 2L14.2 9.8L22 12L14.2 14.2L12 22L9.8 14.2L2 12L9.8 9.8L12 2Z" />
-        </svg>
-        <svg
-          className="animate-float-gentle absolute top-[58%] left-[5%] w-6 h-6 text-[#14B8A6]/30"
-          style={{ animationDelay: "1.8s" }}
-          viewBox="0 0 24 24"
-          fill="currentColor"
-        >
-          <path d="M12 2L14.2 9.8L22 12L14.2 14.2L12 22L9.8 14.2L2 12L9.8 9.8L12 2Z" />
-        </svg>
-      </div>
+      {/* Latar Belakang Simpel: Murni Gradasi Warna Hijau Cerah yang Berubah Halus (Tanpa Bintang / Gunung) */}
+      <div className="bg-grow-animated pointer-events-none fixed inset-0 z-0" />
 
       <main className="relative z-10 max-w-6xl mx-auto px-5 sm:px-8 pt-24 sm:pt-28 pb-10">
-        {/* HERO + AKSES CEPAT VOLUNTEER & PARTNERSHIP (Ikon Beranimasi Goyang/Floating) */}
+        {/* HERO + TOMBOL VOLUNTEER & PARTNERSHIP (Tanpa Ikon, Gradasi Berubah Halus) */}
         <section className="animate-fade-up mb-8">
           <div className="max-w-2xl">
             <h1 className="text-3xl sm:text-5xl font-extrabold tracking-[-0.03em] text-[#059669] leading-[1.08]">
@@ -702,42 +634,16 @@ export default function HomePage() {
             <div className="mt-4 flex flex-wrap gap-2.5">
               <Link
                 href="/volunteer"
-                className="btn-grad-flow inline-flex items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-[#10B981] via-[#14B8A6] to-[#0EA5E9] text-white px-5 py-2.5 text-xs sm:text-sm font-extrabold shadow-[0_8px_18px_rgba(16,185,129,0.25)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_12px_24px_rgba(16,185,129,0.34)] active:scale-95"
+                className="btn-grad-flow inline-flex items-center justify-center rounded-2xl bg-gradient-to-r from-[#10B981] via-[#14B8A6] to-[#0EA5E9] text-white px-6 py-2.5 text-xs sm:text-sm font-extrabold shadow-[0_8px_18px_rgba(16,185,129,0.25)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_12px_24px_rgba(16,185,129,0.34)] active:scale-95"
               >
-                <svg
-                  className="w-4 h-4 animate-icon-wiggle"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  stroke="currentColor"
-                  strokeWidth={2.2}
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    d="M18 18.72a9.094 9.094 0 0 0 3.741-.479 3 3 0 0 0-4.682-2.72m.94 3.198.001.031c0 .225-.012.447-.037.666A11.944 11.944 0 0 1 12 21c-2.17 0-4.207-.576-5.963-1.584A6.062 6.062 0 0 1 6 18.719m12 0a5.971 5.971 0 0 0-.941-3.197m0 0A5.995 5.995 0 0 0 12 12.75a5.995 5.995 0 0 0-5.058 2.772m0 0a3 3 0 0 0-4.681 2.72 8.986 8.986 0 0 0 3.74.477m.94-3.197a5.971 5.971 0 0 0-.94 3.197M15 6.75a3 3 0 1 1-6 0 3 3 0 0 1 6 0Zm6 3a2.25 2.25 0 1 1-4.5 0 2.25 2.25 0 0 1 4.5 0Zm-13.5 0a2.25 2.25 0 1 1-4.5 0 2.25 2.25 0 0 1 4.5 0Z"
-                  />
-                </svg>
-                <span>Daftar Volunteer</span>
+                Daftar Volunteer
               </Link>
 
               <Link
                 href="/kolaborasi"
-                className="btn-grad-flow inline-flex items-center justify-center gap-2 rounded-2xl border-2 border-[#10B981]/40 bg-gradient-to-r from-[#ECFDF5] via-[#E0F2FE] to-[#F0FDF4] text-[#047857] px-5 py-2.5 text-xs sm:text-sm font-extrabold shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-[#10B981]/70 active:scale-95"
+                className="btn-grad-flow inline-flex items-center justify-center rounded-2xl bg-gradient-to-r from-[#ECFDF5] via-[#CCFBF1] to-[#E0F2FE] border-2 border-[#10B981]/35 text-[#047857] px-6 py-2.5 text-xs sm:text-sm font-extrabold shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-[#10B981]/65 active:scale-95"
               >
-                <svg
-                  className="w-4 h-4 text-[#059669] animate-icon-bob"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  stroke="currentColor"
-                  strokeWidth={2.2}
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    d="M20.25 14.15v4.25c0 1.094-.787 2.036-1.872 2.18-2.087.277-4.216.42-6.378.42s-4.291-.143-6.378-.42c-1.085-.144-1.872-1.086-1.872-2.18v-4.25m16.5 0a2.18 2.18 0 0 0 .75-1.661V8.706c0-1.081-.768-2.015-1.837-2.175a48.114 48.114 0 0 0-3.413-.387m4.5 8.006c-.194.165-.42.295-.673.38A23.978 23.978 0 0 1 12 15.75c-2.648 0-5.195-.429-7.577-1.22a2.016 2.016 0 0 1-.673-.38m0 0A2.18 2.18 0 0 1 3 12.489V8.706c0-1.081.768-2.015 1.837-2.175a48.111 48.111 0 0 1 3.413-.387m7.5 0V5.25A2.25 2.25 0 0 0 13.5 3h-3a2.25 2.25 0 0 0-2.25 2.25v.894m7.5 0a48.667 48.667 0 0 0-7.5 0"
-                  />
-                </svg>
-                <span>Kolaborasi &amp; Partnership</span>
+                Kolaborasi &amp; Partnership
               </Link>
             </div>
           </div>
