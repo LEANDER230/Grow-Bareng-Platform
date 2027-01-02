@@ -249,49 +249,56 @@ const JOURNEY_ITEMS = [
     year: "Des 2021",
     title: "TikTok Personal Account",
     desc: "Langkah awal berbagi cerita & insight self-development secara konsisten.",
-    tint: "from-[#E1F7EB] to-[#EFFCF6] border-emerald-200/90",
+    tint: "from-[#E1F7EB] to-[#EFFCF6] border-emerald-300",
+    activeBorder: "border-[#059669] shadow-[0_12px_26px_rgba(5,150,105,0.18)]",
     badge: "bg-[#065F46] text-white",
   },
   {
     year: "Jan 2022",
     title: "Telegram Communities",
     desc: "Ruang kumpul pertama bagi anak muda yang ingin bertumbuh bareng.",
-    tint: "from-[#E6F4FE] to-[#F0F9FF] border-sky-200/90",
+    tint: "from-[#E6F4FE] to-[#F0F9FF] border-sky-300",
+    activeBorder: "border-[#0284C7] shadow-[0_12px_26px_rgba(2,132,199,0.18)]",
     badge: "bg-[#075985] text-white",
   },
   {
     year: "Mar 2022",
     title: "Build Grow Bareng",
     desc: "Resmi hadir sebagai platform pengembangan diri #BeraniMulaiLagi.",
-    tint: "from-[#FEF6E0] to-[#FFFBEB] border-amber-200/90",
+    tint: "from-[#FEF6E0] to-[#FFFBEB] border-amber-300",
+    activeBorder: "border-[#D97706] shadow-[0_12px_26px_rgba(217,119,6,0.18)]",
     badge: "bg-[#B45309] text-white",
   },
   {
     year: "Feb 2024",
     title: "10.000 Followers Instagram",
     desc: "Ekosistem berkembang pesat secara organik melalui konten yang relate.",
-    tint: "from-[#E0F7F4] to-[#ECFDF5] border-teal-200/90",
+    tint: "from-[#E0F7F4] to-[#ECFDF5] border-teal-300",
+    activeBorder: "border-[#0D9488] shadow-[0_12px_26px_rgba(13,148,136,0.18)]",
     badge: "bg-[#0F766E] text-white",
   },
   {
     year: "Des 2025",
     title: "Kolaborasi & Offline Activity",
     desc: "Menjalankan kampanye kolaborasi brand dan aktivitas tatap muka.",
-    tint: "from-[#E6F4FE] to-[#ECFDF5] border-sky-200/90",
+    tint: "from-[#E6F4FE] to-[#ECFDF5] border-sky-300",
+    activeBorder: "border-[#0284C7] shadow-[0_12px_26px_rgba(2,132,199,0.18)]",
     badge: "bg-[#0369A1] text-white",
   },
   {
     year: "Saat Ini",
     title: "Ekosistem & Subscription",
     desc: "30 Days Challenge bulanan, 100+ alumni volunteer, rating kepuasan 4.8/5.",
-    tint: "from-[#D7F5E5] to-[#ECFDF5] border-emerald-300/90",
+    tint: "from-[#D7F5E5] to-[#ECFDF5] border-emerald-400",
+    activeBorder: "border-[#047857] shadow-[0_12px_26px_rgba(4,120,87,0.2)]",
     badge: "bg-[#064E3B] text-white",
   },
   {
     year: "2027",
     title: "Ekspansi & Festival",
     desc: "Hadir di Bandung & Yogyakarta, menyelenggarakan festival sendiri, dan berkembang menjadi social media agency.",
-    tint: "from-[#FDEFC7] to-[#ECFDF5] border-amber-300/90",
+    tint: "from-[#FDEFC7] to-[#ECFDF5] border-amber-400",
+    activeBorder: "border-[#B45309] shadow-[0_12px_26px_rgba(180,83,9,0.18)]",
     badge: "bg-[#92400E] text-white",
   },
 ];
@@ -354,26 +361,30 @@ function PosterPlaceholderVisual({
   accent: AccentKey;
   label?: string;
 }) {
-  const ringColor =
-    accent === "sky"
-      ? "border-sky-600/25"
-      : accent === "amber"
-      ? "border-amber-600/25"
-      : "border-emerald-700/25";
+  const isHM = ip === "hm";
+  const ringColor = isHM
+    ? "border-white/25"
+    : accent === "sky"
+    ? "border-sky-600/25"
+    : accent === "amber"
+    ? "border-amber-600/25"
+    : "border-emerald-700/25";
 
-  const bgGradient =
-    accent === "sky"
-      ? "from-[#CBEAFE] via-[#E6F4FE] to-[#D1FAE5]"
-      : accent === "amber"
-      ? "from-[#FDE9B8] via-[#FEF5DC] to-[#DCFCE7]"
-      : "from-[#B7F0D3] via-[#D6F7E7] to-[#D9F2FB]";
+  const bgGradient = isHM
+    ? "from-[#064E3B] via-[#065F46] to-[#0D9488]"
+    : accent === "sky"
+    ? "from-[#CBEAFE] via-[#E6F4FE] to-[#D1FAE5]"
+    : accent === "amber"
+    ? "from-[#FDE9B8] via-[#FEF5DC] to-[#DCFCE7]"
+    : "from-[#B7F0D3] via-[#D6F7E7] to-[#D9F2FB]";
 
-  const badgeClass =
-    accent === "sky"
-      ? "bg-[#075985] text-white"
-      : accent === "amber"
-      ? "bg-[#B45309] text-white"
-      : "bg-[#065F46] text-white";
+  const badgeClass = isHM
+    ? "bg-white/20 text-white border border-white/30"
+    : accent === "sky"
+    ? "bg-[#075985] text-white"
+    : accent === "amber"
+    ? "bg-[#B45309] text-white"
+    : "bg-[#065F46] text-white";
 
   return (
     <div
@@ -415,7 +426,9 @@ function PosterPlaceholderVisual({
           Segera Hadir
         </span>
         {label && (
-          <p className="text-[11px] text-[#064E3B]/75 mt-2 font-semibold">{label}</p>
+          <p className={`text-[11px] mt-2 font-semibold ${isHM ? "text-emerald-100" : "text-[#064E3B]/75"}`}>
+            {label}
+          </p>
         )}
       </div>
     </div>
@@ -613,6 +626,26 @@ export default function HomePage() {
           0%, 100% { transform: translateY(0px); }
           50% { transform: translateY(-4px); }
         }
+        @keyframes shapeFloatA {
+          0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+          50% { transform: translate3d(32px, -40px, 0) rotate(14deg); }
+        }
+        @keyframes shapeFloatB {
+          0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+          50% { transform: translate3d(-28px, 34px, 0) rotate(-12deg); }
+        }
+        @keyframes auraEmerald {
+          0%, 100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.35), 0 8px 20px rgba(4, 120, 87, 0.25); }
+          50% { box-shadow: 0 0 0 6px rgba(16, 185, 129, 0), 0 10px 24px rgba(16, 185, 129, 0.38); }
+        }
+        @keyframes auraSky {
+          0%, 100% { box-shadow: 0 0 0 0 rgba(14, 165, 233, 0.35), 0 8px 20px rgba(2, 132, 199, 0.22); }
+          50% { box-shadow: 0 0 0 6px rgba(14, 165, 233, 0), 0 10px 24px rgba(14, 165, 233, 0.35); }
+        }
+        @keyframes auraAmber {
+          0%, 100% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.38), 0 8px 20px rgba(217, 119, 6, 0.24); }
+          50% { box-shadow: 0 0 0 6px rgba(245, 158, 11, 0), 0 10px 24px rgba(245, 158, 11, 0.38); }
+        }
         @keyframes fadeSlideIn {
           0% { opacity: 0; transform: translateY(10px); }
           100% { opacity: 1; transform: translateY(0); }
@@ -624,14 +657,23 @@ export default function HomePage() {
         .bg-grow-animated {
           background: linear-gradient(
             135deg,
-            #d4f0e1 0%,
-            #c6e9dc 30%,
-            #d6eef5 65%,
-            #dff3e4 100%
+            #c6edd9 0%,
+            #b7e5d2 28%,
+            #ccebf4 62%,
+            #d7f1dc 100%
           );
-          background-size: 220% 220%;
-          animation: gradientShift 18s ease-in-out infinite;
+          background-size: 240% 240%;
+          animation: gradientShift 15s ease-in-out infinite;
         }
+        .bg-dot-pattern {
+          background-image: radial-gradient(rgba(6, 95, 70, 0.085) 1.2px, transparent 1.2px);
+          background-size: 26px 26px;
+        }
+        .animate-shape-a { animation: shapeFloatA 16s ease-in-out infinite; }
+        .animate-shape-b { animation: shapeFloatB 20s ease-in-out infinite; }
+        .animate-aura-emerald { animation: auraEmerald 2.8s ease-in-out infinite; }
+        .animate-aura-sky { animation: auraSky 2.8s ease-in-out infinite; }
+        .animate-aura-amber { animation: auraAmber 2.8s ease-in-out infinite; }
         .animate-spin-slow { animation: spinSlow 28s linear infinite; }
         .animate-float-gentle { animation: floatGentle 6s ease-in-out infinite; }
         .animate-fade-in { animation: fadeSlideIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) both; }
@@ -648,8 +690,16 @@ export default function HomePage() {
         />
       </div>
 
-      {/* Latar Belakang Hijau Sage–Mint Halus & Bergerak */}
-      <div className="bg-grow-animated pointer-events-none fixed inset-0 z-0" />
+      {/* Latar Belakang Hijau Fun & Hidup + Pola Titik + Bentuk Melayang */}
+      <div className="bg-grow-animated pointer-events-none fixed inset-0 z-0 overflow-hidden">
+        <div className="bg-dot-pattern absolute inset-0 opacity-70" />
+        <div className="animate-shape-a absolute top-[6%] left-[3%] h-44 w-44 rounded-full border-2 border-emerald-600/15 bg-emerald-400/14" />
+        <div className="animate-shape-b absolute top-[18%] right-[4%] h-56 w-56 rounded-[46px] border-2 border-sky-600/12 bg-sky-300/14" />
+        <div className="animate-shape-a absolute top-[46%] left-[44%] h-36 w-36 rounded-full border-2 border-teal-600/12 bg-teal-300/14" />
+        <div className="animate-shape-b absolute bottom-[22%] left-[8%] h-40 w-40 rounded-[36px] border-2 border-emerald-700/12 bg-emerald-300/16" />
+        <div className="animate-shape-a absolute bottom-[8%] right-[10%] h-48 w-48 rounded-full border-2 border-amber-500/14 bg-amber-300/14" />
+        <div className="animate-spin-slow absolute top-[62%] right-[24%] h-24 w-24 rounded-full border-2 border-dashed border-emerald-700/20" />
+      </div>
 
       <main className="relative z-10 max-w-6xl mx-auto px-5 sm:px-8 pt-24 sm:pt-28 pb-10">
         {/* HERO */}
@@ -664,39 +714,60 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* TIGA RUANG TUMBUH — KARTU DIPILIH/PILIH DENGAN ANIMASI (TANPA STATUS KUOTA) */}
+        {/* TIGA RUANG TUMBUH */}
         <section id="ruang-tumbuh" className="mb-12 sm:mb-14">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-5 items-stretch">
             {TIGA_RUANG_TUMBUH.map((item, idx) => {
               const isSelected = selectedId === item.id;
+              const isHM = item.id === "hm";
 
-              const activeCardStyles =
+              // Hours & Miles selalu hijau emerald gelap agar logo & teks putih kontras sejak awal (idle & selected)
+              const cardStyles = isHM
+                ? isSelected
+                  ? "border-[#6EE7B7] bg-gradient-to-br from-[#064E3B] via-[#065F46] to-[#0D9488] text-white shadow-[0_20px_38px_rgba(6,78,59,0.34)] scale-[1.018]"
+                  : "border-[#047857]/80 bg-gradient-to-br from-[#065F46] via-[#047857] to-[#0F766E] text-white shadow-[0_10px_24px_rgba(6,78,59,0.2)] hover:border-[#6EE7B7]"
+                : item.accent === "sky"
+                ? isSelected
+                  ? "border-[#0284C7] bg-gradient-to-br from-[#CDE9FE] via-[#E6F4FE] to-[#D1F5E8] text-[#062C22] shadow-[0_20px_36px_rgba(2,132,199,0.24)] scale-[1.018]"
+                  : "border-sky-300/90 bg-gradient-to-br from-[#E2F3FE] via-[#EFF9FF] to-[#E1F7EE] text-[#062C22] shadow-[0_8px_20px_rgba(6,78,59,0.08)] hover:border-[#0284C7]"
+                : isSelected
+                ? "border-[#D97706] bg-gradient-to-br from-[#FDE8B5] via-[#FFF4D6] to-[#D8F5E7] text-[#062C22] shadow-[0_20px_36px_rgba(217,119,6,0.24)] scale-[1.018]"
+                : "border-amber-300/90 bg-gradient-to-br from-[#FEF4D6] via-[#FFF9E8] to-[#E2F7EC] text-[#062C22] shadow-[0_8px_20px_rgba(6,78,59,0.08)] hover:border-[#D97706]";
+
+              // Lencana Dipilih / Pilih disesuaikan dengan warna masing-masing IP
+              const statusBadge =
                 item.accent === "sky"
-                  ? "border-sky-400 ring-4 ring-sky-300/40 bg-gradient-to-br from-[#D6EEFE] via-[#EBF6FF] to-[#D4F5E6] shadow-[0_18px_36px_rgba(2,132,199,0.2)] scale-[1.015]"
+                  ? isSelected
+                    ? "bg-[#0284C7] text-white shadow-[0_4px_12px_rgba(2,132,199,0.35)] scale-105"
+                    : "bg-sky-500/15 text-[#0369A1] border border-sky-400/50"
                   : item.accent === "amber"
-                  ? "border-amber-400 ring-4 ring-amber-300/40 bg-gradient-to-br from-[#FDECC4] via-[#FFF6DE] to-[#D8F5E7] shadow-[0_18px_36px_rgba(217,119,6,0.2)] scale-[1.015]"
-                  : "border-emerald-500 ring-4 ring-emerald-400/35 bg-gradient-to-br from-[#BEF2D8] via-[#DAF9E9] to-[#D8F0FA] shadow-[0_18px_36px_rgba(5,150,105,0.24)] scale-[1.015]";
+                  ? isSelected
+                    ? "bg-[#D97706] text-white shadow-[0_4px_12px_rgba(217,119,6,0.35)] scale-105"
+                    : "bg-amber-500/18 text-[#B45309] border border-amber-400/55"
+                  : isSelected
+                  ? "bg-[#6EE7B7] text-[#053326] shadow-[0_4px_12px_rgba(110,231,183,0.4)] scale-105"
+                  : "bg-white/18 text-emerald-50 border border-emerald-300/45";
 
-              const idleCardStyles =
-                item.accent === "sky"
-                  ? "border-sky-200/90 bg-gradient-to-br from-[#E6F4FE] via-[#F2FAFF] to-[#E1F7EE] hover:border-sky-400 shadow-[0_6px_18px_rgba(6,78,59,0.06)]"
-                  : item.accent === "amber"
-                  ? "border-amber-200/90 bg-gradient-to-br from-[#FEF6DF] via-[#FFFBF0] to-[#E2F7EC] hover:border-amber-400 shadow-[0_6px_18px_rgba(6,78,59,0.06)]"
-                  : "border-emerald-200/90 bg-gradient-to-br from-[#DCF7EA] via-[#ECFCF4] to-[#E2F3FA] hover:border-emerald-400 shadow-[0_6px_18px_rgba(6,78,59,0.06)]";
-
+              // Tombol transparan bergradasi dengan aura hidup meski diam
               const btnStyles =
                 item.accent === "sky"
-                  ? "bg-[#0284C7] hover:bg-[#0369A1] text-white shadow-sm"
+                  ? "animate-aura-sky bg-gradient-to-r from-[#0284C7]/20 via-[#38BDF8]/25 to-[#0D9488]/20 border border-[#0284C7]/55 text-[#0369A1] hover:from-[#0284C7] hover:to-[#0369A1] hover:text-white"
                   : item.accent === "amber"
-                  ? "bg-[#D97706] hover:bg-[#B45309] text-white shadow-sm"
-                  : "bg-[#047857] hover:bg-[#065F46] text-white shadow-sm";
+                  ? "animate-aura-amber bg-gradient-to-r from-[#D97706]/20 via-[#F59E0B]/25 to-[#059669]/18 border border-[#D97706]/55 text-[#92400E] hover:from-[#D97706] hover:to-[#B45309] hover:text-white"
+                  : "animate-aura-emerald bg-gradient-to-r from-white/18 via-emerald-300/22 to-teal-300/22 border border-emerald-200/70 text-white hover:from-[#6EE7B7] hover:to-[#34D399] hover:text-[#053326]";
 
-              const accentText =
-                item.accent === "sky"
-                  ? "text-[#0369A1]"
-                  : item.accent === "amber"
-                  ? "text-[#B45309]"
-                  : "text-[#065F46]";
+              const accentText = isHM
+                ? "text-emerald-200"
+                : item.accent === "sky"
+                ? "text-[#0369A1]"
+                : "text-[#B45309]";
+
+              const titleColor = isHM ? "text-white" : "text-[#053326]";
+              const subColor = isHM ? "text-emerald-100/85" : "text-[#134E3A]/70";
+              const descColor = isHM ? "text-emerald-50/90" : "text-[#064E3B]/85";
+              const chipStyle = isHM
+                ? "bg-white/15 border-white/25 text-white"
+                : "bg-white/75 border-emerald-900/10 text-[#064E3B]";
 
               return (
                 <ScrollReveal key={item.id} delay={idx * 70} className="h-full">
@@ -707,19 +778,13 @@ export default function HomePage() {
                     onKeyDown={(e) => {
                       if (e.key === "Enter" || e.key === " ") setSelectedId(item.id);
                     }}
-                    className={`flex flex-col justify-between h-full rounded-3xl border-2 p-6 transition-all duration-300 cursor-pointer hover:-translate-y-1 active:scale-[0.985] ${
-                      isSelected ? activeCardStyles : idleCardStyles
-                    }`}
+                    className={`flex flex-col justify-between h-full rounded-3xl border-2 p-6 transition-all duration-300 cursor-pointer hover:-translate-y-1.5 active:scale-[0.985] ${cardStyles}`}
                   >
                     <div>
                       <div className="flex items-start justify-between gap-2 mb-4">
                         <RuangLogo id={item.id} />
                         <span
-                          className={`shrink-0 text-[10px] font-bold uppercase tracking-wider px-3 py-1 rounded-full transition-all duration-200 ${
-                            isSelected
-                              ? "bg-[#064E3B] text-white shadow-sm scale-105"
-                              : "bg-white/80 text-[#065F46] border border-emerald-200/80"
-                          }`}
+                          className={`shrink-0 text-[10px] font-bold uppercase tracking-wider px-3 py-1 rounded-full transition-all duration-200 ${statusBadge}`}
                         >
                           {isSelected ? "Dipilih" : "Pilih"}
                         </span>
@@ -728,13 +793,13 @@ export default function HomePage() {
                       <p className={`text-[10px] font-bold uppercase tracking-[0.14em] mb-1 ${accentText}`}>
                         {item.badgeText}
                       </p>
-                      <h2 className="text-xl font-extrabold tracking-tight text-[#053326] mb-1">
+                      <h2 className={`text-xl font-extrabold tracking-tight mb-1 ${titleColor}`}>
                         {item.title}
                       </h2>
-                      <p className="text-xs font-semibold text-[#134E3A]/70 mb-2.5">
+                      <p className={`text-xs font-semibold mb-2.5 ${subColor}`}>
                         {item.subtitle}
                       </p>
-                      <p className="text-sm text-[#064E3B]/85 leading-relaxed font-medium">
+                      <p className={`text-sm leading-relaxed font-medium ${descColor}`}>
                         {item.description}
                       </p>
 
@@ -742,7 +807,7 @@ export default function HomePage() {
                         {item.highlights.map((h) => (
                           <span
                             key={h}
-                            className="text-[10px] font-semibold px-2.5 py-1 rounded-full bg-white/75 border border-emerald-900/10 text-[#064E3B]"
+                            className={`text-[10px] font-semibold px-2.5 py-1 rounded-full border ${chipStyle}`}
                           >
                             {h}
                           </span>
@@ -754,7 +819,7 @@ export default function HomePage() {
                       <Link
                         href={item.href}
                         onClick={(e) => e.stopPropagation()}
-                        className={`flex items-center justify-center w-full py-3 rounded-2xl text-sm font-bold tracking-tight transition-all duration-200 hover:-translate-y-0.5 active:scale-[0.98] ${btnStyles}`}
+                        className={`flex items-center justify-center w-full py-3 rounded-2xl text-sm font-extrabold tracking-tight backdrop-blur-sm transition-all duration-200 hover:-translate-y-0.5 active:scale-[0.97] ${btnStyles}`}
                       >
                         {item.ctaLabel}
                       </Link>
@@ -806,7 +871,7 @@ export default function HomePage() {
                     key={col.id}
                     type="button"
                     onClick={() => openPosterModal(col)}
-                    className={`group text-left flex flex-col rounded-3xl border bg-gradient-to-br ${cardBg} overflow-hidden shadow-[0_6px_18px_rgba(6,78,59,0.06)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_14px_28px_rgba(6,78,59,0.12)] active:scale-[0.985] cursor-pointer`}
+                    className={`group text-left flex flex-col rounded-3xl border bg-gradient-to-br ${cardBg} overflow-hidden shadow-[0_6px_18px_rgba(6,78,59,0.06)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_14px_28px_rgba(6,78,59,0.14)] active:scale-[0.985] cursor-pointer`}
                   >
                     <div className="relative aspect-[4/5] w-full overflow-hidden">
                       {cover ? (
@@ -891,7 +956,7 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* SEJARAH GROW BARENG — SLIDER + CTA VOLUNTEER */}
+        {/* SEJARAH GROW BARENG — SLIDER RAPI + CTA VOLUNTEER */}
         <ScrollReveal>
           <section id="sejarah" className="mb-12 sm:mb-14">
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-4">
@@ -907,14 +972,14 @@ export default function HomePage() {
                 <button
                   type="button"
                   onClick={() => slideJourney("prev")}
-                  className="px-4 py-2 rounded-full bg-[#047857] hover:bg-[#065F46] text-xs font-bold text-white shadow-sm transition-all active:scale-95 cursor-pointer"
+                  className="animate-aura-emerald px-4 py-2 rounded-full bg-gradient-to-r from-[#047857] to-[#065F46] text-xs font-bold text-white transition-all duration-200 hover:-translate-y-0.5 active:scale-95 cursor-pointer"
                 >
                   Sebelumnya
                 </button>
                 <button
                   type="button"
                   onClick={() => slideJourney("next")}
-                  className="px-4 py-2 rounded-full bg-[#047857] hover:bg-[#065F46] text-xs font-bold text-white shadow-sm transition-all active:scale-95 cursor-pointer"
+                  className="animate-aura-emerald px-4 py-2 rounded-full bg-gradient-to-r from-[#047857] to-[#065F46] text-xs font-bold text-white transition-all duration-200 hover:-translate-y-0.5 active:scale-95 cursor-pointer"
                 >
                   Berikutnya
                 </button>
@@ -924,13 +989,15 @@ export default function HomePage() {
             <div
               ref={journeyScrollRef}
               onScroll={handleJourneyScroll}
-              className="flex gap-3.5 overflow-x-auto pb-2 snap-x snap-mandatory no-scrollbar"
+              className="flex gap-4 overflow-x-auto pt-2 pb-4 px-1 -mx-1 snap-x snap-mandatory no-scrollbar"
             >
               {JOURNEY_ITEMS.map((item, idx) => (
                 <article
                   key={item.year}
-                  className={`snap-start shrink-0 w-[260px] sm:w-[285px] rounded-3xl border bg-gradient-to-br ${item.tint} p-5 shadow-[0_6px_16px_rgba(6,78,59,0.05)] transition-all duration-300 hover:-translate-y-0.5 ${
-                    idx === journeyIndex ? "ring-2 ring-emerald-500/35" : ""
+                  className={`snap-start shrink-0 w-[260px] sm:w-[285px] rounded-3xl border-2 bg-gradient-to-br ${item.tint} p-5 transition-all duration-300 hover:-translate-y-1 ${
+                    idx === journeyIndex
+                      ? item.activeBorder
+                      : "border-emerald-200/70 shadow-[0_6px_16px_rgba(6,78,59,0.05)]"
                   }`}
                 >
                   <span
@@ -948,7 +1015,7 @@ export default function HomePage() {
               ))}
             </div>
 
-            <div className="mt-2.5 flex items-center justify-center gap-1.5">
+            <div className="mt-1 flex items-center justify-center gap-1.5">
               {JOURNEY_ITEMS.map((item, idx) => (
                 <button
                   key={item.year}
@@ -979,7 +1046,7 @@ export default function HomePage() {
               </div>
               <Link
                 href="/volunteer"
-                className="shrink-0 inline-flex items-center justify-center rounded-2xl bg-white text-[#064E3B] px-5 py-3 text-sm font-extrabold shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-emerald-50 active:scale-95"
+                className="animate-aura-emerald shrink-0 inline-flex items-center justify-center rounded-2xl bg-white text-[#064E3B] px-5 py-3 text-sm font-extrabold transition-all duration-200 hover:-translate-y-0.5 hover:bg-emerald-50 active:scale-95"
               >
                 Lihat Info Volunteer
               </Link>
@@ -987,7 +1054,7 @@ export default function HomePage() {
           </section>
         </ScrollReveal>
 
-        {/* KOLABORASI KAMI + CTA PARTNERSHIP PAKET */}
+        {/* KOLABORASI KAMI + CTA PARTNERSHIP */}
         <ScrollReveal>
           <section id="kolaborasi">
             <div className="mb-4">
@@ -1003,14 +1070,14 @@ export default function HomePage() {
               {KOLABORASI_PARTNERS.map((partner) => (
                 <div
                   key={partner}
-                  className="flex items-center justify-center text-center rounded-2xl border border-emerald-200/90 bg-gradient-to-br from-[#F0FDF4] to-[#E6F4FE] px-4 py-3.5 text-xs sm:text-sm font-bold text-[#064E3B] shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-emerald-400"
+                  className="flex items-center justify-center text-center rounded-2xl border border-emerald-200/90 bg-gradient-to-br from-[#F0FDF4] to-[#E6F4FE] px-4 py-3.5 text-xs sm:text-sm font-bold text-[#064E3B] shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-emerald-400 hover:shadow-md"
                 >
                   {partner}
                 </div>
               ))}
             </div>
 
-            {/* CTA Partnership Paket Kolaborasi */}
+            {/* CTA Partnership */}
             <div className="mt-5 rounded-3xl border border-emerald-300/80 bg-gradient-to-r from-[#064E3B] via-[#065F46] to-[#0F766E] px-6 py-5 text-white shadow-[0_10px_26px_rgba(6,78,59,0.2)] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div>
                 <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-amber-200">
@@ -1025,7 +1092,7 @@ export default function HomePage() {
               </div>
               <Link
                 href="/kolaborasi"
-                className="shrink-0 inline-flex items-center justify-center rounded-2xl bg-amber-300 hover:bg-amber-200 text-[#053326] px-5 py-3 text-sm font-extrabold shadow-sm transition-all duration-200 hover:-translate-y-0.5 active:scale-95"
+                className="animate-aura-amber shrink-0 inline-flex items-center justify-center rounded-2xl bg-gradient-to-r from-amber-300 to-amber-400 hover:from-amber-200 hover:to-amber-300 text-[#053326] px-5 py-3 text-sm font-extrabold transition-all duration-200 hover:-translate-y-0.5 active:scale-95"
               >
                 Lihat Paket Partnership
               </Link>
@@ -1160,7 +1227,7 @@ export default function HomePage() {
                   <Link
                     href={activeCollection.ctaHref}
                     onClick={() => setActiveCollection(null)}
-                    className="flex items-center justify-center w-full py-3.5 rounded-2xl bg-[#047857] hover:bg-[#065F46] text-white text-sm font-bold shadow-sm transition-all duration-200 hover:-translate-y-0.5 active:scale-[0.98]"
+                    className="animate-aura-emerald flex items-center justify-center w-full py-3.5 rounded-2xl bg-gradient-to-r from-[#047857] to-[#065F46] text-white text-sm font-bold transition-all duration-200 hover:-translate-y-0.5 active:scale-[0.98]"
                   >
                     {activeCollection.ctaLabel}
                   </Link>
