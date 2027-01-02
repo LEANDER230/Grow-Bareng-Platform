@@ -65,7 +65,7 @@ const EVENT_LIST: HmEvent[] = [
     id: "running",
     apiKey: "hours-and-miles-running",
     pillarTitle: "Running & Networking",
-    title: "Running & Networking (GBK Night Run)",
+    title: "Running & Networking (GBK)",
     shortTitle: "Running & Networking",
     tagline: "More Miles · More Connections",
     subtitle: "Free and Open to Everyone. Paces doesn't matter, let's run and fun.",
@@ -206,7 +206,6 @@ function BenefitIcon({ type, isRunning }: { type: string; isRunning: boolean }) 
 }
 
 export default function HoursAndMilesPage() {
-  // Null = mode netral (belum pilih pilar)
   const [activePillar, setActivePillar] = useState<PillarId | null>(null);
   const [infoTab, setInfoTab] = useState<"benefit" | "rundown" | "pack">("benefit");
   const [step, setStep] = useState<1 | 2>(1);
@@ -344,7 +343,6 @@ export default function HoursAndMilesPage() {
       setErrorMsg("Centang konfirmasi kesiapan perlengkapan pribadi untuk lanjut.");
       return;
     }
-    // Jika event gratis (Running & Networking), langsung submit tanpa step QRIS
     if (selectedEvent.isFree) {
       handleFreeSubmit();
       return;
@@ -438,6 +436,14 @@ export default function HoursAndMilesPage() {
             transform: translateY(-2px) rotate(2deg);
           }
         }
+        @keyframes runBounce {
+          0%, 100% {
+            transform: translateY(0px) rotate(12deg);
+          }
+          50% {
+            transform: translateY(-3px) rotate(16deg);
+          }
+        }
         @keyframes softGlowScale {
           0%, 100% {
             transform: scale(1);
@@ -506,6 +512,10 @@ export default function HoursAndMilesPage() {
           animation: hikeStep 0.5s ease-in-out infinite;
           transform-origin: center;
         }
+        .animate-run-bounce {
+          animation: runBounce 0.36s ease-in-out infinite;
+          transform-origin: center;
+        }
         .animate-soft-scale {
           animation: softGlowScale 2.4s ease-in-out infinite;
         }
@@ -535,7 +545,7 @@ export default function HoursAndMilesPage() {
         className="pointer-events-none fixed inset-0 overflow-hidden z-0 transform-gpu"
         style={{ contain: "strict" }}
       >
-        {/* TEMA 1: NETRAL (Saat belum pilih pilar) */}
+        {/* TEMA 1: NETRAL */}
         <div
           className={`absolute inset-0 transition-opacity duration-700 ${
             activePillar === null ? "opacity-100" : "opacity-0"
@@ -570,7 +580,7 @@ export default function HoursAndMilesPage() {
           </svg>
         </div>
 
-        {/* TEMA 2: BACK TO NATURE (Pegunungan 4 Lapis + Kabut Mengalir) */}
+        {/* TEMA 2: BACK TO NATURE */}
         <div
           className={`absolute inset-0 transition-opacity duration-700 ${
             isNature ? "opacity-100" : "opacity-0"
@@ -640,7 +650,7 @@ export default function HoursAndMilesPage() {
           </svg>
         </div>
 
-        {/* TEMA 3: RUNNING AND NETWORKING (GBK Night Track Lanes) */}
+        {/* TEMA 3: RUNNING AND NETWORKING */}
         <div
           className={`absolute inset-0 transition-opacity duration-700 ${
             isRunning ? "opacity-100" : "opacity-0"
@@ -656,7 +666,6 @@ export default function HoursAndMilesPage() {
             preserveAspectRatio="xMidYMax slice"
             aria-hidden="true"
           >
-            {/* Garis Lintasan Lari GBK Melengkung */}
             <path
               d="M-120 820 Q 420 560 1560 720"
               stroke="#FBBF24"
@@ -705,7 +714,7 @@ export default function HoursAndMilesPage() {
       )}
 
       <div className="relative z-10 max-w-4xl mx-auto px-5 sm:px-6 pt-24 sm:pt-28 animate-pop-in">
-        {/* Top Bar: Kembali & Countdown */}
+        {/* Top Bar */}
         <div className="flex items-center justify-between gap-2 mb-6">
           <Link
             href="/"
@@ -744,7 +753,7 @@ export default function HoursAndMilesPage() {
           </p>
         </header>
 
-        {/* 2 PILIHAN PILAR UTAMA (GERBANG INTERAKTIF) */}
+        {/* 2 PILIHAN PILAR UTAMA */}
         <section className="mb-6">
           <div className="flex items-center justify-between mb-2.5">
             <h2 className="text-xs font-semibold uppercase tracking-wider text-white/65">
@@ -814,8 +823,8 @@ export default function HoursAndMilesPage() {
                   </p>
                   <div className="mt-3 flex items-center justify-between text-[11px] font-medium text-white/55">
                     <span>{ev.location}</span>
-                    <span className={active ? (evRunning ? "text-amber-300" : "text-[#6EE7B7]") : ""}>
-                      {active ? "Dipilih" : "Klik untuk lihat →"}
+                    <span className={active ? (evRunning ? "text-amber-300 font-semibold" : "text-[#6EE7B7] font-semibold") : ""}>
+                      {active ? "Dipilih" : "Pilih"}
                     </span>
                   </div>
                 </button>
@@ -842,7 +851,7 @@ export default function HoursAndMilesPage() {
           </div>
         )}
 
-        {/* PANEL 2 KOLOM (MUNCUL SETELAH MEMILIH SALAH SATU PILAR) */}
+        {/* PANEL 2 KOLOM */}
         {activePillar !== null && (
           <div key={activePillar} className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start animate-tab-in">
             {/* KOLOM KIRI: INFO EVENT DINAMIS */}
@@ -880,7 +889,6 @@ export default function HoursAndMilesPage() {
                     {selectedEvent.date} · {selectedEvent.location}
                   </p>
 
-                  {/* Sisa Kuota Bersih */}
                   <div className="mt-3.5 rounded-xl bg-black/30 border border-white/[0.08] p-3">
                     <div className="flex items-center justify-between text-[11px] font-medium mb-2">
                       <span className={`inline-flex items-center gap-1.5 ${isClosed ? "text-rose-200" : isRunning ? "text-amber-200" : "text-[#A7F3D0]"}`}>
@@ -910,7 +918,7 @@ export default function HoursAndMilesPage() {
                   </div>
                 </div>
 
-                {/* Rute Pendakian / Lari */}
+                {/* Rute Pendakian / Lari dengan Karakter Sesuai Tema */}
                 <div className="py-4 border-b border-white/10">
                   <div className="flex items-center justify-between text-[10px] font-semibold uppercase tracking-wider mb-1 px-1">
                     <span className={isRunning ? "text-amber-300" : "text-[#6EE7B7]"}>Start</span>
@@ -953,7 +961,7 @@ export default function HoursAndMilesPage() {
                       />
                       <g>
                         <animateMotion
-                          dur="5s"
+                          dur={isRunning ? "3.8s" : "5s"}
                           repeatCount="indefinite"
                           rotate="0"
                           keyPoints="0;1"
@@ -962,23 +970,40 @@ export default function HoursAndMilesPage() {
                         >
                           <mpath href="#kawahRatuTrail" />
                         </animateMotion>
-                        <g transform="translate(-10, -25)" className="animate-hike-step">
-                          <circle cx="11" cy="4" r="1.9" fill={isRunning ? "#FDE68A" : "#A7F3D0"} />
-                          <rect x="6" y="7.5" width="3.5" height="6" rx="1" fill={isRunning ? "#F472B6" : "#6EE7B7"} opacity="0.95" />
-                          <path
-                            d="M10.5 8 L9.5 13.2 L12.5 16.5 L11.5 21 M9.5 13.2 L7 15.8 L5.5 20.5 M10.5 9 L13.5 11.5"
-                            stroke={isRunning ? "#FDE68A" : "#A7F3D0"}
-                            strokeWidth="1.8"
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                          />
-                          <path
-                            d="M14.2 10.5 L15.8 21"
-                            stroke={isRunning ? "#FBBF24" : "#6EE7B7"}
-                            strokeWidth="1.4"
-                            strokeLinecap="round"
-                          />
-                        </g>
+
+                        {isRunning ? (
+                          /* Siluet Pelari (Runner) tanpa ransel & tanpa tongkat */
+                          <g transform="translate(-10, -23)" className="animate-run-bounce">
+                            <circle cx="12" cy="4" r="2.1" fill="#FDE68A" />
+                            <path
+                              d="M11 7 L9.5 13 M9.5 13 L14.5 15 L15.5 20 M9.5 13 L5.5 15.5 L3.5 19 M10.5 8.5 L14.5 10.5 L16 8.5 M10.5 8.5 L7 10.5 L5.5 9"
+                              stroke="#FBBF24"
+                              strokeWidth="1.9"
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                            />
+                            <path d="M2 10 H4.5 M1 13 H3.5" stroke="#F472B6" strokeWidth="1.2" strokeLinecap="round" opacity="0.8" />
+                          </g>
+                        ) : (
+                          /* Siluet Pendaki dengan Daypack & Trekking Pole */
+                          <g transform="translate(-10, -25)" className="animate-hike-step">
+                            <circle cx="11" cy="4" r="1.9" fill="#A7F3D0" />
+                            <rect x="6" y="7.5" width="3.5" height="6" rx="1" fill="#6EE7B7" opacity="0.95" />
+                            <path
+                              d="M10.5 8 L9.5 13.2 L12.5 16.5 L11.5 21 M9.5 13.2 L7 15.8 L5.5 20.5 M10.5 9 L13.5 11.5"
+                              stroke="#A7F3D0"
+                              strokeWidth="1.8"
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                            />
+                            <path
+                              d="M14.2 10.5 L15.8 21"
+                              stroke="#6EE7B7"
+                              strokeWidth="1.4"
+                              strokeLinecap="round"
+                            />
+                          </g>
+                        )}
                       </g>
                     </svg>
                   </div>
@@ -1192,25 +1217,27 @@ export default function HoursAndMilesPage() {
                 <>
                   <div className="flex items-center justify-between mb-5 pb-4 border-b border-white/10">
                     <div>
-                      <p className={`text-[11px] font-semibold ${isRunning ? "text-amber-300" : "text-[#6EE7B7]"}`}>
-                        {selectedEvent.isFree ? "Formulir Pendaftaran" : `Langkah ${step} dari 2`}
-                      </p>
                       <h2 className="text-lg font-bold text-white">
                         {step === 1 ? "Data Diri Peserta" : "Pembayaran QRIS"}
                       </h2>
                     </div>
                     {!selectedEvent.isFree && (
-                      <div className="flex gap-1.5">
-                        <span
-                          className={`h-1.5 w-8 rounded-sm transition-colors duration-300 ${
-                            step >= 1 ? "bg-[#34D399]" : "bg-white/15"
-                          }`}
-                        />
-                        <span
-                          className={`h-1.5 w-8 rounded-sm transition-colors duration-300 ${
-                            step >= 2 ? "bg-[#34D399]" : "bg-white/15"
-                          }`}
-                        />
+                      <div className="flex items-center gap-2">
+                        <span className="text-[11px] font-semibold text-[#6EE7B7] tabular-nums">
+                          {step}/2
+                        </span>
+                        <div className="flex gap-1.5">
+                          <span
+                            className={`h-1.5 w-8 rounded-sm transition-colors duration-300 ${
+                              step >= 1 ? "bg-[#34D399]" : "bg-white/15"
+                            }`}
+                          />
+                          <span
+                            className={`h-1.5 w-8 rounded-sm transition-colors duration-300 ${
+                              step >= 2 ? "bg-[#34D399]" : "bg-white/15"
+                            }`}
+                          />
+                        </div>
                       </div>
                     )}
                   </div>
@@ -1218,21 +1245,22 @@ export default function HoursAndMilesPage() {
                   {step === 1 && (
                     <form onSubmit={goToStep2} className="space-y-3.5 animate-tab-in">
                       <div
-                        className={`rounded-xl border px-3.5 py-2.5 flex items-center justify-between gap-2 ${
+                        className={`rounded-xl border px-3.5 py-2.5 flex items-center justify-between gap-3 ${
                           isRunning
                             ? "bg-amber-400/10 border-amber-300/30"
                             : "bg-[#00B37E]/10 border-[#34D399]/30"
                         }`}
                       >
-                        <div>
-                          <p className={`text-[11px] font-medium ${isRunning ? "text-amber-300" : "text-[#6EE7B7]"}`}>
-                            Event Dipilih
-                          </p>
-                          <p className="text-xs sm:text-sm font-semibold text-white mt-0.5">
-                            {selectedEvent.title}
-                          </p>
-                        </div>
-                        <span className={`text-xs font-semibold shrink-0 tabular-nums ${isRunning ? "text-amber-300" : "text-[#6EE7B7]"}`}>
+                        <p className="text-xs sm:text-sm font-semibold text-white truncate">
+                          {selectedEvent.title}
+                        </p>
+                        <span
+                          className={`text-xs font-semibold shrink-0 whitespace-nowrap tabular-nums px-2 py-0.5 rounded-md border ${
+                            isRunning
+                              ? "text-amber-200 border-amber-300/35 bg-amber-400/10"
+                              : "text-[#6EE7B7] border-[#34D399]/35 bg-[#00B37E]/10"
+                          }`}
+                        >
                           {selectedEvent.price}
                         </span>
                       </div>
@@ -1355,7 +1383,7 @@ export default function HoursAndMilesPage() {
                       <button
                         type="submit"
                         disabled={isClosed}
-                        className={`group w-full font-semibold text-sm py-3.5 rounded-xl border flex items-center justify-center gap-2 transition-all duration-300 ${
+                        className={`w-full font-semibold text-sm py-3.5 rounded-xl border flex items-center justify-center transition-all duration-300 ${
                           isClosed
                             ? "bg-white/5 border-white/10 text-white/45 cursor-not-allowed"
                             : isRunning
@@ -1363,26 +1391,11 @@ export default function HoursAndMilesPage() {
                             : "animate-cta-glow bg-[#00B37E]/[0.1] hover:bg-[#00B37E]/[0.22] border-[#34D399]/60 hover:border-[#6EE7B7] text-[#A7F3D0] hover:text-white hover:-translate-y-0.5 active:scale-[0.97]"
                         }`}
                       >
-                        <span>
-                          {isClosed
-                            ? "Pendaftaran Belum Dibuka / Ditutup"
-                            : selectedEvent.isFree
-                            ? "Daftar Sekarang (Gratis)"
-                            : "Lanjut ke Pembayaran"}
-                        </span>
-                        {!isClosed && (
-                          <svg
-                            className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1"
-                            viewBox="0 0 20 20"
-                            fill="none"
-                            stroke="currentColor"
-                            strokeWidth="2.2"
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                          >
-                            <path d="M4.5 10h11M11 5.5L15.5 10 11 14.5" />
-                          </svg>
-                        )}
+                        {isClosed
+                          ? "Pendaftaran Belum Dibuka / Ditutup"
+                          : selectedEvent.isFree
+                          ? "Daftar Sekarang (Gratis)"
+                          : "Lanjut ke Pembayaran"}
                       </button>
                     </form>
                   )}
@@ -1463,20 +1476,9 @@ export default function HoursAndMilesPage() {
                         <button
                           type="button"
                           onClick={handleFinalSubmit}
-                          className="group col-span-2 animate-cta-glow bg-[#00B37E]/[0.1] hover:bg-[#00B37E]/[0.22] border border-[#34D399]/60 hover:border-[#6EE7B7] text-[#A7F3D0] hover:text-white text-sm font-semibold py-3.5 rounded-xl flex items-center justify-center gap-2 transition-all duration-300 hover:-translate-y-0.5 active:scale-[0.97]"
+                          className="col-span-2 animate-cta-glow bg-[#00B37E]/[0.1] hover:bg-[#00B37E]/[0.22] border border-[#34D399]/60 hover:border-[#6EE7B7] text-[#A7F3D0] hover:text-white text-sm font-semibold py-3.5 rounded-xl flex items-center justify-center transition-all duration-300 hover:-translate-y-0.5 active:scale-[0.97]"
                         >
-                          <span>Selesaikan Pendaftaran</span>
-                          <svg
-                            className="w-4 h-4 text-[#6EE7B7] group-hover:text-white transition-transform duration-300 group-hover:translate-x-1"
-                            viewBox="0 0 20 20"
-                            fill="none"
-                            stroke="currentColor"
-                            strokeWidth="2.2"
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                          >
-                            <path d="M4.5 10h11M11 5.5L15.5 10 11 14.5" />
-                          </svg>
+                          Selesaikan Pendaftaran
                         </button>
                       </div>
                     </div>
