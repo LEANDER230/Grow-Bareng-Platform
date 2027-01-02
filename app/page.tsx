@@ -333,7 +333,7 @@ function RuangLogo({ id }: { id: "bbc" | "hm" | "bmf" }) {
   if (id === "bbc") {
     return (
       <div className="h-14 w-[190px] flex items-center justify-start overflow-visible">
-        <div className="origin-left scale-[1.08] flex items-center [&>*]:max-h-13 [&>*]:w-auto [&>*]:object-contain">
+        <div className="origin-left scale-[1.08] flex items-center [&>*]:max-h-14 [&>*]:w-auto [&>*]:object-contain">
           <BacaBarengLogo size="md" />
         </div>
       </div>
@@ -342,7 +342,7 @@ function RuangLogo({ id }: { id: "bbc" | "hm" | "bmf" }) {
   if (id === "hm") {
     return (
       <div className="h-14 w-[190px] flex items-center justify-start overflow-visible">
-        <div className="origin-left scale-[1.24] flex items-center [&>*]:max-h-13 [&>*]:w-auto [&>*]:object-contain">
+        <div className="origin-left scale-[1.24] flex items-center [&>*]:max-h-14 [&>*]:w-auto [&>*]:object-contain">
           <HoursAndMilesLogo size="md" />
         </div>
       </div>
@@ -350,7 +350,7 @@ function RuangLogo({ id }: { id: "bbc" | "hm" | "bmf" }) {
   }
   return (
     <div className="h-14 w-[190px] flex items-center justify-start overflow-visible">
-      <div className="origin-left scale-[1.24] flex items-center [&>*]:max-h-13 [&>*]:w-auto [&>*]:object-contain">
+      <div className="origin-left scale-[1.24] flex items-center [&>*]:max-h-14 [&>*]:w-auto [&>*]:object-contain">
         <BeraniMulaiLogo size="md" />
       </div>
     </div>
@@ -568,17 +568,18 @@ export default function HomePage() {
           50% { background-position: 100% 50%; }
           100% { background-position: 0% 50%; }
         }
-        @keyframes auroraMove1 {
-          0%, 100% { transform: translate3d(-10%, -8%, 0) scale(1); }
-          50% { transform: translate3d(12%, 10%, 0) scale(1.16); }
+        @keyframes btnGradFlow {
+          0% { background-position: 0% 50%; }
+          50% { background-position: 100% 50%; }
+          100% { background-position: 0% 50%; }
         }
-        @keyframes auroraMove2 {
-          0%, 100% { transform: translate3d(10%, 6%, 0) scale(1.06); }
-          50% { transform: translate3d(-12%, -10%, 0) scale(1.18); }
+        @keyframes waveDrift {
+          0%, 100% { transform: translateX(0) translateY(0); }
+          50% { transform: translateX(-28px) translateY(10px); }
         }
-        @keyframes auroraMove3 {
-          0%, 100% { transform: translate3d(0%, 12%, 0) scale(0.96); }
-          50% { transform: translate3d(8%, -12%, 0) scale(1.14); }
+        @keyframes waveDriftRev {
+          0%, 100% { transform: translateX(0) translateY(0); }
+          50% { transform: translateX(28px) translateY(-10px); }
         }
         @keyframes spinSlow {
           from { transform: rotate(0deg); }
@@ -588,18 +589,6 @@ export default function HomePage() {
           0%, 100% { transform: translateY(0px); }
           50% { transform: translateY(-5px); }
         }
-        @keyframes cardShimmer {
-          0% { transform: translateX(-120%) skewX(-18deg); }
-          100% { transform: translateX(240%) skewX(-18deg); }
-        }
-        @keyframes btnShimmer {
-          0% { transform: translateX(-140%) skewX(-20deg); }
-          100% { transform: translateX(260%) skewX(-20deg); }
-        }
-        @keyframes orbFloat {
-          0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
-          50% { transform: translate3d(22px, -28px, 0) scale(1.15); }
-        }
         @keyframes fadeUp {
           from { opacity: 0; transform: translateY(14px); }
           to { opacity: 1; transform: translateY(0); }
@@ -607,25 +596,24 @@ export default function HomePage() {
 
         .bg-grow-animated {
           background: linear-gradient(
-            130deg,
-            #c7f5dd 0%,
-            #a6ebd0 26%,
-            #c2eef4 54%,
-            #dcf7ea 80%,
-            #b8eed9 100%
+            125deg,
+            #d4f5e4 0%,
+            #a7ebd0 28%,
+            #bceef2 56%,
+            #e2f8ec 82%,
+            #c2f2de 100%
           );
-          background-size: 280% 280%;
-          animation: gradientShift 13s ease-in-out infinite;
+          background-size: 260% 260%;
+          animation: gradientShift 11s ease-in-out infinite;
         }
-        .animate-aurora-1 { animation: auroraMove1 14s ease-in-out infinite; }
-        .animate-aurora-2 { animation: auroraMove2 17s ease-in-out infinite; }
-        .animate-aurora-3 { animation: auroraMove3 20s ease-in-out infinite; }
+        .btn-grad-flow {
+          background-size: 220% 220%;
+          animation: btnGradFlow 5s ease-in-out infinite;
+        }
+        .animate-wave-drift { animation: waveDrift 14s ease-in-out infinite; }
+        .animate-wave-drift-rev { animation: waveDriftRev 16s ease-in-out infinite; }
         .animate-spin-slow { animation: spinSlow 28s linear infinite; }
-        .animate-spin-rev { animation: spinSlow 38s linear infinite reverse; }
         .animate-float-gentle { animation: floatGentle 5.5s ease-in-out infinite; }
-        .animate-card-shimmer { animation: cardShimmer 0.9s ease-out forwards; }
-        .animate-btn-shimmer { animation: btnShimmer 4s ease-in-out infinite; }
-        .animate-orb-float { animation: orbFloat 9.5s ease-in-out infinite; }
         .animate-fade-up { animation: fadeUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) both; }
         .no-scrollbar::-webkit-scrollbar { display: none; }
         .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
@@ -639,51 +627,57 @@ export default function HomePage() {
         />
       </div>
 
-      {/* Latar Belakang Hijau Terang Grow Bareng + Animasi Lebih Hidup */}
+      {/* Latar Belakang Hijau Terang Grow Bareng + Ornamen Garis Gelombang Elegan */}
       <div className="bg-grow-animated pointer-events-none fixed inset-0 z-0 overflow-hidden">
-        <div
-          className="animate-aurora-1 absolute -top-[18%] -left-[12%] h-[66vh] w-[66vw] rounded-full opacity-75"
-          style={{
-            background:
-              "radial-gradient(circle, rgba(16,185,129,0.42) 0%, rgba(52,211,153,0.2) 45%, transparent 72%)",
-            filter: "blur(64px)",
-          }}
-        />
-        <div
-          className="animate-aurora-2 absolute top-[14%] -right-[14%] h-[68vh] w-[62vw] rounded-full opacity-70"
-          style={{
-            background:
-              "radial-gradient(circle, rgba(14,165,233,0.26) 0%, rgba(13,148,136,0.22) 48%, transparent 74%)",
-            filter: "blur(72px)",
-          }}
-        />
-        <div
-          className="animate-aurora-3 absolute -bottom-[18%] left-[18%] h-[62vh] w-[62vw] rounded-full opacity-65"
-          style={{
-            background:
-              "radial-gradient(circle, rgba(5,150,105,0.28) 0%, rgba(167,243,208,0.24) 50%, transparent 74%)",
-            filter: "blur(70px)",
-          }}
-        />
-        <div className="animate-orb-float absolute top-[20%] left-[6%] h-28 w-28 rounded-full bg-emerald-400/25 blur-xl" />
-        <div
-          className="animate-orb-float absolute top-[52%] right-[10%] h-36 w-36 rounded-full bg-teal-400/25 blur-2xl"
-          style={{ animationDelay: "2s" }}
-        />
-        <div
-          className="animate-orb-float absolute bottom-[12%] left-[28%] h-24 w-24 rounded-full bg-sky-400/22 blur-xl"
-          style={{ animationDelay: "3.8s" }}
-        />
-        <div
-          className="animate-orb-float absolute top-[36%] left-[48%] h-20 w-20 rounded-full bg-emerald-300/25 blur-xl"
-          style={{ animationDelay: "5s" }}
-        />
-        <div className="animate-spin-slow absolute -top-24 -right-24 h-80 w-80 rounded-full border border-dashed border-emerald-700/18" />
-        <div className="animate-spin-rev absolute -bottom-28 -left-24 h-72 w-72 rounded-full border border-dashed border-teal-700/15" />
+        <svg
+          className="animate-wave-drift absolute -top-10 -left-16 w-[130%] h-72 text-[#059669]/15"
+          viewBox="0 0 1440 320"
+          fill="none"
+          preserveAspectRatio="none"
+        >
+          <path
+            d="M0,128 C240,220 480,40 720,130 C960,220 1200,50 1440,140"
+            stroke="currentColor"
+            strokeWidth="2"
+          />
+          <path
+            d="M0,180 C300,90 540,260 840,150 C1140,40 1320,200 1440,110"
+            stroke="currentColor"
+            strokeWidth="1.2"
+          />
+        </svg>
+
+        <svg
+          className="animate-wave-drift-rev absolute bottom-0 -right-16 w-[130%] h-80 text-[#0D9488]/12"
+          viewBox="0 0 1440 320"
+          fill="none"
+          preserveAspectRatio="none"
+        >
+          <path
+            d="M0,192L60,181.3C120,171,240,149,360,165.3C480,181,600,235,720,229.3C840,224,960,160,1080,144C1200,128,1320,160,1380,176L1440,192L1440,320L0,320Z"
+            fill="currentColor"
+          />
+        </svg>
+
+        <svg
+          className="animate-float-gentle absolute top-[22%] right-[8%] w-7 h-7 text-[#047857]/25"
+          viewBox="0 0 24 24"
+          fill="currentColor"
+        >
+          <path d="M12 2L14.2 9.8L22 12L14.2 14.2L12 22L9.8 14.2L2 12L9.8 9.8L12 2Z" />
+        </svg>
+        <svg
+          className="animate-float-gentle absolute top-[58%] left-[5%] w-6 h-6 text-[#0D9488]/25"
+          style={{ animationDelay: "1.8s" }}
+          viewBox="0 0 24 24"
+          fill="currentColor"
+        >
+          <path d="M12 2L14.2 9.8L22 12L14.2 14.2L12 22L9.8 14.2L2 12L9.8 9.8L12 2Z" />
+        </svg>
       </div>
 
       <main className="relative z-10 max-w-6xl mx-auto px-5 sm:px-8 pt-24 sm:pt-28 pb-10">
-        {/* HERO + AKSES CEPAT VOLUNTEER & PARTNERSHIP (COMPACT & BERANIMASI) */}
+        {/* HERO + AKSES CEPAT VOLUNTEER & PARTNERSHIP (Tanpa Mengkilap) */}
         <section className="animate-fade-up mb-8">
           <div className="max-w-2xl">
             <h1 className="text-3xl sm:text-5xl font-extrabold tracking-[-0.03em] text-[#053326] leading-[1.08]">
@@ -693,15 +687,13 @@ export default function HomePage() {
               Pilih ruang bertumbuhmu hari ini bersama GrowMates. Mulai dari membangun kebiasaan baik, bergerak bersama, hingga berani mengambil langkah pertama.
             </p>
 
-            {/* Tombol Akses Cepat Beranimasi & Berwarna */}
             <div className="mt-4 flex flex-wrap gap-2.5">
               <Link
                 href="/volunteer"
-                className="relative overflow-hidden inline-flex items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-[#059669] via-[#047857] to-[#0D9488] hover:from-[#065F46] hover:to-[#0F766E] text-white px-5 py-2.5 text-xs sm:text-sm font-extrabold shadow-[0_8px_20px_rgba(4,120,87,0.28)] transition-all duration-200 hover:-translate-y-0.5 active:scale-95"
+                className="btn-grad-flow inline-flex items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-[#059669] via-[#0D9488] to-[#0284C7] text-white px-5 py-2.5 text-xs sm:text-sm font-extrabold shadow-[0_8px_18px_rgba(4,120,87,0.22)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_12px_24px_rgba(4,120,87,0.3)] active:scale-95"
               >
-                <span className="animate-btn-shimmer pointer-events-none absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-white/30 to-transparent" />
                 <svg
-                  className="w-4 h-4 relative z-10"
+                  className="w-4 h-4"
                   fill="none"
                   viewBox="0 0 24 24"
                   stroke="currentColor"
@@ -713,12 +705,12 @@ export default function HomePage() {
                     d="M18 18.72a9.094 9.094 0 0 0 3.741-.479 3 3 0 0 0-4.682-2.72m.94 3.198.001.031c0 .225-.012.447-.037.666A11.944 11.944 0 0 1 12 21c-2.17 0-4.207-.576-5.963-1.584A6.062 6.062 0 0 1 6 18.719m12 0a5.971 5.971 0 0 0-.941-3.197m0 0A5.995 5.995 0 0 0 12 12.75a5.995 5.995 0 0 0-5.058 2.772m0 0a3 3 0 0 0-4.681 2.72 8.986 8.986 0 0 0 3.74.477m.94-3.197a5.971 5.971 0 0 0-.94 3.197M15 6.75a3 3 0 1 1-6 0 3 3 0 0 1 6 0Zm6 3a2.25 2.25 0 1 1-4.5 0 2.25 2.25 0 0 1 4.5 0Zm-13.5 0a2.25 2.25 0 1 1-4.5 0 2.25 2.25 0 0 1 4.5 0Z"
                   />
                 </svg>
-                <span className="relative z-10">Daftar Volunteer</span>
+                <span>Daftar Volunteer</span>
               </Link>
 
               <Link
                 href="/kolaborasi"
-                className="inline-flex items-center justify-center gap-2 rounded-2xl border-2 border-emerald-500/35 bg-white/85 hover:bg-white text-[#053326] px-5 py-2.5 text-xs sm:text-sm font-extrabold shadow-[0_6px_16px_rgba(4,120,87,0.1)] transition-all duration-200 hover:-translate-y-0.5 hover:border-emerald-500/60 active:scale-95"
+                className="btn-grad-flow inline-flex items-center justify-center gap-2 rounded-2xl border-2 border-[#059669]/35 bg-gradient-to-r from-[#ECFDF5] via-[#E0F2FE] to-[#F0FDF4] text-[#053326] px-5 py-2.5 text-xs sm:text-sm font-extrabold shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-[#059669]/65 active:scale-95"
               >
                 <svg
                   className="w-4 h-4 text-[#047857]"
@@ -749,20 +741,20 @@ export default function HomePage() {
 
               const cardStyles = isHM
                 ? isSelected
-                  ? "border-orange-300 bg-gradient-to-br from-[#C2410C] via-[#EA580C] to-[#F59E0B] text-white shadow-[0_18px_36px_rgba(234,88,12,0.34)] scale-[1.015]"
-                  : "border-orange-400/60 bg-gradient-to-br from-[#EA580C]/92 via-[#F97316]/90 to-[#F59E0B]/92 text-white shadow-[0_8px_22px_rgba(234,88,12,0.22)] hover:border-orange-200"
+                  ? "border-orange-500 bg-gradient-to-br from-[#FED7AA] via-[#FFEDD5] to-[#FFF7ED] text-[#7C2D12] shadow-[0_16px_32px_rgba(234,88,12,0.25)] scale-[1.015]"
+                  : "border-orange-300 bg-gradient-to-br from-[#FFF7ED] via-[#FFEDD5] to-[#FEF3C7] text-[#7C2D12] hover:border-orange-400 shadow-[0_6px_18px_rgba(234,88,12,0.1)]"
                 : isBBC
                 ? isSelected
                   ? "border-sky-500 bg-gradient-to-br from-[#BAE6FD] via-[#E0F2FE] to-[#F0F9FF] text-[#0C4A6E] shadow-[0_16px_32px_rgba(2,132,199,0.25)] scale-[1.015]"
-                  : "border-sky-300/90 bg-gradient-to-br from-[#E0F2FE]/95 via-[#F0F9FF]/95 to-[#E6F4FE]/95 text-[#0C4A6E] hover:border-sky-400 shadow-[0_6px_18px_rgba(2,132,199,0.1)]"
+                  : "border-sky-300 bg-gradient-to-br from-[#E0F2FE] via-[#F0F9FF] to-[#E6F4FE] text-[#0C4A6E] hover:border-sky-400 shadow-[0_6px_18px_rgba(2,132,199,0.1)]"
                 : isSelected
                 ? "border-amber-500 bg-gradient-to-br from-[#FDE68A] via-[#FEF3C7] to-[#FFFBEB] text-[#78350F] shadow-[0_16px_32px_rgba(217,119,6,0.25)] scale-[1.015]"
-                : "border-amber-300/90 bg-gradient-to-br from-[#FEF3C7]/95 via-[#FFFBEB]/95 to-[#FEF9C3]/95 text-[#78350F] hover:border-amber-400 shadow-[0_6px_18px_rgba(217,119,6,0.1)]";
+                : "border-amber-300 bg-gradient-to-br from-[#FEF3C7] via-[#FFFBEB] to-[#FEF9C3] text-[#78350F] hover:border-amber-400 shadow-[0_6px_18px_rgba(217,119,6,0.1)]";
 
               const statusBadge = isHM
                 ? isSelected
-                  ? "bg-white text-[#C2410C]"
-                  : "bg-white/25 text-white border border-white/40"
+                  ? "bg-[#EA580C] text-white"
+                  : "bg-orange-500/15 text-[#C2410C] border border-orange-400/50"
                 : isBBC
                 ? isSelected
                   ? "bg-[#0284C7] text-white"
@@ -772,24 +764,22 @@ export default function HomePage() {
                 : "bg-amber-500/15 text-[#B45309] border border-amber-400/50";
 
               const btnStyles = isHM
-                ? "bg-white/95 text-[#C2410C] hover:bg-white shadow-sm"
+                ? "btn-grad-flow bg-gradient-to-r from-[#EA580C] via-[#F97316] to-[#F59E0B] text-white shadow-sm hover:shadow-[0_10px_20px_rgba(234,88,12,0.3)]"
                 : isBBC
-                ? "bg-[#0284C7] text-white hover:bg-[#0369A1] shadow-sm"
-                : "bg-[#D97706] text-white hover:bg-[#B45309] shadow-sm";
+                ? "btn-grad-flow bg-gradient-to-r from-[#0284C7] via-[#0EA5E9] to-[#0369A1] text-white shadow-sm hover:shadow-[0_10px_20px_rgba(2,132,199,0.3)]"
+                : "btn-grad-flow bg-gradient-to-r from-[#D97706] via-[#F59E0B] to-[#EA580C] text-white shadow-sm hover:shadow-[0_10px_20px_rgba(217,119,6,0.3)]";
 
               const accentText = isHM
-                ? "text-orange-100"
+                ? "text-[#C2410C]"
                 : isBBC
                 ? "text-[#0369A1]"
                 : "text-[#B45309]";
 
-              const subColor = isHM ? "text-orange-50/90" : "opacity-75";
-              const descColor = isHM ? "text-white/95" : "opacity-90";
               const chipStyle = isHM
-                ? "bg-white/18 border-white/35 text-white"
+                ? "bg-white/90 border-orange-200 text-[#9A3412]"
                 : isBBC
-                ? "bg-white/85 border-sky-200 text-[#075985]"
-                : "bg-white/85 border-amber-200 text-[#92400E]";
+                ? "bg-white/90 border-sky-200 text-[#075985]"
+                : "bg-white/90 border-amber-200 text-[#92400E]";
 
               return (
                 <div
@@ -803,13 +793,6 @@ export default function HomePage() {
                   }}
                   className={`relative overflow-hidden flex flex-col justify-between h-full rounded-3xl border-2 p-5 backdrop-blur-sm transition-all duration-300 cursor-pointer hover:-translate-y-1.5 active:scale-[0.985] ${cardStyles}`}
                 >
-                  {isSelected && (
-                    <span
-                      key={`${item.id}-${selectedId}`}
-                      className="animate-card-shimmer pointer-events-none absolute inset-y-0 left-0 w-1/2 bg-gradient-to-r from-transparent via-white/35 to-transparent"
-                    />
-                  )}
-
                   <div className="relative z-10">
                     <div className="flex items-start justify-between gap-2 mb-3">
                       <RuangLogo id={item.id} />
@@ -828,12 +811,10 @@ export default function HomePage() {
                     <h2 className="text-xl font-extrabold tracking-tight mb-0.5">
                       {item.title}
                     </h2>
-                    <p className={`text-xs font-semibold mb-2 ${subColor}`}>
+                    <p className="text-xs font-semibold mb-2 opacity-75">
                       {item.subtitle}
                     </p>
-                    <p
-                      className={`text-xs sm:text-[13px] leading-relaxed font-medium ${descColor}`}
-                    >
+                    <p className="text-xs sm:text-[13px] leading-relaxed font-medium opacity-90">
                       {item.description}
                     </p>
 
@@ -1112,7 +1093,7 @@ export default function HomePage() {
                 <Link
                   href={activeCollection.ctaHref}
                   onClick={() => setActiveCollection(null)}
-                  className="mt-6 flex items-center justify-center w-full py-3.5 rounded-2xl bg-gradient-to-r from-[#0284C7] to-[#0369A1] hover:from-[#0369A1] hover:to-[#0C4A6E] text-white text-sm font-extrabold shadow-sm transition-all hover:-translate-y-0.5"
+                  className="btn-grad-flow mt-6 flex items-center justify-center w-full py-3.5 rounded-2xl bg-gradient-to-r from-[#0284C7] via-[#0EA5E9] to-[#0369A1] text-white text-sm font-extrabold shadow-sm transition-all hover:-translate-y-0.5"
                 >
                   {activeCollection.ctaLabel}
                 </Link>
