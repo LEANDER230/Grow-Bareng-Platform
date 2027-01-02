@@ -226,20 +226,28 @@ export default function HoursAndMilesPage() {
     <div className="relative min-h-screen bg-animated-gradient text-white antialiased overflow-x-hidden pb-16">
       {/* Animasi Kustom untuk Hours & Miles */}
       <style jsx>{`
-        @keyframes routeTravel {
+        @keyframes runnerTravel {
           0% {
             left: 0%;
             opacity: 0;
           }
-          15% {
+          10% {
             opacity: 1;
           }
-          85% {
+          90% {
             opacity: 1;
           }
           100% {
-            left: 100%;
+            left: calc(100% - 20px);
             opacity: 0;
+          }
+        }
+        @keyframes runnerBob {
+          0%, 100% {
+            transform: translateY(0px) rotate(-2deg);
+          }
+          50% {
+            transform: translateY(-2.5px) rotate(3deg);
           }
         }
         @keyframes floatSlow {
@@ -272,6 +280,36 @@ export default function HoursAndMilesPage() {
             transform: translate3d(0, 0, 0);
           }
         }
+        @keyframes mistDrift {
+          0% {
+            transform: translateX(-6%);
+            opacity: 0.25;
+          }
+          50% {
+            transform: translateX(6%);
+            opacity: 0.45;
+          }
+          100% {
+            transform: translateX(-6%);
+            opacity: 0.25;
+          }
+        }
+        @keyframes fireflyUp {
+          0% {
+            transform: translateY(0px) scale(0.8);
+            opacity: 0;
+          }
+          25% {
+            opacity: 0.8;
+          }
+          80% {
+            opacity: 0.5;
+          }
+          100% {
+            transform: translateY(-90px) scale(1.2);
+            opacity: 0;
+          }
+        }
         @keyframes tabReveal {
           0% {
             opacity: 0;
@@ -290,8 +328,11 @@ export default function HoursAndMilesPage() {
             box-shadow: 0 0 22px 2px rgba(52, 211, 153, 0.28), inset 0 0 24px rgba(52, 211, 153, 0.12);
           }
         }
-        .animate-route-dot {
-          animation: routeTravel 2.4s ease-in-out infinite;
+        .animate-runner {
+          animation: runnerTravel 3.4s linear infinite;
+        }
+        .animate-runner-bob {
+          animation: runnerBob 0.45s ease-in-out infinite;
         }
         .animate-float-slow {
           animation: floatSlow 2.6s ease-in-out infinite;
@@ -302,6 +343,12 @@ export default function HoursAndMilesPage() {
         .animate-topo-reverse {
           animation: topoDriftReverse 22s ease-in-out infinite;
         }
+        .animate-mist {
+          animation: mistDrift 16s ease-in-out infinite;
+        }
+        .animate-firefly {
+          animation: fireflyUp 6.5s ease-in-out infinite;
+        }
         .animate-tab-in {
           animation: tabReveal 0.25s ease-out both;
         }
@@ -310,7 +357,7 @@ export default function HoursAndMilesPage() {
         }
       `}</style>
 
-      {/* Latar Belakang Kontur Pegunungan Ganda + Ambient Cahaya */}
+      {/* Latar Belakang Gunung Berlapis + Kabut + Kunang-Kunang + Kontur Topografi */}
       <div className="pointer-events-none fixed inset-0 overflow-hidden z-0">
         {/* Garis kontur topografi gunung atas kanan */}
         <svg
@@ -326,9 +373,9 @@ export default function HoursAndMilesPage() {
           <path d="M120 340 Q220 200 340 260 T500 180" stroke="currentColor" strokeWidth="1.2" />
         </svg>
 
-        {/* Garis kontur topografi gunung bawah kiri (kedalaman) */}
+        {/* Garis kontur topografi gunung bawah kiri */}
         <svg
-          className="animate-topo-reverse absolute -bottom-28 -left-28 w-[600px] h-[600px] text-[#6EE7B7]/[0.05]"
+          className="animate-topo-reverse absolute -bottom-28 -left-28 w-[600px] h-[600px] text-[#6EE7B7]/[0.06]"
           viewBox="0 0 600 600"
           fill="none"
           aria-hidden="true"
@@ -337,6 +384,27 @@ export default function HoursAndMilesPage() {
           <path d="M20 240 Q160 380 300 300 T580 400" stroke="currentColor" strokeWidth="1.1" />
           <path d="M0 280 Q150 420 290 340 T590 440" stroke="currentColor" strokeWidth="0.9" />
         </svg>
+
+        {/* Siluet Pegunungan di Bagian Bawah Layar */}
+        <svg
+          className="absolute bottom-0 left-0 right-0 w-full h-44 sm:h-64 text-[#02140e]/65"
+          viewBox="0 0 1440 320"
+          preserveAspectRatio="none"
+          aria-hidden="true"
+        >
+          <path
+            fill="currentColor"
+            d="M0,224L96,192C192,160,384,96,576,112C768,128,960,224,1152,234.7C1344,245,1440,171,1440,171L1440,320L0,320Z"
+          />
+        </svg>
+        <div className="animate-mist absolute bottom-10 -left-10 -right-10 h-32 rounded-full bg-[#34D399]/10 blur-[60px]" />
+
+        {/* Partikel Cahaya / Kunang-Kunang Alam Halus */}
+        <span className="animate-firefly absolute bottom-[18%] left-[12%] h-1.5 w-1.5 rounded-full bg-[#A7F3D0]" style={{ animationDelay: "0s" }} />
+        <span className="animate-firefly absolute bottom-[30%] left-[28%] h-1 w-1 rounded-full bg-[#6EE7B7]" style={{ animationDelay: "1.8s" }} />
+        <span className="animate-firefly absolute bottom-[22%] right-[20%] h-1.5 w-1.5 rounded-full bg-[#34D399]" style={{ animationDelay: "3.1s" }} />
+        <span className="animate-firefly absolute bottom-[40%] right-[10%] h-1 w-1 rounded-full bg-[#A7F3D0]" style={{ animationDelay: "4.4s" }} />
+        <span className="animate-firefly absolute bottom-[12%] left-[55%] h-1 w-1 rounded-full bg-[#6EE7B7]" style={{ animationDelay: "2.5s" }} />
 
         <div className="absolute -top-24 -left-24 w-[28rem] h-[28rem] rounded-full bg-[#00B37E]/15 blur-[120px] animate-orb" />
         <div
@@ -474,14 +542,31 @@ export default function HoursAndMilesPage() {
                 </p>
               </div>
 
-              {/* Rute Animasi: Meeting Point -> Destinasi */}
+              {/* Rute Animasi: Orang Lari dari Start -> Finish */}
               <div className="py-4 border-b border-white/10">
-                <div className="relative flex items-center justify-between mb-2 px-1">
+                <div className="relative flex items-center justify-between mb-2.5 px-1">
                   <span className="text-[10px] font-semibold uppercase tracking-wider text-[#6EE7B7]">
                     Start
                   </span>
-                  <div className="relative flex-1 mx-3 h-px bg-white/15">
-                    <div className="animate-route-dot absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-2 h-2 rounded-full bg-[#34D399] shadow-[0_0_8px_#34D399]" />
+                  {/* Jalur Lari dengan Ikon Orang Lari Bergerak */}
+                  <div className="relative flex-1 mx-3 h-6 flex items-center">
+                    <div className="w-full border-t border-dashed border-white/25" />
+                    <div className="animate-runner absolute top-0 left-0 flex items-center justify-center w-5 h-5 text-[#6EE7B7] drop-shadow-[0_0_6px_rgba(52,211,153,0.7)]">
+                      <svg
+                        className="animate-runner-bob w-4 h-4"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="2.2"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      >
+                        <circle cx="13" cy="4.5" r="1.8" fill="currentColor" stroke="none" />
+                        <path d="M10.5 9.5L13 8l2.5 2.5 2.5-.5" />
+                        <path d="M13 8l-1.5 5 3.5 3-1 4.5" />
+                        <path d="M11.5 13l-3 2-2.5 4" />
+                      </svg>
+                    </div>
                   </div>
                   <span className="text-[10px] font-semibold uppercase tracking-wider text-amber-200">
                     Finish
@@ -613,15 +698,11 @@ export default function HoursAndMilesPage() {
                 )}
               </div>
 
-              <div className="mt-4 pt-3.5 border-t border-white/10">
-                <a
-                  href={WA_GROUP_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="block w-full py-2.5 rounded-xl bg-white/[0.03] hover:bg-white/[0.09] border border-white/15 hover:border-[#34D399]/50 text-white text-xs font-semibold text-center transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_0_16px_rgba(52,211,153,0.18)] active:scale-[0.97] active:translate-y-0"
-                >
-                  Grup WhatsApp Hours &amp; Miles
-                </a>
+              {/* Catatan halus: link grup diberikan setelah bayar */}
+              <div className="mt-4 pt-3 border-t border-white/10 text-center">
+                <p className="text-[11px] text-white/50">
+                  Link Grup WhatsApp otomatis muncul setelah pendaftaran &amp; pembayaran selesai.
+                </p>
               </div>
             </div>
 
@@ -684,9 +765,9 @@ export default function HoursAndMilesPage() {
                     href={WA_GROUP_URL}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-full py-3 rounded-xl bg-[#00B37E]/15 hover:bg-[#00B37E]/25 border border-[#34D399]/60 text-[#A7F3D0] text-xs font-bold transition-all duration-200 hover:-translate-y-0.5 active:scale-[0.97]"
+                    className="animate-cta-glow w-full py-3 rounded-xl bg-[#00B37E]/15 hover:bg-[#00B37E]/25 border border-[#34D399]/60 text-[#A7F3D0] hover:text-white text-xs font-bold transition-all duration-200 hover:-translate-y-0.5 active:scale-[0.97]"
                   >
-                    Masuk Grup WhatsApp
+                    Masuk Grup WhatsApp Hours &amp; Miles
                   </a>
                   <button
                     type="button"
