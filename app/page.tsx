@@ -8,7 +8,7 @@ import {
   BeraniMulaiLogo,
 } from "./components/Navbar";
 
-type AccentKey = "sky" | "emerald" | "amber";
+type AccentKey = "sky" | "orange" | "amber";
 
 type RuangTumbuh = {
   id: "bbc" | "hm" | "bmf";
@@ -46,7 +46,7 @@ const TIGA_RUANG_TUMBUH: RuangTumbuh[] = [
       "Lari santai tanpa tekanan kecepatan sekaligus membangun relasi baru lewat Running & Networking serta perjalanan alam Back to Nature.",
     ctaLabel: "Buka Hours & Miles",
     href: "/hours-and-miles",
-    accent: "emerald",
+    accent: "orange",
     badgeText: "SPORT & NETWORKING",
     highlights: ["Running & Networking", "Back to Nature", "Pemula Friendly"],
   },
@@ -103,10 +103,6 @@ const POSTER_COLLECTIONS: PosterCollection[] = [
     accent: "amber",
     slides: [
       { id: "t-1", label: "Poster Utama", caption: "Teaser Belajar Bareng Talks 2027", imageUrl: "" },
-      { id: "t-2", label: "Slide 02", caption: "Topik pembahasan & highlight sesi", imageUrl: "" },
-      { id: "t-3", label: "Slide 03", caption: "Profil pembicara & moderator", imageUrl: "" },
-      { id: "t-4", label: "Slide 04", caption: "Rundown & lokasi kegiatan", imageUrl: "" },
-      { id: "t-5", label: "Slide 05", caption: "Benefit peserta & informasi pendaftaran", imageUrl: "" },
     ],
   },
   {
@@ -124,10 +120,6 @@ const POSTER_COLLECTIONS: PosterCollection[] = [
     accent: "sky",
     slides: [
       { id: "br-1", label: "Poster Utama", caption: "30-Day Morning Reading Challenge", imageUrl: "" },
-      { id: "br-2", label: "Slide 02", caption: "Jadwal rutin baca pagi 05.00 WIB", imageUrl: "" },
-      { id: "br-3", label: "Slide 03", caption: "Aturan main & sistem check-in", imageUrl: "" },
-      { id: "br-4", label: "Slide 04", caption: "Manfaat bergabung bersama circle baca", imageUrl: "" },
-      { id: "br-5", label: "Slide 05", caption: "Panduan pendaftaran batch berikutnya", imageUrl: "" },
     ],
   },
   {
@@ -145,10 +137,6 @@ const POSTER_COLLECTIONS: PosterCollection[] = [
     accent: "sky",
     slides: [
       { id: "bd-1", label: "Poster Utama", caption: "Digital Detox Offline Session", imageUrl: "" },
-      { id: "bd-2", label: "Slide 02", caption: "Agenda & alur kegiatan santai", imageUrl: "" },
-      { id: "bd-3", label: "Slide 03", caption: "Perlengkapan yang disarankan", imageUrl: "" },
-      { id: "bd-4", label: "Slide 04", caption: "Titik kumpul & akses lokasi", imageUrl: "" },
-      { id: "bd-5", label: "Slide 05", caption: "Dokumentasi suasana sesi sebelumnya", imageUrl: "" },
     ],
   },
   {
@@ -160,22 +148,18 @@ const POSTER_COLLECTIONS: PosterCollection[] = [
     fullDescription:
       "Hours & Miles menggabungkan olahraga ringan dengan suasana sosial yang hangat. Pilih lari santai di kawasan GBK untuk memperluas koneksi atau trip alam terkurasi untuk mengisi ulang energi.",
     date: "Jadwal Terkurasi",
-    location: "GBK Jakarta & Pamijahan, Bogor",
+    location: "GBK Jakarta & Bogor",
     ctaLabel: "Daftar Hours & Miles",
     ctaHref: "/hours-and-miles",
-    accent: "emerald",
+    accent: "orange",
     slides: [
       { id: "hm-1", label: "Poster Utama", caption: "Hours & Miles Running & Networking", imageUrl: "" },
-      { id: "hm-2", label: "Slide 02", caption: "Rute lari santai easy pace", imageUrl: "" },
-      { id: "hm-3", label: "Slide 03", caption: "Back to Nature: Escape to Nature", imageUrl: "" },
-      { id: "hm-4", label: "Slide 04", caption: "Fasilitas & keamanan kegiatan", imageUrl: "" },
-      { id: "hm-5", label: "Slide 05", caption: "Informasi kuota & pendaftaran", imageUrl: "" },
     ],
   },
 ];
 
 type TractionItem = {
-  id: "followers" | "members" | "posts" | "volunteer" | "rating";
+  id: string;
   prefix?: string;
   target: number;
   decimals?: number;
@@ -239,7 +223,7 @@ const TRACTION_STATS: TractionItem[] = [
     label: "Satisfaction",
     sub: "Rating peserta",
     chip: "Sangat Puas",
-    gradient: "from-[#0F766E] via-[#B45309] to-[#D97706]",
+    gradient: "from-[#EA580C] via-[#F97316] to-[#F59E0B]",
     watermark: "4.8",
   },
 ];
@@ -265,9 +249,9 @@ const JOURNEY_ITEMS = [
     year: "Mar 2022",
     title: "Build Grow Bareng",
     desc: "Resmi hadir sebagai platform pengembangan diri #BeraniMulaiLagi.",
-    tint: "from-[#FEF6E0] to-[#FFFBEB] border-amber-300",
-    activeBorder: "border-[#D97706] shadow-[0_12px_26px_rgba(217,119,6,0.16)]",
-    badge: "bg-[#B45309] text-white",
+    tint: "from-[#FFF1E6] to-[#FFF7ED] border-orange-300",
+    activeBorder: "border-[#EA580C] shadow-[0_12px_26px_rgba(234,88,12,0.16)]",
+    badge: "bg-[#EA580C] text-white",
   },
   {
     year: "Feb 2024",
@@ -297,7 +281,7 @@ const JOURNEY_ITEMS = [
     year: "2027",
     title: "Ekspansi & Festival",
     desc: "Hadir di Bandung & Yogyakarta, menyelenggarakan festival sendiri, dan berkembang menjadi social media agency.",
-    tint: "from-[#FDEFC7] to-[#ECFDF5] border-amber-400",
+    tint: "from-[#FDEFC7] to-[#FFFBEB] border-amber-400",
     activeBorder: "border-[#B45309] shadow-[0_12px_26px_rgba(180,83,9,0.16)]",
     badge: "bg-[#92400E] text-white",
   },
@@ -318,17 +302,11 @@ const KOLABORASI_PARTNERS = [
   "Kawan Girl",
 ];
 
-function getUploadedSlides(col: PosterCollection): PosterPhotoSlide[] {
-  return col.slides
-    .filter((s) => s.imageUrl && s.imageUrl.trim() !== "")
-    .slice(0, 5);
-}
-
 function RuangLogo({ id }: { id: "bbc" | "hm" | "bmf" }) {
   if (id === "bbc") {
     return (
-      <div className="h-14 w-[180px] flex items-center justify-start overflow-visible">
-        <div className="origin-left scale-[0.98] flex items-center [&>*]:max-h-12 [&>*]:w-auto [&>*]:object-contain">
+      <div className="h-16 w-[200px] flex items-center justify-start overflow-visible">
+        <div className="origin-left scale-[1.12] flex items-center [&>*]:max-h-14 [&>*]:w-auto [&>*]:object-contain">
           <BacaBarengLogo size="md" />
         </div>
       </div>
@@ -336,16 +314,16 @@ function RuangLogo({ id }: { id: "bbc" | "hm" | "bmf" }) {
   }
   if (id === "hm") {
     return (
-      <div className="h-14 w-[180px] flex items-center justify-start overflow-visible">
-        <div className="origin-left scale-[1.18] flex items-center [&>*]:max-h-12 [&>*]:w-auto [&>*]:object-contain">
+      <div className="h-16 w-[200px] flex items-center justify-start overflow-visible">
+        <div className="origin-left scale-[1.28] flex items-center [&>*]:max-h-14 [&>*]:w-auto [&>*]:object-contain">
           <HoursAndMilesLogo size="md" />
         </div>
       </div>
     );
   }
   return (
-    <div className="h-14 w-[180px] flex items-center justify-start overflow-visible">
-      <div className="origin-left scale-[1.22] flex items-center [&>*]:max-h-12 [&>*]:w-auto [&>*]:object-contain">
+    <div className="h-16 w-[200px] flex items-center justify-start overflow-visible">
+      <div className="origin-left scale-[1.28] flex items-center [&>*]:max-h-14 [&>*]:w-auto [&>*]:object-contain">
         <BeraniMulaiLogo size="md" />
       </div>
     </div>
@@ -363,28 +341,22 @@ function PosterPlaceholderVisual({
 }) {
   const isHM = ip === "hm";
   const ringColor = isHM
-    ? "border-white/25"
+    ? "border-white/30"
     : accent === "sky"
     ? "border-sky-600/25"
-    : accent === "amber"
-    ? "border-amber-600/25"
-    : "border-emerald-700/25";
+    : "border-amber-600/25";
 
   const bgGradient = isHM
-    ? "from-[#065F46] via-[#059669] to-[#0D9488]"
+    ? "from-[#C2410C] via-[#EA580C] to-[#F59E0B]"
     : accent === "sky"
-    ? "from-[#CBEAFE] via-[#E6F4FE] to-[#D1FAE5]"
-    : accent === "amber"
-    ? "from-[#FDE9B8] via-[#FEF5DC] to-[#DCFCE7]"
-    : "from-[#B7F0D3] via-[#D6F7E7] to-[#D9F2FB]";
+    ? "from-[#BAE6FD] via-[#E0F2FE] to-[#F0F9FF]"
+    : "from-[#FDE68A] via-[#FEF3C7] to-[#FFFBEB]";
 
   const badgeClass = isHM
-    ? "bg-white/20 text-white border border-white/30"
+    ? "bg-white/25 text-white border border-white/35"
     : accent === "sky"
-    ? "bg-[#075985] text-white"
-    : accent === "amber"
-    ? "bg-[#B45309] text-white"
-    : "bg-[#065F46] text-white";
+    ? "bg-[#0369A1] text-white"
+    : "bg-[#B45309] text-white";
 
   return (
     <div
@@ -395,17 +367,17 @@ function PosterPlaceholderVisual({
 
       <div className="relative z-10 flex flex-col items-center">
         {ip === "bbc" && (
-          <div className="scale-[1.02] mb-3 [&>*]:max-h-12 [&>*]:w-auto">
+          <div className="scale-[1.08] mb-3 [&>*]:max-h-14 [&>*]:w-auto">
             <BacaBarengLogo size="md" />
           </div>
         )}
         {ip === "hm" && (
-          <div className="scale-[1.16] mb-3 [&>*]:max-h-12 [&>*]:w-auto">
+          <div className="scale-[1.2] mb-3 [&>*]:max-h-14 [&>*]:w-auto">
             <HoursAndMilesLogo size="md" />
           </div>
         )}
         {ip === "bmf" && (
-          <div className="scale-[1.16] mb-3 [&>*]:max-h-12 [&>*]:w-auto">
+          <div className="scale-[1.2] mb-3 [&>*]:max-h-14 [&>*]:w-auto">
             <BeraniMulaiLogo size="md" />
           </div>
         )}
@@ -426,7 +398,7 @@ function PosterPlaceholderVisual({
           Segera Hadir
         </span>
         {label && (
-          <p className={`text-[11px] mt-2 font-semibold ${isHM ? "text-white/90" : "text-[#064E3B]/75"}`}>
+          <p className={`text-[11px] mt-2 font-semibold ${isHM ? "text-white/95" : "text-[#064E3B]/75"}`}>
             {label}
           </p>
         )}
@@ -480,51 +452,9 @@ function CountUpNumber({
   );
 }
 
-function ScrollReveal({
-  children,
-  delay = 0,
-  className = "",
-}: {
-  children: React.ReactNode;
-  delay?: number;
-  className?: string;
-}) {
-  const ref = useRef<HTMLDivElement | null>(null);
-  const [shown, setShown] = useState(false);
-
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    const obs = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setShown(true);
-          obs.disconnect();
-        }
-      },
-      { threshold: 0.1 }
-    );
-    obs.observe(el);
-    return () => obs.disconnect();
-  }, []);
-
-  return (
-    <div
-      ref={ref}
-      style={{ transitionDelay: `${delay}ms` }}
-      className={`transition-all duration-700 ease-out transform-gpu ${
-        shown ? "opacity-100 translate-y-0" : "opacity-0 translate-y-5"
-      } ${className}`}
-    >
-      {children}
-    </div>
-  );
-}
-
 export default function HomePage() {
   const [selectedId, setSelectedId] = useState<RuangTumbuh["id"]>("hm");
   const [activeCollection, setActiveCollection] = useState<PosterCollection | null>(null);
-  const [modalSlideIndex, setModalSlideIndex] = useState(0);
   const [statsVisible, setStatsVisible] = useState(false);
   const [statsTrigger, setStatsTrigger] = useState(0);
   const [scrollPct, setScrollPct] = useState(0);
@@ -561,17 +491,11 @@ export default function HomePage() {
     return () => obs.disconnect();
   }, []);
 
-  function openPosterModal(collection: PosterCollection) {
-    setActiveCollection(collection);
-    setModalSlideIndex(0);
-  }
-
   function slideJourney(direction: "prev" | "next") {
     const el = journeyScrollRef.current;
     if (!el) return;
-    const amount = 320;
     el.scrollBy({
-      left: direction === "next" ? amount : -amount,
+      left: direction === "next" ? 320 : -320,
       behavior: "smooth",
     });
   }
@@ -585,23 +509,13 @@ export default function HomePage() {
       return;
     }
     const ratio = el.scrollLeft / maxScroll;
-    const idx = Math.min(
-      JOURNEY_ITEMS.length - 1,
-      Math.max(0, Math.round(ratio * (JOURNEY_ITEMS.length - 1)))
+    setJourneyIndex(
+      Math.min(
+        JOURNEY_ITEMS.length - 1,
+        Math.max(0, Math.round(ratio * (JOURNEY_ITEMS.length - 1)))
+      )
     );
-    setJourneyIndex(idx);
   }
-
-  function scrollToJourneyIndex(idx: number) {
-    const el = journeyScrollRef.current;
-    if (!el) return;
-    const maxScroll = el.scrollWidth - el.clientWidth;
-    const target = (idx / (JOURNEY_ITEMS.length - 1)) * maxScroll;
-    el.scrollTo({ left: target, behavior: "smooth" });
-    setJourneyIndex(idx);
-  }
-
-  const activeUploadedSlides = activeCollection ? getUploadedSlides(activeCollection) : [];
 
   return (
     <div
@@ -628,16 +542,6 @@ export default function HomePage() {
           50% { transform: translate3d(-10%, -8%, 0) scale(1.15); }
           100% { transform: translate3d(8%, 4%, 0) scale(1.05); }
         }
-        @keyframes auroraMove3 {
-          0% { transform: translate3d(0%, 10%, 0) scale(1); }
-          50% { transform: translate3d(6%, -10%, 0) scale(1.1); }
-          100% { transform: translate3d(0%, 10%, 0) scale(1); }
-        }
-        @keyframes borderFlow {
-          0% { background-position: 0% 50%; }
-          50% { background-position: 100% 50%; }
-          100% { background-position: 0% 50%; }
-        }
         @keyframes spinSlow {
           from { transform: rotate(0deg); }
           to { transform: rotate(360deg); }
@@ -646,54 +550,32 @@ export default function HomePage() {
           0%, 100% { transform: translateY(0px); }
           50% { transform: translateY(-4px); }
         }
-        @keyframes fadeSlideIn {
-          0% { opacity: 0; transform: translateY(10px); }
-          100% { opacity: 1; transform: translateY(0); }
+        @keyframes cardShimmer {
+          0% { transform: translateX(-120%) skewX(-18deg); }
+          100% { transform: translateX(240%) skewX(-18deg); }
         }
-        @keyframes watermarkShift {
-          0%, 100% { transform: translate3d(0, 0, 0) rotate(-6deg); }
-          50% { transform: translate3d(-6px, 3px, 0) rotate(-3deg); }
+        @keyframes orbFloat {
+          0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+          50% { transform: translate3d(18px, -24px, 0) scale(1.12); }
         }
 
-        /* Latar belakang utama: animasi aurora mesh gradient hijau Grow Bareng yang halus & profesional */
         .bg-grow-animated {
           background: linear-gradient(
             130deg,
-            #dcf7ea 0%,
-            #c5eed9 28%,
-            #d4f0ee 58%,
-            #e9f9f0 100%
+            #d4f5e4 0%,
+            #b8ebd2 28%,
+            #cdeef0 60%,
+            #e2f8ec 100%
           );
           background-size: 240% 240%;
           animation: gradientShift 14s ease-in-out infinite;
         }
         .animate-aurora-1 { animation: auroraMove1 16s ease-in-out infinite; }
         .animate-aurora-2 { animation: auroraMove2 20s ease-in-out infinite; }
-        .animate-aurora-3 { animation: auroraMove3 24s ease-in-out infinite; }
-
-        .btn-border-sky {
-          padding: 2px;
-          background: linear-gradient(90deg, #0284c7, #38bdf8, #0d9488, #0284c7);
-          background-size: 260% 260%;
-          animation: borderFlow 4.5s ease infinite;
-        }
-        .btn-border-hm {
-          padding: 2px;
-          background: linear-gradient(90deg, #34d399, #10b981, #2dd4bf, #34d399);
-          background-size: 260% 260%;
-          animation: borderFlow 4.5s ease infinite;
-        }
-        .btn-border-amber {
-          padding: 2px;
-          background: linear-gradient(90deg, #d97706, #f59e0b, #10b981, #d97706);
-          background-size: 260% 260%;
-          animation: borderFlow 4.5s ease infinite;
-        }
-
         .animate-spin-slow { animation: spinSlow 28s linear infinite; }
         .animate-float-gentle { animation: floatGentle 6s ease-in-out infinite; }
-        .animate-fade-in { animation: fadeSlideIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) both; }
-        .animate-watermark { animation: watermarkShift 8s ease-in-out infinite; }
+        .animate-card-shimmer { animation: cardShimmer 0.9s ease-out forwards; }
+        .animate-orb-float { animation: orbFloat 10s ease-in-out infinite; }
         .no-scrollbar::-webkit-scrollbar { display: none; }
         .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
       `}</style>
@@ -706,37 +588,39 @@ export default function HomePage() {
         />
       </div>
 
-      {/* Latar Belakang Aurora Mesh Gradient Profesional (Tanpa Grid & Tanpa Bulat Kaku) */}
+      {/* Latar Belakang Konsisten Hijau Terang Grow Bareng + Elemen Bergerak */}
       <div className="bg-grow-animated pointer-events-none fixed inset-0 z-0 overflow-hidden">
         <div
-          className="animate-aurora-1 absolute -top-[18%] -left-[12%] h-[62vh] w-[62vw] rounded-full opacity-60"
+          className="animate-aurora-1 absolute -top-[18%] -left-[12%] h-[62vh] w-[62vw] rounded-full opacity-70"
           style={{
             background:
-              "radial-gradient(circle, rgba(16,185,129,0.28) 0%, rgba(52,211,153,0.12) 45%, transparent 72%)",
-            filter: "blur(68px)",
+              "radial-gradient(circle, rgba(16,185,129,0.34) 0%, rgba(52,211,153,0.16) 45%, transparent 72%)",
+            filter: "blur(64px)",
           }}
         />
         <div
-          className="animate-aurora-2 absolute top-[18%] -right-[14%] h-[66vh] w-[58vw] rounded-full opacity-55"
+          className="animate-aurora-2 absolute top-[16%] -right-[14%] h-[66vh] w-[58vw] rounded-full opacity-60"
           style={{
             background:
-              "radial-gradient(circle, rgba(56,189,248,0.22) 0%, rgba(13,148,136,0.14) 48%, transparent 74%)",
-            filter: "blur(76px)",
+              "radial-gradient(circle, rgba(13,148,136,0.22) 0%, rgba(52,211,153,0.16) 48%, transparent 74%)",
+            filter: "blur(72px)",
           }}
+        />
+        <div className="animate-orb-float absolute top-[24%] left-[8%] h-24 w-24 rounded-full bg-emerald-400/20 blur-xl" />
+        <div
+          className="animate-orb-float absolute top-[56%] right-[12%] h-32 w-32 rounded-full bg-teal-400/20 blur-2xl"
+          style={{ animationDelay: "2.2s" }}
         />
         <div
-          className="animate-aurora-3 absolute -bottom-[20%] left-[18%] h-[60vh] w-[64vw] rounded-full opacity-50"
-          style={{
-            background:
-              "radial-gradient(circle, rgba(251,191,36,0.16) 0%, rgba(16,185,129,0.16) 50%, transparent 74%)",
-            filter: "blur(80px)",
-          }}
+          className="animate-orb-float absolute bottom-[14%] left-[32%] h-20 w-20 rounded-full bg-sky-400/20 blur-xl"
+          style={{ animationDelay: "4s" }}
         />
+        <div className="animate-spin-slow absolute -top-24 -right-24 h-80 w-80 rounded-full border border-dashed border-emerald-700/15" />
       </div>
 
-      <main className="relative z-10 max-w-6xl mx-auto px-5 sm:px-8 pt-24 sm:pt-28 pb-10">
-        {/* HERO */}
-        <section className="mb-9 sm:mb-10 animate-fade-in">
+      <main className="relative z-10 max-w-6xl mx-auto px-5 sm:px-8 pt-28 sm:pt-32 pb-16">
+        {/* HERO + AKSES CEPAT VOLUNTEER & PARTNERSHIP */}
+        <section className="mb-10">
           <div className="max-w-2xl">
             <h1 className="text-3xl sm:text-5xl font-extrabold tracking-[-0.03em] text-[#053326] leading-[1.1]">
               Tiga Ruang Tumbuh
@@ -744,208 +628,205 @@ export default function HomePage() {
             <p className="text-sm sm:text-base text-[#134E3A]/85 mt-2.5 leading-relaxed font-medium">
               Pilih ruang bertumbuhmu hari ini bersama GrowMates. Mulai dari membangun kebiasaan baik, bergerak bersama, hingga berani mengambil langkah pertama.
             </p>
+
+            <div className="mt-5 flex flex-wrap gap-3">
+              <Link
+                href="/volunteer"
+                className="inline-flex items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-[#047857] to-[#0D9488] hover:from-[#065F46] hover:to-[#0F766E] text-white px-5 py-2.5 text-xs sm:text-sm font-bold shadow-sm transition-all duration-200 hover:-translate-y-0.5 active:scale-95"
+              >
+                <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.2}>
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M18 18.72a9.094 9.094 0 0 0 3.741-.479 3 3 0 0 0-4.682-2.72m.94 3.198.001.031c0 .225-.012.447-.037.666A11.944 11.944 0 0 1 12 21c-2.17 0-4.207-.576-5.963-1.584A6.062 6.062 0 0 1 6 18.719m12 0a5.971 5.971 0 0 0-.941-3.197m0 0A5.995 5.995 0 0 0 12 12.75a5.995 5.995 0 0 0-5.058 2.772m0 0a3 3 0 0 0-4.681 2.72 8.986 8.986 0 0 0 3.74.477m.94-3.197a5.971 5.971 0 0 0-.94 3.197M15 6.75a3 3 0 1 1-6 0 3 3 0 0 1 6 0Zm6 3a2.25 2.25 0 1 1-4.5 0 2.25 2.25 0 0 1 4.5 0Zm-13.5 0a2.25 2.25 0 1 1-4.5 0 2.25 2.25 0 0 1 4.5 0Z" />
+                </svg>
+                <span>Daftar Volunteer</span>
+              </Link>
+
+              <Link
+                href="/kolaborasi"
+                className="inline-flex items-center justify-center gap-2 rounded-2xl border border-emerald-700/25 bg-white/75 hover:bg-white text-[#053326] px-5 py-2.5 text-xs sm:text-sm font-bold shadow-sm transition-all duration-200 hover:-translate-y-0.5 active:scale-95"
+              >
+                <svg className="w-4 h-4 text-[#047857]" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.2}>
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M20.25 14.15v4.25c0 1.094-.787 2.036-1.872 2.18-2.087.277-4.216.42-6.378.42s-4.291-.143-6.378-.42c-1.085-.144-1.872-1.086-1.872-2.18v-4.25m16.5 0a2.18 2.18 0 0 0 .75-1.661V8.706c0-1.081-.768-2.015-1.837-2.175a48.114 48.114 0 0 0-3.413-.387m4.5 8.006c-.194.165-.42.295-.673.38A23.978 23.978 0 0 1 12 15.75c-2.648 0-5.195-.429-7.577-1.22a2.016 2.016 0 0 1-.673-.38m0 0A2.18 2.18 0 0 1 3 12.489V8.706c0-1.081.768-2.015 1.837-2.175a48.111 48.111 0 0 1 3.413-.387m7.5 0V5.25A2.25 2.25 0 0 0 13.5 3h-3a2.25 2.25 0 0 0-2.25 2.25v.894m7.5 0a48.667 48.667 0 0 0-7.5 0" />
+                </svg>
+                <span>Kolaborasi &amp; Partnership</span>
+              </Link>
+            </div>
           </div>
         </section>
 
-        {/* TIGA RUANG TUMBUH */}
-        <section id="ruang-tumbuh" className="mb-12 sm:mb-14">
+        {/* TIGA RUANG TUMBUH (WARNA SESUAI MASING-MASING LOGO + SHIMMER KLIK) */}
+        <section id="ruang-tumbuh" className="mb-14">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-5 items-stretch">
-            {TIGA_RUANG_TUMBUH.map((item, idx) => {
+            {TIGA_RUANG_TUMBUH.map((item) => {
               const isSelected = selectedId === item.id;
               const isHM = item.id === "hm";
+              const isBBC = item.id === "bbc";
 
               const cardStyles = isHM
                 ? isSelected
-                  ? "border-emerald-300 bg-gradient-to-br from-[#065F46] via-[#047857] to-[#0D9488] text-white shadow-[0_18px_34px_rgba(4,120,87,0.24)] scale-[1.015]"
-                  : "border-emerald-500/40 bg-gradient-to-br from-[#047857]/90 via-[#059669]/90 to-[#0D9488]/90 text-white shadow-[0_8px_22px_rgba(4,120,87,0.16)] hover:border-emerald-300"
-                : item.accent === "sky"
+                  ? "border-orange-300 bg-gradient-to-br from-[#C2410C] via-[#EA580C] to-[#F59E0B] text-white shadow-[0_18px_36px_rgba(234,88,12,0.32)] scale-[1.015]"
+                  : "border-orange-400/50 bg-gradient-to-br from-[#EA580C]/92 via-[#F97316]/90 to-[#F59E0B]/92 text-white shadow-[0_8px_22px_rgba(234,88,12,0.2)] hover:border-orange-200"
+                : isBBC
                 ? isSelected
-                  ? "border-sky-400 bg-gradient-to-br from-[#DDF1FE] via-[#EDF7FF] to-[#E1F7EE] text-[#062C22] shadow-[0_16px_32px_rgba(2,132,199,0.16)] scale-[1.015]"
-                  : "border-sky-200/90 bg-gradient-to-br from-[#E9F6FE]/90 via-[#F4FAFF]/90 to-[#E6F8F0]/90 text-[#062C22] hover:border-sky-300 shadow-[0_6px_18px_rgba(6,78,59,0.05)]"
+                  ? "border-sky-500 bg-gradient-to-br from-[#BAE6FD] via-[#E0F2FE] to-[#F0F9FF] text-[#0C4A6E] shadow-[0_16px_32px_rgba(2,132,199,0.22)] scale-[1.015]"
+                  : "border-sky-300/90 bg-gradient-to-br from-[#E0F2FE]/95 via-[#F0F9FF]/95 to-[#E6F4FE]/95 text-[#0C4A6E] hover:border-sky-400 shadow-[0_6px_18px_rgba(2,132,199,0.08)]"
                 : isSelected
-                ? "border-amber-400 bg-gradient-to-br from-[#FEF1CF] via-[#FFF8E6] to-[#E3F7EC] text-[#062C22] shadow-[0_16px_32px_rgba(217,119,6,0.16)] scale-[1.015]"
-                : "border-amber-200/90 bg-gradient-to-br from-[#FEF8E7]/90 via-[#FFFBF2]/90 to-[#E7F8EE]/90 text-[#062C22] hover:border-amber-300 shadow-[0_6px_18px_rgba(6,78,59,0.05)]";
+                ? "border-amber-500 bg-gradient-to-br from-[#FDE68A] via-[#FEF3C7] to-[#FFFBEB] text-[#78350F] shadow-[0_16px_32px_rgba(217,119,6,0.22)] scale-[1.015]"
+                : "border-amber-300/90 bg-gradient-to-br from-[#FEF3C7]/95 via-[#FFFBEB]/95 to-[#FEF9C3]/95 text-[#78350F] hover:border-amber-400 shadow-[0_6px_18px_rgba(217,119,6,0.08)]";
 
-              const statusBadge =
-                item.accent === "sky"
-                  ? isSelected
-                    ? "bg-[#0284C7] text-white"
-                    : "bg-sky-500/12 text-[#0369A1] border border-sky-400/40"
-                  : item.accent === "amber"
-                  ? isSelected
-                    ? "bg-[#D97706] text-white"
-                    : "bg-amber-500/15 text-[#B45309] border border-amber-400/45"
-                  : isSelected
-                  ? "bg-white text-[#065F46]"
-                  : "bg-white/20 text-white border border-white/35";
+              const statusBadge = isHM
+                ? isSelected
+                  ? "bg-white text-[#C2410C]"
+                  : "bg-white/25 text-white border border-white/40"
+                : isBBC
+                ? isSelected
+                  ? "bg-[#0284C7] text-white"
+                  : "bg-sky-500/15 text-[#0369A1] border border-sky-400/50"
+                : isSelected
+                ? "bg-[#D97706] text-white"
+                : "bg-amber-500/15 text-[#B45309] border border-amber-400/50";
 
-              const borderWrapper =
-                item.accent === "sky"
-                  ? "btn-border-sky"
-                  : item.accent === "amber"
-                  ? "btn-border-amber"
-                  : "btn-border-hm";
-
-              const innerBtnStyles =
-                item.accent === "sky"
-                  ? "bg-[#EDF7FE]/95 text-[#0369A1] hover:bg-[#0284C7] hover:text-white"
-                  : item.accent === "amber"
-                  ? "bg-[#FFF9EB]/95 text-[#92400E] hover:bg-[#D97706] hover:text-white"
-                  : "bg-[#065F46]/85 text-white hover:bg-white hover:text-[#065F46]";
+              const btnStyles = isHM
+                ? "bg-white/95 text-[#C2410C] hover:bg-white shadow-sm"
+                : isBBC
+                ? "bg-[#0284C7] text-white hover:bg-[#0369A1] shadow-sm"
+                : "bg-[#D97706] text-white hover:bg-[#B45309] shadow-sm";
 
               const accentText = isHM
-                ? "text-emerald-100"
-                : item.accent === "sky"
+                ? "text-orange-100"
+                : isBBC
                 ? "text-[#0369A1]"
                 : "text-[#B45309]";
 
-              const titleColor = isHM ? "text-white" : "text-[#053326]";
-              const subColor = isHM ? "text-white/85" : "text-[#134E3A]/70";
-              const descColor = isHM ? "text-white/90" : "text-[#064E3B]/85";
+              const subColor = isHM ? "text-orange-50/90" : "opacity-75";
+              const descColor = isHM ? "text-white/95" : "opacity-90";
               const chipStyle = isHM
-                ? "bg-white/15 border-white/30 text-white"
-                : "bg-white/75 border-emerald-900/10 text-[#064E3B]";
+                ? "bg-white/18 border-white/35 text-white"
+                : isBBC
+                ? "bg-white/80 border-sky-200 text-[#075985]"
+                : "bg-white/80 border-amber-200 text-[#92400E]";
 
               return (
-                <ScrollReveal key={item.id} delay={idx * 70} className="h-full">
-                  <div
-                    role="button"
-                    tabIndex={0}
-                    onClick={() => setSelectedId(item.id)}
-                    onKeyDown={(e) => {
-                      if (e.key === "Enter" || e.key === " ") setSelectedId(item.id);
-                    }}
-                    className={`flex flex-col justify-between h-full rounded-3xl border-2 p-6 backdrop-blur-sm transition-all duration-300 cursor-pointer hover:-translate-y-1 active:scale-[0.985] ${cardStyles}`}
-                  >
-                    <div>
-                      <div className="flex items-start justify-between gap-2 mb-4">
-                        <RuangLogo id={item.id} />
-                        <span
-                          className={`shrink-0 text-[10px] font-bold uppercase tracking-wider px-3 py-1 rounded-full transition-all duration-200 ${statusBadge}`}
-                        >
-                          {isSelected ? "Dipilih" : "Pilih"}
-                        </span>
-                      </div>
+                <div
+                  key={item.id}
+                  role="button"
+                  tabIndex={0}
+                  onClick={() => setSelectedId(item.id)}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter" || e.key === " ") setSelectedId(item.id);
+                  }}
+                  className={`relative overflow-hidden flex flex-col justify-between h-full rounded-3xl border-2 p-6 backdrop-blur-sm transition-all duration-300 cursor-pointer hover:-translate-y-1 active:scale-[0.985] ${cardStyles}`}
+                >
+                  {isSelected && (
+                    <span
+                      key={`${item.id}-${selectedId}`}
+                      className="animate-card-shimmer pointer-events-none absolute inset-y-0 left-0 w-1/2 bg-gradient-to-r from-transparent via-white/35 to-transparent"
+                    />
+                  )}
 
-                      <p className={`text-[10px] font-bold uppercase tracking-[0.14em] mb-1 ${accentText}`}>
-                        {item.badgeText}
-                      </p>
-                      <h2 className={`text-xl font-extrabold tracking-tight mb-1 ${titleColor}`}>
-                        {item.title}
-                      </h2>
-                      <p className={`text-xs font-semibold mb-2.5 ${subColor}`}>
-                        {item.subtitle}
-                      </p>
-                      <p className={`text-sm leading-relaxed font-medium ${descColor}`}>
-                        {item.description}
-                      </p>
-
-                      <div className="mt-4 flex flex-wrap gap-1.5">
-                        {item.highlights.map((h) => (
-                          <span
-                            key={h}
-                            className={`text-[10px] font-semibold px-2.5 py-1 rounded-full border ${chipStyle}`}
-                          >
-                            {h}
-                          </span>
-                        ))}
-                      </div>
+                  <div className="relative z-10">
+                    <div className="flex items-start justify-between gap-2 mb-4">
+                      <RuangLogo id={item.id} />
+                      <span
+                        className={`shrink-0 text-[10px] font-bold uppercase tracking-wider px-3 py-1 rounded-full transition-all duration-200 ${statusBadge}`}
+                      >
+                        {isSelected ? "Dipilih" : "Pilih"}
+                      </span>
                     </div>
 
-                    <div className="mt-6">
-                      <div className={`${borderWrapper} rounded-2xl transition-transform duration-200 hover:-translate-y-0.5 active:scale-[0.98]`}>
-                        <Link
-                          href={item.href}
-                          onClick={(e) => e.stopPropagation()}
-                          className={`flex items-center justify-center w-full py-2.5 rounded-[14px] text-sm font-bold tracking-tight transition-colors duration-200 ${innerBtnStyles}`}
+                    <p className={`text-[10px] font-bold uppercase tracking-[0.14em] mb-1 ${accentText}`}>
+                      {item.badgeText}
+                    </p>
+                    <h2 className="text-xl font-extrabold tracking-tight mb-1">
+                      {item.title}
+                    </h2>
+                    <p className={`text-xs font-semibold mb-2.5 ${subColor}`}>
+                      {item.subtitle}
+                    </p>
+                    <p className={`text-sm leading-relaxed font-medium ${descColor}`}>
+                      {item.description}
+                    </p>
+
+                    <div className="mt-4 flex flex-wrap gap-1.5">
+                      {item.highlights.map((h) => (
+                        <span
+                          key={h}
+                          className={`text-[10px] font-semibold px-2.5 py-1 rounded-full border ${chipStyle}`}
                         >
-                          {item.ctaLabel}
-                        </Link>
-                      </div>
+                          {h}
+                        </span>
+                      ))}
                     </div>
                   </div>
-                </ScrollReveal>
+
+                  <div className="relative z-10 mt-6">
+                    <Link
+                      href={item.href}
+                      onClick={(e) => e.stopPropagation()}
+                      className={`flex items-center justify-center w-full py-3 rounded-2xl text-sm font-extrabold tracking-tight transition-all duration-200 hover:-translate-y-0.5 active:scale-[0.98] ${btnStyles}`}
+                    >
+                      {item.ctaLabel}
+                    </Link>
+                  </div>
+                </div>
               );
             })}
           </div>
         </section>
 
         {/* GALERI POSTER */}
-        <ScrollReveal>
-          <section id="poster" className="mb-12 sm:mb-14">
-            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-4">
-              <div>
-                <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#047857] mb-1">
-                  Poster &amp; Program
-                </p>
-                <h2 className="text-2xl sm:text-3xl font-extrabold tracking-[-0.02em] text-[#053326]">
-                  Galeri Poster Kegiatan
-                </h2>
-              </div>
-              <p className="text-xs font-medium text-[#134E3A]/75">
-                Klik poster untuk melihat detail &amp; slide foto program
+        <section id="poster" className="mb-14">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-4">
+            <div>
+              <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#047857] mb-1">
+                Poster &amp; Program
               </p>
+              <h2 className="text-2xl sm:text-3xl font-extrabold tracking-[-0.02em] text-[#053326]">
+                Galeri Poster Kegiatan
+              </h2>
             </div>
+            <p className="text-xs font-medium text-[#134E3A]/75">
+              Klik poster untuk melihat detail program
+            </p>
+          </div>
 
-            <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-              {POSTER_COLLECTIONS.map((col) => {
-                const uploaded = getUploadedSlides(col);
-                const cover = uploaded[0];
-                const badgeText =
-                  uploaded.length === 0
-                    ? "Segera Hadir"
-                    : uploaded.length === 1
-                    ? "1 Poster"
-                    : `${uploaded.length} Slide`;
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+            {POSTER_COLLECTIONS.map((col) => {
+              const cardBg =
+                col.accent === "sky"
+                  ? "from-[#E0F2FE] to-[#F0F9FF] border-sky-200/90"
+                  : col.accent === "orange"
+                  ? "from-[#FFF7ED] to-[#FFEDD5] border-orange-200/90"
+                  : "from-[#FEF3C7] to-[#FFFBEB] border-amber-200/90";
 
-                const cardBg =
-                  col.accent === "sky"
-                    ? "from-[#E6F4FE] to-[#E1F7EE] border-sky-200/80"
-                    : col.accent === "amber"
-                    ? "from-[#FEF6DF] to-[#E1F7EE] border-amber-200/80"
-                    : "from-[#CEF5E2] to-[#E2F3FA] border-emerald-200/90";
-
-                return (
-                  <button
-                    key={col.id}
-                    type="button"
-                    onClick={() => openPosterModal(col)}
-                    className={`group text-left flex flex-col rounded-3xl border bg-gradient-to-br ${cardBg} overflow-hidden shadow-[0_6px_18px_rgba(6,78,59,0.06)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_14px_28px_rgba(6,78,59,0.12)] active:scale-[0.985] cursor-pointer`}
-                  >
-                    <div className="relative aspect-[4/5] w-full overflow-hidden">
-                      {cover ? (
-                        <img
-                          src={cover.imageUrl}
-                          alt={col.title}
-                          className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
-                        />
-                      ) : (
-                        <PosterPlaceholderVisual ip={col.ip} accent={col.accent} />
-                      )}
-                      <span className="absolute top-3 right-3 text-[10px] font-bold px-2.5 py-1 rounded-full bg-[#064E3B]/85 backdrop-blur-sm text-white">
-                        {badgeText}
-                      </span>
-                    </div>
-                    <div className="p-4">
-                      <p className="text-[10px] font-bold uppercase tracking-wider text-[#047857]">
-                        {col.tag}
-                      </p>
-                      <h3 className="text-sm font-bold text-[#053326] mt-0.5 line-clamp-1">
-                        {col.title}
-                      </h3>
-                      <p className="text-[11px] text-[#134E3A]/80 mt-1 line-clamp-2 leading-relaxed font-medium">
-                        {col.summary}
-                      </p>
-                    </div>
-                  </button>
-                );
-              })}
-            </div>
-          </section>
-        </ScrollReveal>
+              return (
+                <button
+                  key={col.id}
+                  type="button"
+                  onClick={() => setActiveCollection(col)}
+                  className={`group text-left flex flex-col rounded-3xl border bg-gradient-to-br ${cardBg} overflow-hidden shadow-[0_6px_18px_rgba(6,78,59,0.06)] transition-all duration-300 hover:-translate-y-1 active:scale-[0.985] cursor-pointer`}
+                >
+                  <div className="relative aspect-[4/5] w-full overflow-hidden">
+                    <PosterPlaceholderVisual ip={col.ip} accent={col.accent} />
+                  </div>
+                  <div className="p-4">
+                    <p className="text-[10px] font-bold uppercase tracking-wider text-[#047857]">
+                      {col.tag}
+                    </p>
+                    <h3 className="text-sm font-bold text-[#053326] mt-0.5 line-clamp-1">
+                      {col.title}
+                    </h3>
+                    <p className="text-[11px] text-[#134E3A]/80 mt-1 line-clamp-2 leading-relaxed font-medium">
+                      {col.summary}
+                    </p>
+                  </div>
+                </button>
+              );
+            })}
+          </div>
+        </section>
 
         {/* TRACTION / DAMPAK */}
-        <section ref={statsRef} className="mb-12 sm:mb-14">
+        <section ref={statsRef} className="mb-14">
           <div className="mb-4">
             <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#047857] mb-1">
               Dampak &amp; Pertumbuhan
@@ -960,9 +841,9 @@ export default function HomePage() {
               <div
                 key={stat.id}
                 style={{ animationDelay: `${i * 0.35}s` }}
-                className={`animate-float-gentle group relative overflow-hidden rounded-3xl bg-gradient-to-br ${stat.gradient} p-5 text-white shadow-[0_10px_24px_rgba(6,78,59,0.16)] transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_16px_32px_rgba(6,78,59,0.24)]`}
+                className={`animate-float-gentle group relative overflow-hidden rounded-3xl bg-gradient-to-br ${stat.gradient} p-5 text-white shadow-[0_10px_24px_rgba(6,78,59,0.16)] transition-all duration-300 hover:-translate-y-1.5`}
               >
-                <span className="animate-watermark pointer-events-none select-none absolute -bottom-3 -right-2 text-5xl font-extrabold text-white/12 leading-none transition-transform duration-500 group-hover:scale-110">
+                <span className="pointer-events-none select-none absolute -bottom-3 -right-2 text-5xl font-extrabold text-white/12 leading-none">
                   {stat.watermark}
                 </span>
 
@@ -985,9 +866,7 @@ export default function HomePage() {
 
                   <div className="mt-4">
                     <p className="text-sm font-bold text-white leading-tight">{stat.label}</p>
-                    <p className="text-[11px] text-white/80 mt-0.5 font-medium">
-                      {stat.sub}
-                    </p>
+                    <p className="text-[11px] text-white/80 mt-0.5 font-medium">{stat.sub}</p>
                   </div>
                 </div>
               </div>
@@ -995,149 +874,83 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* SEJARAH GROW BARENG */}
-        <ScrollReveal>
-          <section id="sejarah" className="mb-12 sm:mb-14">
-            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-4">
-              <div>
-                <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#0369A1] mb-1">
-                  Perjalanan Kami
-                </p>
-                <h2 className="text-2xl sm:text-3xl font-extrabold tracking-[-0.02em] text-[#053326]">
-                  Jejak Grow Bareng (2021–2027)
-                </h2>
-              </div>
-              <div className="flex items-center gap-2 self-start sm:self-auto">
-                <button
-                  type="button"
-                  onClick={() => slideJourney("prev")}
-                  className="px-4 py-2 rounded-full bg-[#047857] hover:bg-[#065F46] text-xs font-bold text-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 active:scale-95 cursor-pointer"
-                >
-                  Sebelumnya
-                </button>
-                <button
-                  type="button"
-                  onClick={() => slideJourney("next")}
-                  className="px-4 py-2 rounded-full bg-[#047857] hover:bg-[#065F46] text-xs font-bold text-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 active:scale-95 cursor-pointer"
-                >
-                  Berikutnya
-                </button>
-              </div>
-            </div>
-
-            <div
-              ref={journeyScrollRef}
-              onScroll={handleJourneyScroll}
-              className="flex gap-4 overflow-x-auto pt-2 pb-4 px-1 -mx-1 snap-x snap-mandatory no-scrollbar"
-            >
-              {JOURNEY_ITEMS.map((item, idx) => (
-                <article
-                  key={item.year}
-                  className={`snap-start shrink-0 w-[260px] sm:w-[285px] rounded-3xl border-2 bg-gradient-to-br ${item.tint} p-5 transition-all duration-300 hover:-translate-y-1 ${
-                    idx === journeyIndex
-                      ? item.activeBorder
-                      : "border-emerald-200/70 shadow-[0_6px_16px_rgba(6,78,59,0.05)]"
-                  }`}
-                >
-                  <span
-                    className={`inline-block text-[10px] font-bold uppercase tracking-wider px-3 py-1 rounded-full ${item.badge}`}
-                  >
-                    {item.year}
-                  </span>
-                  <h3 className="text-base font-extrabold text-[#053326] mt-3 leading-snug">
-                    {item.title}
-                  </h3>
-                  <p className="text-xs text-[#134E3A]/85 mt-1.5 leading-relaxed font-medium">
-                    {item.desc}
-                  </p>
-                </article>
-              ))}
-            </div>
-
-            <div className="mt-1 flex items-center justify-center gap-1.5">
-              {JOURNEY_ITEMS.map((item, idx) => (
-                <button
-                  key={item.year}
-                  type="button"
-                  aria-label={`Lihat ${item.year}`}
-                  onClick={() => scrollToJourneyIndex(idx)}
-                  className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${
-                    idx === journeyIndex
-                      ? "w-7 bg-[#047857]"
-                      : "w-2 bg-emerald-400/50 hover:bg-emerald-500/70"
-                  }`}
-                />
-              ))}
-            </div>
-
-            {/* CTA Volunteer */}
-            <div className="mt-5 rounded-3xl bg-gradient-to-r from-[#047857] via-[#059669] to-[#0D9488] px-6 py-5 text-white shadow-[0_10px_26px_rgba(5,150,105,0.2)] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-              <div>
-                <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-emerald-100">
-                  Gabung Jadi Bagian dari Tim
-                </p>
-                <h3 className="text-lg sm:text-xl font-extrabold tracking-tight mt-0.5">
-                  Ingin ikut menulis bab berikutnya bersama Grow Bareng?
-                </h3>
-                <p className="text-xs text-emerald-50/90 mt-1 font-medium">
-                  Kenali peran volunteer, budaya tim, dan peluang berkontribusi di program kami.
-                </p>
-              </div>
-              <Link
-                href="/volunteer"
-                className="shrink-0 inline-flex items-center justify-center rounded-2xl bg-white text-[#064E3B] px-5 py-3 text-sm font-extrabold shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-emerald-50 active:scale-95"
-              >
-                Lihat Info Volunteer
-              </Link>
-            </div>
-          </section>
-        </ScrollReveal>
-
-        {/* KOLABORASI KAMI + CTA PARTNERSHIP */}
-        <ScrollReveal>
-          <section id="kolaborasi">
-            <div className="mb-4">
-              <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#B45309] mb-1">
-                Kolaborasi
+        {/* SEJARAH */}
+        <section id="sejarah" className="mb-14">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-4">
+            <div>
+              <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#047857] mb-1">
+                Perjalanan Kami
               </p>
               <h2 className="text-2xl sm:text-3xl font-extrabold tracking-[-0.02em] text-[#053326]">
-                Kolaborasi Kami
+                Jejak Grow Bareng (2021–2027)
               </h2>
             </div>
-
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-              {KOLABORASI_PARTNERS.map((partner) => (
-                <div
-                  key={partner}
-                  className="flex items-center justify-center text-center rounded-2xl border border-emerald-200/90 bg-gradient-to-br from-[#F0FDF4] to-[#E6F4FE] px-4 py-3.5 text-xs sm:text-sm font-bold text-[#064E3B] shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-emerald-400"
-                >
-                  {partner}
-                </div>
-              ))}
-            </div>
-
-            {/* CTA Partnership */}
-            <div className="mt-5 rounded-3xl border border-emerald-300/80 bg-gradient-to-r from-[#064E3B] via-[#065F46] to-[#0F766E] px-6 py-5 text-white shadow-[0_10px_26px_rgba(6,78,59,0.2)] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-              <div>
-                <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-amber-200">
-                  Open Partnership
-                </p>
-                <h3 className="text-lg sm:text-xl font-extrabold tracking-tight mt-0.5">
-                  Tertarik berkolaborasi dengan Grow Bareng?
-                </h3>
-                <p className="text-xs text-emerald-50/90 mt-1 font-medium">
-                  Lihat pilihan paket partnership, aktivasi komunitas, dan peluang kampanye bersama kami.
-                </p>
-              </div>
-              <Link
-                href="/kolaborasi"
-                className="shrink-0 inline-flex items-center justify-center rounded-2xl bg-amber-300 hover:bg-amber-200 text-[#053326] px-5 py-3 text-sm font-extrabold shadow-sm transition-all duration-200 hover:-translate-y-0.5 active:scale-95"
+            <div className="flex items-center gap-2 self-start sm:self-auto">
+              <button
+                type="button"
+                onClick={() => slideJourney("prev")}
+                className="px-4 py-2 rounded-full bg-[#047857] hover:bg-[#065F46] text-xs font-bold text-white shadow-sm cursor-pointer"
               >
-                Lihat Paket Partnership
-              </Link>
+                Sebelumnya
+              </button>
+              <button
+                type="button"
+                onClick={() => slideJourney("next")}
+                className="px-4 py-2 rounded-full bg-[#047857] hover:bg-[#065F46] text-xs font-bold text-white shadow-sm cursor-pointer"
+              >
+                Berikutnya
+              </button>
             </div>
-          </section>
-        </ScrollReveal>
+          </div>
+
+          <div
+            ref={journeyScrollRef}
+            onScroll={handleJourneyScroll}
+            className="flex gap-4 overflow-x-auto pt-2 pb-4 px-1 -mx-1 snap-x snap-mandatory no-scrollbar"
+          >
+            {JOURNEY_ITEMS.map((item, idx) => (
+              <article
+                key={item.year}
+                className={`snap-start shrink-0 w-[260px] sm:w-[285px] rounded-3xl border-2 bg-gradient-to-br ${item.tint} p-5 transition-all duration-300 hover:-translate-y-1 ${
+                  idx === journeyIndex ? item.activeBorder : "border-emerald-200/70"
+                }`}
+              >
+                <span className={`inline-block text-[10px] font-bold uppercase tracking-wider px-3 py-1 rounded-full ${item.badge}`}>
+                  {item.year}
+                </span>
+                <h3 className="text-base font-extrabold text-[#053326] mt-3 leading-snug">
+                  {item.title}
+                </h3>
+                <p className="text-xs text-[#134E3A]/85 mt-1.5 leading-relaxed font-medium">
+                  {item.desc}
+                </p>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        {/* KOLABORASI */}
+        <section id="kolaborasi">
+          <div className="mb-4">
+            <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#047857] mb-1">
+              Kolaborasi
+            </p>
+            <h2 className="text-2xl sm:text-3xl font-extrabold tracking-[-0.02em] text-[#053326]">
+              Kolaborasi Kami
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+            {KOLABORASI_PARTNERS.map((partner) => (
+              <div
+                key={partner}
+                className="flex items-center justify-center text-center rounded-2xl border border-emerald-200/90 bg-white/80 px-4 py-3.5 text-xs sm:text-sm font-bold text-[#064E3B] shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-emerald-400"
+              >
+                {partner}
+              </div>
+            ))}
+          </div>
+        </section>
       </main>
 
       {/* MODAL DETAIL POSTER */}
@@ -1147,130 +960,57 @@ export default function HomePage() {
           onClick={() => setActiveCollection(null)}
         >
           <div
-            className="w-full max-w-4xl max-h-[90vh] overflow-y-auto rounded-3xl border border-emerald-300/80 bg-gradient-to-br from-[#ECFDF5] via-[#F4FCF7] to-[#E6F4FE] shadow-2xl"
+            className="w-full max-w-3xl max-h-[90vh] overflow-y-auto rounded-3xl border border-emerald-300/80 bg-gradient-to-br from-[#ECFDF5] via-[#F7FCFA] to-[#E6F4FE] shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="grid grid-cols-1 md:grid-cols-12">
-              <div className="md:col-span-6 border-b md:border-b-0 md:border-r border-emerald-200/80">
+              <div className="md:col-span-5 border-b md:border-b-0 md:border-r border-emerald-200/80">
                 <div className="aspect-[4/5] w-full overflow-hidden">
-                  {activeUploadedSlides.length > 0 ? (
-                    <img
-                      src={activeUploadedSlides[modalSlideIndex].imageUrl}
-                      alt={activeUploadedSlides[modalSlideIndex].caption}
-                      className="w-full h-full object-cover"
-                    />
-                  ) : (
-                    <PosterPlaceholderVisual
-                      ip={activeCollection.ip}
-                      accent={activeCollection.accent}
-                      label="Poster segera diunggah"
-                    />
-                  )}
+                  <PosterPlaceholderVisual
+                    ip={activeCollection.ip}
+                    accent={activeCollection.accent}
+                    label="Poster segera diunggah"
+                  />
                 </div>
-
-                {activeUploadedSlides.length > 1 && (
-                  <div className="flex items-center justify-between gap-2 px-4 py-3 border-t border-emerald-200/80 bg-[#D6F5E5]/70">
-                    <button
-                      type="button"
-                      onClick={() =>
-                        setModalSlideIndex(
-                          (prev) =>
-                            (prev - 1 + activeUploadedSlides.length) %
-                            activeUploadedSlides.length
-                        )
-                      }
-                      className="text-xs font-bold px-3.5 py-2 rounded-full bg-[#047857] text-white hover:bg-[#065F46] transition-all active:scale-95 cursor-pointer"
-                    >
-                      Sebelumnya
-                    </button>
-
-                    <div className="flex items-center gap-1.5">
-                      {activeUploadedSlides.map((s, idx) => (
-                        <button
-                          key={s.id}
-                          type="button"
-                          aria-label={`Slide ${idx + 1}`}
-                          onClick={() => setModalSlideIndex(idx)}
-                          className={`h-2 rounded-full transition-all duration-300 cursor-pointer ${
-                            idx === modalSlideIndex
-                              ? "w-6 bg-[#047857]"
-                              : "w-2 bg-emerald-300 hover:bg-emerald-400"
-                          }`}
-                        />
-                      ))}
-                    </div>
-
-                    <button
-                      type="button"
-                      onClick={() =>
-                        setModalSlideIndex(
-                          (prev) => (prev + 1) % activeUploadedSlides.length
-                        )
-                      }
-                      className="text-xs font-bold px-3.5 py-2 rounded-full bg-[#047857] text-white hover:bg-[#065F46] transition-all active:scale-95 cursor-pointer"
-                    >
-                      Berikutnya
-                    </button>
-                  </div>
-                )}
               </div>
-
-              <div className="md:col-span-6 p-6 sm:p-8 flex flex-col justify-between">
+              <div className="md:col-span-7 p-6 sm:p-8 flex flex-col justify-between">
                 <div>
-                  <div className="flex items-start justify-between gap-3 mb-5">
+                  <div className="flex items-start justify-between gap-3 mb-4">
                     <span className="text-[11px] font-bold uppercase tracking-[0.12em] bg-[#047857] text-white px-3 py-1 rounded-full">
                       {activeCollection.tag}
                     </span>
                     <button
                       type="button"
                       onClick={() => setActiveCollection(null)}
-                      className="text-xs font-bold px-3.5 py-1.5 rounded-full bg-white/80 border border-emerald-200 text-[#064E3B] hover:bg-white transition-all cursor-pointer"
+                      className="text-xs font-bold px-3.5 py-1.5 rounded-full bg-white border border-emerald-200 text-[#064E3B] cursor-pointer"
                     >
                       Tutup
                     </button>
                   </div>
-
-                  <h3 className="text-2xl font-extrabold tracking-tight text-[#053326]">
+                  <h3 className="text-2xl font-extrabold text-[#053326]">
                     {activeCollection.title}
                   </h3>
-                  {activeUploadedSlides.length > 0 ? (
-                    <p className="text-xs font-semibold text-[#047857] mt-1">
-                      Slide {modalSlideIndex + 1} dari {activeUploadedSlides.length} ·{" "}
-                      {activeUploadedSlides[modalSlideIndex].caption}
-                    </p>
-                  ) : (
-                    <p className="text-xs font-semibold text-[#047857] mt-1">
-                      Segera Hadir · Poster sedang disiapkan
-                    </p>
-                  )}
-
-                  <p className="text-sm text-[#134E3A]/90 leading-relaxed mt-5 font-medium">
+                  <p className="text-sm text-[#134E3A]/90 leading-relaxed mt-4 font-medium">
                     {activeCollection.fullDescription}
                   </p>
-
-                  <div className="mt-6 space-y-2.5 text-xs border-t border-emerald-200/80 pt-5">
-                    <div className="flex items-center justify-between gap-2">
+                  <div className="mt-5 space-y-2 text-xs border-t border-emerald-200/80 pt-4">
+                    <div className="flex justify-between">
                       <span className="text-[#134E3A]/70 font-medium">Jadwal</span>
                       <span className="font-bold text-[#053326]">{activeCollection.date}</span>
                     </div>
-                    <div className="flex items-center justify-between gap-2">
+                    <div className="flex justify-between">
                       <span className="text-[#134E3A]/70 font-medium">Lokasi</span>
-                      <span className="font-bold text-[#053326] text-right">
-                        {activeCollection.location}
-                      </span>
+                      <span className="font-bold text-[#053326]">{activeCollection.location}</span>
                     </div>
                   </div>
                 </div>
-
-                <div className="mt-8">
-                  <Link
-                    href={activeCollection.ctaHref}
-                    onClick={() => setActiveCollection(null)}
-                    className="flex items-center justify-center w-full py-3.5 rounded-2xl bg-[#047857] hover:bg-[#065F46] text-white text-sm font-bold shadow-sm transition-all duration-200 hover:-translate-y-0.5 active:scale-[0.98]"
-                  >
-                    {activeCollection.ctaLabel}
-                  </Link>
-                </div>
+                <Link
+                  href={activeCollection.ctaHref}
+                  onClick={() => setActiveCollection(null)}
+                  className="mt-6 flex items-center justify-center w-full py-3.5 rounded-2xl bg-[#047857] hover:bg-[#065F46] text-white text-sm font-bold"
+                >
+                  {activeCollection.ctaLabel}
+                </Link>
               </div>
             </div>
           </div>
