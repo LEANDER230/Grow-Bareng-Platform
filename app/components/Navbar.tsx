@@ -3,14 +3,15 @@
 import React from "react";
 import Link from "next/link";
 
-// Jika sebelumnya memakai <img> atau <svg> logo asli, pertahankan tag tersebut di sini
 export function BacaBarengLogo({ size = "md" }: { size?: "sm" | "md" | "lg" }) {
   const height = size === "sm" ? "h-8" : size === "lg" ? "h-12" : "h-10";
   return (
     <div className={`inline-flex items-center ${height} select-none`}>
-      <span className="text-lg sm:text-xl font-extrabold tracking-tight text-[#0369A1] leading-none">
-        BacaBareng<span className="text-[#0284C7] font-bold">.club</span>
-      </span>
+      <img
+        src="/logo-baca-bareng.png"
+        alt="Baca Bareng Club"
+        className="h-full w-auto object-contain"
+      />
     </div>
   );
 }
@@ -19,9 +20,11 @@ export function HoursAndMilesLogo({ size = "md" }: { size?: "sm" | "md" | "lg" }
   const height = size === "sm" ? "h-8" : size === "lg" ? "h-12" : "h-10";
   return (
     <div className={`inline-flex items-center ${height} select-none`}>
-      <span className="text-lg sm:text-xl font-extrabold tracking-tight text-white leading-none drop-shadow-sm">
-        Hours<span className="text-emerald-200">&amp;</span>Miles
-      </span>
+      <img
+        src="/logo-hours-and-miles.png"
+        alt="Hours & Miles"
+        className="h-full w-auto object-contain"
+      />
     </div>
   );
 }
@@ -30,9 +33,11 @@ export function BeraniMulaiLogo({ size = "md" }: { size?: "sm" | "md" | "lg" }) 
   const height = size === "sm" ? "h-8" : size === "lg" ? "h-12" : "h-10";
   return (
     <div className={`inline-flex items-center ${height} select-none`}>
-      <span className="text-lg sm:text-xl font-extrabold tracking-tight text-[#B45309] leading-none">
-        Berani<span className="text-[#D97706]">Mulai</span>
-      </span>
+      <img
+        src="/logo-berani-mulai.png"
+        alt="Berani Mulai Festival"
+        className="h-full w-auto object-contain"
+      />
     </div>
   );
 }
@@ -41,16 +46,16 @@ export default function Navbar() {
   return (
     <header className="fixed top-0 inset-x-0 z-40 border-b border-black/5 bg-white/10 backdrop-blur-xl transition-all duration-300">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-3">
-        {/* Logo Grow Bareng — langsung di atas navbar transparan (ukuran pas di HP & laptop) */}
+        {/* Logo Grow Bareng asli dari /public/logo-grow-bareng.png */}
         <Link
           href="/"
-          className="inline-flex items-center gap-1.5 py-1 transition-transform duration-200 hover:scale-[1.03] active:scale-95 shrink-0"
+          className="inline-flex items-center py-1 transition-transform duration-200 hover:scale-[1.03] active:scale-95 shrink-0"
         >
-          {/* Ganti bagian <span> ini dengan <img> logo Grow Bareng aslimu jika ada */}
-          <span className="h-2.5 w-2.5 rounded-full bg-gradient-to-tr from-[#059669] to-[#34D399]" />
-          <span className="text-[17px] sm:text-lg font-extrabold tracking-tight text-[#053326] leading-none">
-            Grow<span className="text-[#059669]">Bareng</span>
-          </span>
+          <img
+            src="/logo-grow-bareng.png"
+            alt="Grow Bareng"
+            className="h-8 sm:h-9 w-auto object-contain"
+          />
         </Link>
 
         {/* Menu Navigasi Tengah (Desktop) */}
@@ -81,7 +86,7 @@ export default function Navbar() {
           </Link>
         </nav>
 
-        {/* Tombol Hubungi Kami — bersih, modern, panah bergerak saat hover */}
+        {/* Tombol Hubungi Kami */}
         <Link
           href="/kolaborasi"
           className="group inline-flex items-center justify-center gap-1.5 rounded-full bg-gradient-to-r from-[#047857] via-[#059669] to-[#0D9488] hover:from-[#065F46] hover:to-[#0F766E] text-white px-4 py-2 text-xs sm:text-[13px] font-bold tracking-tight shadow-sm transition-all duration-200 hover:-translate-y-0.5 active:scale-95 shrink-0"
